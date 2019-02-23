@@ -3,7 +3,7 @@
 SeLG est un système d'exploitation dévellopé pour ordinateur de type "PC" par NLG pour son usage personnel.
 Le logiciel est ecrit exclusivement en assembleur pour processeur x386 et compilable par le logiciel <a href="http://flatassembler.net">FASM 1.70.16</a> Cette documentation a été rédigé pour definir proprement les caractéristique du système et dans l'éventualité peu probable que quelqu'un d'autre souhaite utiliser ou modifier ce logiciel. </br>
 </br>
-la version actuellement en cours de dévellopement est la 0.5</br>
+la version actuellement en cours de dévellopement est la 0.7b</br>
 
 
 <h4>uttilisation</h4>
@@ -90,6 +90,7 @@ les fonctions système sont appelé par le mécanisme de l'interruption, ce
 <kbd>ver</kbd> affiche la version du système<br>
 <kbd>modv XXX</kbd> change le mode video de l'écran pour le mode XXX<br>
 <kbd>stop XXX</kbd> arrête la tâche numéros XXX<br>
+<kbd>nd XXX</kbd> créer le dossier XXX<br>
 
 
 
