@@ -43,9 +43,7 @@ le système d'exploitation emploie le BIOS de l'ordinateur uniquement pour obten
 
 
 <h3><a id="nav">navigation entres les interfaces</h3>
-au démarrage de l'installation le système peut eventuellement vous demander un mot de passe, cette demande est symbolisé par le symblole "O&#x2500;&#x2556;" (sensé représenté une clef)lors de cette saisie, les lettres entrée sont représenté par des étoile, la touche "backspace" permet de corriger une erreur de saisie
-
-une fois le système initialisé le terminal de commande (voir plus loin) s'affiche. les touches F11 et F12 permettent de naviger entre les différentes interface, et la touche F10 permet de revenir a l'affichage du terminal de commande.
+une fois le système initialisé le terminal de commande (TECOP, voir plus loin) s'affiche. les touches F11 et F12 permettent de naviger entre les différentes interface, et la touche F10 permet de revenir a l'affichage du terminal de commande.
 
 
 <h3><a id="term">Terminal de Commande Principal (TECOP)</h3>
