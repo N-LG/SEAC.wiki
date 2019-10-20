@@ -39,12 +39,26 @@ la version actuellement en cours de dévellopement est la 0.7b</br>
 sous windows:<br>
 <br>
 sous linux:<br>
-<br>
-sous macos:<br>
-<br>
+sudo os-prober
+sudo update-grub
+sudo grub-install /dev/sda<br>
 
 
 <h3><a id="confgrub"></a>Configurer Grub</h3>
+Grub utilise un fichier de configuration pour définir ce qui est présent dans le menu, celui se trouve a xxxxxx. 
+ouvrez le fichier avec un editeur de texte pour y ajouter les lignes
+`menuentry "SELG" {`
+	`halt`
+`}`
+ajoutez ces ligne si vous souhaitez pouvoir Redémarrer l'ordinateur a partir de votre menu Grub
+`menuentry "Redemarrer" {`
+	`reboot`
+`}`
+ajoutez ces ligne si vous souhaitez pouvoir 2teindre l'ordinateur a partir de votre menu Grub
+`menuentry "Eteindre" {`
+	`halt`
+`}`
+
 <br>
 <br>
 
