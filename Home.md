@@ -6,6 +6,11 @@ Le logiciel est ecrit exclusivement en assembleur pour processeur x386 et compil
 la version actuellement en cours de dévellopement est la 0.7b</br>
 
 
+<h4>Installation</h4>
+<a href="#insgrub">Installer Grub</a><br>
+<a href="#confgrub">Configurer Grub</a><br>
+
+
 <h4>uttilisation</h4>
 <a href="#prez">fonctionnement</a><br>
 <a href="#nav">navigation entre les applications</a><br>
@@ -30,11 +35,20 @@ la version actuellement en cours de dévellopement est la 0.7b</br>
 
 
 
+<h3><a id="insgrub"></a>Installer Grub</h3>
+sous windows:<br>
+<br>
+sous linux:<br>
+<br>
+sous macos:<br>
+<br>
 
+
+<h3><a id="confgrub"></a>Configurer Grub</h3>
+<br>
+<br>
 
 <h3><a id="prez"></a>fonctionnement</h3>
-
-
 SeLG est un système multitache préemptif, une tache principale est chargé de l'affichage et la gestion du TECOP (lorsque celle ci est affiché), de l'interpretation des commandes envoyé au système, de la mise a jour de l'écran, et de quelques travaux periodique (gestion moteur disquette, etc...). les autres taches sont créer lorsque que l'on execute une commande associé a un fichier executable
 
 le système utilise un journal ou chaque tache peut ecrire le résultat de ces
