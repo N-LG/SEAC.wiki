@@ -1,6 +1,6 @@
-<h1>SeLG</h1>
+<h1>SEAC</h1>
 
-SeLG est un système d'exploitation dévellopé pour ordinateur de type "PC" par NLG pour son usage personnel.
+SEAC (Syteme d'exploitation aproximativement complet) est un système d'exploitation dévellopé pour ordinateur de type "PC" par N-LG pour son usage personnel.
 Le logiciel est ecrit exclusivement en assembleur pour processeur x386 et compilable par le logiciel <a href="http://flatassembler.net">FASM 1.70.16</a> Cette documentation a été rédigé pour definir proprement les caractéristique du système et dans l'éventualité peu probable que quelqu'un d'autre souhaite utiliser ou modifier ce logiciel. </br>
 </br>
 la version actuellement en cours de dévellopement est la 0.7b</br>
