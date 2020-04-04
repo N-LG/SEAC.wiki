@@ -129,15 +129,14 @@ les commandes optinnelles sont tous les fichier executable rangé dans le dossie
 
 <h3>sous fonctions systême</h3>
 int 60h - fin de l'execution de la tache<br>
-int 61h - sous fonction général</a><br>
-int 62h - déclenche la commutation de tache</br>
-int 63h - sous fonction interface<br>
-int 64h - sous fonction fichier<br>
-int 65h - sous fonction communication<br>
-int 66h - sous fonction port COM et LPT<br>
-int 67h - sous fonction périphériques USB<br>
-int 68h<br> à <em>innutilisé</em><br> int 6Fh<br>
-
+int 61h - sous fonction général (voir SF_GEN.ASM)<br>
+int 62h - déclenche la commutation de tache<br>
+int 63h - sous fonction interface (voir SF_VID.ASM)<br>
+int 64h - sous fonction fichier(voir SF_FICH.ASM)<br>
+int 65h - sous fonction communication(voir SF_COM.ASM)<br>
+int 66h - sous fonction port COM et LPT(voir SF_PORT.ASM)<br>
+int 67h - sous fonction périphériques USB(voir SF_USB.ASM)<br>
+int 68h à int 6Fh <em>innutilisé</em><br> 
 
 <h3>codes d'erreurs</h3>
 <table>
