@@ -43,20 +43,18 @@ entrez la commande suivante <kbd>sudo grub-install /dev/sdX</kbd> en remplaçan 
 
 
 <h3><a id="confgrub"></a>Configurer Grub</h3>
-Grub utilise un fichier de configuration pour définir ce qui est présent dans le menu, celui se trouve dans le disque sur lequel est installé Grub a l'adresse "GRUB/Grub.Cfg" 
-ouvrez le fichier avec un editeur de texte pour y ajouter les lignes
-`menuentry "SEAC" {`
-	`chainloader --forced GRUB/syst.bin`
-	`boot`
-`}`
-ajoutez ces ligne si vous souhaitez pouvoir Redémarrer l'ordinateur a partir de votre menu Grub
-`menuentry "Redemarrer" {`
-	`reboot`
-`}`
-ajoutez ces ligne si vous souhaitez pouvoir éteindre l'ordinateur a partir de votre menu Grub
-<p>`menuentry "Eteindre" {`
-	`halt`
-`}`</p>
+Grub utilise un fichier de configuration pour définir ce qui est présent dans le menu, celui se trouve dans le disque sur lequel est installé Grub a l'adresse "GRUB/Grub.Cfg". 
+ouvrez le fichier avec un editeur de texte pour y ajouter ces lignes:<br>
+menuentry "SEAC" {<br>
+	chainloader --forced GRUB/syst.bin<br>
+	boot<br>
+}<br>
+<br>
+ajoutez cette ligne si vous souhaitez pouvoir Redémarrer l'ordinateur a partir de votre menu Grub:<br>
+menuentry "Redemarrer" {reboot}<br>
+<br>
+ajoutez cette ligne si vous souhaitez pouvoir éteindre l'ordinateur a partir de votre menu Grub:<br>
+menuentry "Eteindre" {halt}<br>
 
 <br>
 <br>
