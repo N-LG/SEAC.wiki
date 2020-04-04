@@ -39,13 +39,13 @@ la version actuellement en cours de dévellopement est la 0.9</br>
 sous windows:<br>
 <br>
 sous linux:<br>
-entrez la commande suivante <kbd>sudo grub-install /dev/sdX</kbd> en remplaçan sbX par le nom du lecteur sur lequel vous souhaitez l'installer, plus d'info sur [la documentation Ubuntu](https://doc.ubuntu-fr.org/tutoriel/comment_restaurer_grub)<br>
+entrez la commande suivante <kbd>sudo grub-install /dev/sdX</kbd> en remplaçan sbX par le nom du lecteur sur lequel vous souhaitez l'installer, plus d'info sur <a href="https://doc.ubuntu-fr.org/tutoriel/comment_restaurer_grub">la documentation Ubuntu</a><br>
 
 
 <h3><a id="confgrub"></a>Configurer Grub</h3>
 Grub utilise un fichier de configuration pour définir ce qui est présent dans le menu, celui se trouve dans le disque sur lequel est installé Grub a l'adresse "GRUB/Grub.Cfg" 
 ouvrez le fichier avec un editeur de texte pour y ajouter les lignes
-`menuentry "SELG" {`
+`menuentry "SEAC" {`
 	`chainloader --forced GRUB/syst.bin`
 	`boot`
 `}`
@@ -53,10 +53,10 @@ ajoutez ces ligne si vous souhaitez pouvoir Redémarrer l'ordinateur a partir de
 `menuentry "Redemarrer" {`
 	`reboot`
 `}`
-ajoutez ces ligne si vous souhaitez pouvoir 2teindre l'ordinateur a partir de votre menu Grub
-`menuentry "Eteindre" {`
+ajoutez ces ligne si vous souhaitez pouvoir éteindre l'ordinateur a partir de votre menu Grub
+<p>`menuentry "Eteindre" {`
 	`halt`
-`}`
+`}`</p>
 
 <br>
 <br>
