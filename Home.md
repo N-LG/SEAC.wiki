@@ -128,16 +128,15 @@ les commandes optinnelles sont tous les fichier executable rangé dans le dossie
 
 
 <h3>sous fonctions systême</h3>
-int 60h - fin de l'execution de la tache</br>
-<a href="int61h.htm">int 61h - sous fonction général</a></br>
+int 60h - fin de l'execution de la tache<br>
+int 61h - sous fonction général</a><br>
 int 62h - déclenche la commutation de tache</br>
-<a href="int63h.htm">int 63h - sous fonction interface</a></br>
-<a href="int64h.htm">int 64h - sous fonction fichier</a></br>
-<a href="int65h.htm">int 65h - sous fonction communication</a></br>
-<a href="int66h.htm">int 66h - sous fonction port</a></br>
-<a href="int67h.htm">int 67h - sous fonction périphériques USB</a></br>
-<a href="int68h.htm">int 68h - sous fonction réseau IP</a></br>
-int 69h<br/>à <em>innutilisé</em><br/>int 6Fh<br/>
+int 63h - sous fonction interface<br>
+int 64h - sous fonction fichier<br>
+int 65h - sous fonction communication<br>
+int 66h - sous fonction port COM et LPT<br>
+int 67h - sous fonction périphériques USB<br>
+int 68h<br> à <em>innutilisé</em><br> int 6Fh<br>
 
 
 <h3>codes d'erreurs</h3>
