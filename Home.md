@@ -35,11 +35,59 @@ la version actuellement en cours de dévellopement est la 0.9</br>
 
 
 
+
+<h3>démarrage du syteme d'exploitation</h3>
+
+pour démarrer il faut charger le noyau a l'adresse 5000h:0000h et l'executer en mode réel.le noyau initalise alors le systeme (mode protégé, mémoire, périphériques de base, etc..) puis execute 2 commande:<br/> 
+-<kbd>ver</kbd> pour afficher le numéros de version en cours dans le journal<br/> 
+-<kbd>ex #dm/cfg.sh</kbd> pour executer la liste de commande dans le fichier cfg.sh qui est dans le disque mémoire. si vous n'avez pas ajouté de fichier cfg.sh au noyau de base vous verrez alors un message d'erreur s'afficher<br/>
+
+
+
+
+
+<h3>préparer le noyau</h3>
+le noyau est une archive constitué du noyau de base et de fichiers optionnels
+<br/><br/>
+<h4>compiler la base du noyau</h4>
+simplement compiler le fichier SYST.ASM avec la commande "fasm SYST.ASM SYST.BAZ"
+<br/><br/>
+<h4>ajouter fichier optionnels</h4>
+avec l'utilitaire AJARCH on peut ajouter d'autres fichier au noyau de base.
+tout les fichier ajouté au noyau de base seront mis dans le disque mémoire lors de l'initialisation.
+il faut veiller a ce que le noyau ne dépasse pas 256Ko car c'est la limite maximum que l'on peut utiliser durant la phase d'amorçage.
+ 
+
+
+
+
+
+<h3>installer</h3>
+une fois le noyau prêt il faut encore l'associer a un bootloader qui se chargera de copier le noyau au bon endroit et de l'executer. il ny as aucune possibilité d'installer directement le systeme a partir d'
+<br/><br/>
+
+<h4>amorçage sur disque dur partitionné en MBR</h4>
+il faut copier le noyau comme une simple image dans une partition de type 30h et en installant le programme de mbr MBR_BIOS. pour ça vous devez utiliser le logiciel partd (disponible uniquement pour ?????)
+Si vous effectuez une installation sur un disque amovible, mettez la partition 30h a la fin du disque car certains windows ne prennent en compte que la première partition
+il faut bien sûr que le partitionnement soit de type MBR et qu'il n'y ait qu'une partition de type 30h sur le disque
+<br/><br/>
+<h4>amorçage par GRUB / multiboot1</h4>
+on peut transformer le noyau en image multiboot 1 en utilisant le programme ????.asm, apres il faudrat modifier la config de grub pour ajouter une possibilité de démarrer via cette image (voir le manuel de grub)
+<br/><br/>
+<h4>amorçage par réseau</h4>
+on peut utiliser le noyau tel quel pour démarrer sur le réseau par bootp/pxe et tftp
+<br/><br/>
+<h4>amorçage sur systeme virtuel</h4>
+Si on souhaite utiliser le systeme sur une machine virtuelle, il suffit de générer une image de disquette 1.44Mo amorçable non formatté fat en utilisant le programme ????.asm. et de créer une machine virtuelle qui démarre sur la disquetteon peut transformer le noyau en , pour pouvoir le tester sur un émulateur (qemu et virtualbox par exemple)
+
+
+
+
 <h3><a id="insgrub"></a>Installer Grub</h3>
-sous windows:<br>
+sous Windows:<br>
 <br>
-sous linux:<br>
-entrez la commande suivante <kbd>sudo grub-install /dev/sdX</kbd> en remplaçan sbX par le nom du lecteur sur lequel vous souhaitez l'installer, plus d'info sur <a href="https://doc.ubuntu-fr.org/tutoriel/comment_restaurer_grub">la documentation Ubuntu</a><br>
+sous Linux:<br>
+entrez la commande suivante <kbd>sudo grub-install /dev/sdX</kbd> en remplaçant sbX par le nom du lecteur sur lequel vous souhaitez l'installer, plus d'info sur <a href="https://doc.ubuntu-fr.org/tutoriel/comment_restaurer_grub">la documentation Ubuntu</a><br>
 
 
 <h3><a id="confgrub"></a>Configurer Grub</h3>
@@ -51,84 +99,84 @@ menuentry "SEAC" {<br>
 }<br>
 <br>
 ajoutez cette ligne si vous souhaitez pouvoir Redémarrer l'ordinateur a partir de votre menu Grub:<br>
-menuentry "Redemarrer" {reboot}<br>
+menuentry "Redémarrer" {reboot}<br>
 <br>
 ajoutez cette ligne si vous souhaitez pouvoir éteindre l'ordinateur a partir de votre menu Grub:<br>
-menuentry "Eteindre" {halt}<br>
+menuentry "Éteindre" {halt}<br>
 
 <br>
 <br>
 
 <h3><a id="prez"></a>fonctionnement</h3>
-SeLG est un système multitache préemptif, une tache principale est chargé de l'affichage et la gestion du TECOP (lorsque celle ci est affiché), de l'interpretation des commandes envoyé au système, de la mise a jour de l'écran, et de quelques travaux periodique (gestion moteur disquette, etc...). les autres taches sont créer lorsque que l'on execute une commande associé a un fichier executable
+SeaC est un système multitâche préemptif, une tache principale est chargé de l'affichage et la gestion du TECOP (lorsque celle ci est affiché), de l’interprétation des commandes envoyé au système, de la mise a jour de l'écran, et de quelques travaux periodique (gestion moteur disquette, etc...). les autres taches sont créer lorsque que l'on exécute une commande associé a un fichier exécutable
 
-le système utilise un journal ou chaque tache peut ecrire le résultat de ces
+le système utilise un journal ou chaque tache peut ecrire le résultat de ces opérations
 
-le système d'exploitation emploie le BIOS de l'ordinateur uniquement pour obtenir des informations sur les modes vidéo utillisables, pour changer le mode vidéo de la carte, et pour accèder a la mémoire vidéo en mode fenêtré par contre il s'avère que certains bios ont des effet de bord sur le fonctionnement du système, il est donc recommandé de limiter l'usage des fonction LV et MODV et de choisir des mode vidéo avec accès a la mémoire linéaire
+le système d'exploitation emploie le BIOS de l'ordinateur uniquement pour obtenir des informations sur les modes vidéo utilisables, pour changer le mode vidéo de la carte, et pour accéder a la mémoire vidéo en mode fenêtré par contre il s'avère que certains bios ont des effet de bord sur le fonctionnement du système, il est donc recommandé de limiter l'usage des fonction LV et MODV et de choisir des mode vidéo avec accès a la mémoire linéaire
 
 
 <h3><a id="nav">navigation entres les interfaces</h3>
-une fois le système initialisé le terminal de commande (TECOP, voir plus loin) s'affiche. les touches F11 et F12 permettent de naviger entre les différentes interface, et la touche F10 permet de revenir a l'affichage du terminal de commande.
+une fois le système initialisé le terminal de commande (TECOP, voir plus loin) s'affiche. les touches F11 et F12 permettent de naviguer entre les différentes interface, et la touche F10 permet de revenir a l'affichage du terminal de commande.
 
 
 <h3><a id="term">Terminal de Commande Principal (TECOP)</h3>
 
-le TECOP est l'interface standard entre l'utilisateur et le système, l'écran s'organise de la fasçon suivante:
-<div style="width: 640px;height: 336px;border-top: 1px dotted #FFFFFF;color:#FFFFFF;background:#000000;">espace reservé a l'affichage du journal système</div>
-<div style="width: 640px;height: 32px; border-top: 1px dotted #FFFFFF;color:#00FF00;background:#000000;" >espace reservé a l'affichage de l'adresse du dossier en cours d'utillisation</div>
-<div style="width: 640px;height: 32px;border-top: 1px dotted #FFFFFF;color:#FFFFFF;background:#000000;" >espace reservé a la commande en cours d'écriture</div>
+le TECOP est l'interface standard entre l'utilisateur et le système, l'écran s'organise de la façon suivante:
+![](https://raw.githubusercontent.com/N-LG/SEAC/master/TECOP.png)
+
+
 <br/>
-les touches reservé sont:<br/>
-les fleche gauche et droite déplace le curseur dans la ligne de commande<br/>
-les fleche haut et bas font défiler le journal<br/>
-la touche debut fait visionner le debut du journal<br/>
+les touches réserve sont:<br/>
+les flèche gauche et droite déplace le curseur dans la ligne de commande<br/>
+les flèche haut et bas font défiler le journal<br/>
+la touche début fait visionner le début du journal<br/>
 la touche fin permet de visualiser la fin du journal<br/>
 
 
 
 le système étant prévu pour un usage personnel uniquement, il n'y as pas de gestion multi utilisateur<br/>
 les première lignes sont réservé a l'affichage du "journal"<br/>
-deux lignes sont réservé a l'affichage du dossier en cours d'utillisation<br/>
-deux lignes son reservé a l'affichage de la ligne de commande en cours de rédaction<br/>
+deux lignes sont réservé a l'affichage du dossier en cours d’utilisation<br/>
+deux lignes son réserve a l'affichage de la ligne de commande en cours de rédaction<br/>
 
-<h3><a id="fonc"></a>fonction sytème</h3>
+<h3><a id="fonc"></a>fonction système</h3>
 les fonctions système sont appelé par le mécanisme de l'interruption, ce
 
 
 
-<h3><a id="cmdi"></a>commande integré</h3>
+<h3><a id="cmdi"></a>commande intégré</h3>
 <kbd>af XXX</kbd> ajoute le texte XXX au journal<br>
 <kbd>cd</kbd> change de dossier, cd.. permet de revenir au dossier parent<br>
 <kbd>ld</kbd> Liste les partitions et cdrom qui ont été détecté par le système<br>
 <kbd>lm</kbd> Liste les espaces mémoires utilisé par le système<br>
-<kbd>lt</kbd> Liste les Taches en cours d'execution sur le système<br>
-<kbd>lv</kbd> Liste les modes d'affichage reconnue par la carte video<br>
+<kbd>lt</kbd> Liste les Taches en cours d’exécution sur le système<br>
+<kbd>lv</kbd> Liste les modes d'affichage reconnue par la carte vidéo<br>
 <kbd>cop XXX YYY</kbd> copie le fichier XXX dans le dossier YYY<br>
 <kbd>dir</kbd> Liste le contenue du dossier en cours d'utilisation<br>
 <kbd>efj</kbd> efface le contenue du journal système<br>
-<kbd>fix</kbd> fait enregistrer au système que le dossier en cours d'uttilisation est le dossier système<br>
-<kbd>mtt XXX YYY</kbd> fixe le temp d'execution de la tache XXX a la valeur YYY (unité de temps 2.5ms)<br>
+<kbd>fix</kbd> fait enregistrer au système que le dossier en cours d’utilisation est le dossier système<br>
+<kbd>mtt XXX YYY</kbd> fixe le temps d’exécution de la tache XXX a la valeur YYY (unité de temps 2.5ms)<br>
 <kbd>ren XXX YYY</kbd> renomme le fichier XXX en YYY<br>
 <kbd>sup XXX</kbd> supprime le fichier XXX <br>
 <kbd>ver</kbd> affiche la version du système<br>
-<kbd>modv XXX</kbd> change le mode video de l'écran pour le mode XXX<br>
+<kbd>modv XXX</kbd> change le mode vidéo de l'écran pour le mode XXX<br>
 <kbd>stop XXX</kbd> arrête la tâche numéros XXX<br>
 <kbd>nd XXX</kbd> créer le dossier XXX<br>
 
 
 
 
-lors de l'execution d'une commande, le système verifie d'abord si le premier mot de la commande correspond a une commande integré, ensuite le système cherche dans le dossier système si un fichier executable est du même nom que le verbe et si il est trouvé l'execute . si le 
+lors de l’exécution d'une commande, le système vérifie d'abord si le premier mot de la commande correspond a une commande integré, ensuite le système cherche dans le dossier système si un fichier exécutable est du même nom que le verbe et si il est trouvé l’exécute . si le 
 
 
 
 <h3><a id="cmdo"></a>commande optionnelles</h3>
-les commandes optinnelles sont tous les fichier executable rangé dans le dossier système, comme leur nom l'indique ces commande ne sont pas obligatoirement présente dans le système surtout si le dossier système n'as pas été définis (par la commande <kbd>fix</kbd>) on peut simplement considerer que les commande optionelles sont de simple executable qui sont présent dans le repertoire du système
+les commandes optionnelles sont tous les fichier exécutable rangé dans le dossier système, comme leur nom l'indique ces commande ne sont pas obligatoirement présente dans le système surtout si le dossier système n'as pas été définis (par la commande <kbd>fix</kbd>) on peut simplement considérer que les commande optionnelles sont de simple exécutable qui sont présent dans le répertoire du système
 
 
 
-<h3>sous fonctions systême</h3>
-int 60h - fin de l'execution de la tache<br>
+<h3>sous fonctions système</h3>
+int 60h - fin de l’exécution de la tache<br>
 int 61h - sous fonction général (voir SF_GEN.ASM)<br>
 int 62h - déclenche la commutation de tache<br>
 int 63h - sous fonction interface (voir SF_VID.ASM)<br>
@@ -136,31 +184,37 @@ int 64h - sous fonction fichier(voir SF_FICH.ASM)<br>
 int 65h - sous fonction communication(voir SF_COM.ASM)<br>
 int 66h - sous fonction port COM et LPT(voir SF_PORT.ASM)<br>
 int 67h - sous fonction périphériques USB(voir SF_USB.ASM)<br>
-int 68h à int 6Fh <em>innutilisé</em><br> 
+int 68h à int 6Fh <em>inutilisé</em><br> 
+
+
+<h2>Annexes</h2>
+<h3><a id="tsx"></a>Termes "spéciaux"</h3>
+UTF8Z -> chaine de caractère codé en UTF8 dont la fin est signalé par le caractère NULL (octet a zéro)<br>
+TECOP -> <a href="#term">terminal de commande principal</a><br>
 
 <h3>codes d'erreurs</h3>
 <table>
 <tr><td>code</td><td>signification</td></tr>
-<tr><td>0</td><td>fonction executé sans erreur</td></tr>
-<tr><td>1</td><td>paramètde incorrecte</td></tr>
+<tr><td>0</td><td>fonction exécute sans erreur</td></tr>
+<tr><td>1</td><td>paramètre incorrecte</td></tr>
 <tr><td>2</td><td>erreur de lecture</td></tr>
 <tr><td>3</td><td>lecteur/disque/fichier non trouvé</td></tr>
-<tr><td>4</td><td>erreur du systême de fichier</td></tr>
+<tr><td>4</td><td>erreur du système de fichier</td></tr>
 <tr><td>5</td><td>erreur d'écriture</td></tr>
 <tr><td>6</td><td>pas de réponse disque</td></tr>
 <tr><td>7</td><td>disque occupé</td></tr>
-<tr><td>8</td><td>fichier deja ouvert</td></tr>
+<tr><td>8</td><td>fichier déjà ouvert</td></tr>
 <tr><td>9</td><td>interdiction de lecture</td></tr>
-<tr><td>10</td><td>interdicion d'ouverture</td></tr>
+<tr><td>10</td><td>interdiction d'ouverture</td></tr>
 <tr><td>11</td><td>plus assez de mémoire</td></tr>
 <tr><td>12</td><td>le fichier ouvert est un dossier</td></tr>
-<tr><td>13</td><td>erreur d'origine inconnue (normallement jamais utilisé, sauf erreur)</td></tr>
+<tr><td>13</td><td>erreur d'origine inconnue (normalement jamais utilisé, sauf erreur)</td></tr>
 <tr><td>14</td><td>nombre de couleur non reconnue</td></tr>
-<tr><td>15</td><td>ecran absent</td></tr>
+<tr><td>15</td><td>écran absent</td></tr>
 <tr><td>16</td><td>zone tampon vide</td></tr>
 <tr><td>17</td><td>zone tampon pleine</td></tr>
-<tr><td>18</td><td>controleur ne répond pas</td></tr>
-<tr><td>19</td><td>controleur absent</td></tr>
+<tr><td>18</td><td>contrôleur ne répond pas</td></tr>
+<tr><td>19</td><td>contrôleur absent</td></tr>
 <tr><td>20</td><td>dossier non vide (dans le cas d'une suppression)</td></tr>
 <tr><td>21</td><td>dossier non vide (dans le cas d'une suppression)</td></tr>
 <tr><td>22</td><td>caractère interdit dans le nom de fichier</td></tr>
@@ -172,12 +226,12 @@ int 68h à int 6Fh <em>innutilisé</em><br>
 <table>
 <tr><td>code</td><td>signification</td></tr>
 <tr><td>0</td><td>aucun service</td></tr>
-<tr><td>1</td><td>ecran</td></tr>
+<tr><td>1</td><td>écran</td></tr>
 <tr><td>2</td><td>camera</td></tr>
 <tr><td>3</td><td>imprimante</td></tr>
 <tr><td>4</td><td>scanner</td></tr>
 <tr><td>5</td><td>son</td></tr>
-<tr><td>6</td><td>reseau ethernet</td></tr>
+<tr><td>6</td><td>réseau Ethernet</td></tr>
 <tr><td>7</td><td>reseau wifi</td></tr>
 <tr><td>8</td><td></td></tr>
 <tr><td>9</td><td></td></tr>
@@ -188,9 +242,6 @@ int 68h à int 6Fh <em>innutilisé</em><br>
 
 
 
-<h2>Annexes</h2>
-<h3><a id="tsx"></a>Termes "spéciaux"</h3>
-UTF8Z -> chaine de caractère codé en UTF8 dont la fin est signalé par le caractère NULL (octet a zéro)
 
 
 
