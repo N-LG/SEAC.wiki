@@ -10,7 +10,6 @@ la version actuellement en cours de dévellopement est la 0.9</br>
 <a href="#prepnx">préparer le noyau</a><br>
 <a href="#instal">installer</a><br>
 <a href="#bid">description de la phase d'amorçage</a><br>
-<a href="#confgrub">Configurer Grub</a><br>
 <a href="#insgrub">Installer Grub</a><br>
 
 
@@ -55,38 +54,28 @@ il faut veiller a ce que le noyau ne dépasse pas 256Ko car c'est la limite maxi
 
 <h3><a id="instal"></a>installer</h3>
 une fois le noyau prêt il faut encore l'associer a un bootloader qui se chargera de copier le noyau au bon endroit et de l’exécuter. il n’y as aucune possibilité d'installer directement le système a partir d'un autre système d'exploitation
-<br/><br/>
 
 <h4>amorçage sur disque dur partitionné en MBR</h4>
-il faut copier le noyau comme une simple image dans une partition de type 30h et en installant le programme de mbr MBR_BIOS. pour ça vous devez utiliser le logiciel partd (disponible uniquement pour SeaC)
+il faut copier le noyau "SYST.BAZ" comme une simple image dans une partition de type 30h et en installant le programme de mbr "MBR_BIOS.BIN" pour ça vous devez utiliser le logiciel partd (disponible uniquement pour SeaC)
 Si vous effectuez une installation sur un disque amovible, mettez la partition 30h a la fin du disque car certains windows ne prennent en compte que la première partition
 il faut bien sûr que le partitionnement soit de type MBR et qu'il n'y ait qu'une partition de type 30h sur le disque
-<br/><br/>
 <h4>amorçage par GRUB / multiboot1</h4>
-on peut transformer le noyau en image multiboot 1 en utilisant le programme ????.asm, après il faudra modifier la config de grub pour ajouter une possibilité de démarrer via cette image (voir le manuel de grub)
-<br/><br/>
+on peut transformer le noyau en image multiboot 1 en utilisant le programme disquette.asm (avec la commande <kbd>fasm chargeur.asm CHARGEUR.IMB</kbd>, après il faudra modifier la config de grub pour ajouter une possibilité de démarrer via cette image <a href="#instgrub">(voir plus bas)</a><br>
 <h4>amorçage par réseau</h4>
-on peut utiliser le noyau tel quel pour démarrer sur le réseau par bootp/pxe et tftp
-<br/><br/>
-<h4>amorçage sur systeme virtuel</h4>
-Si on souhaite utiliser le système sur une machine virtuelle, il suffit de générer une image de disquette 1.44Mo amorçable non formaté fat en utilisant le programme ????.asm. et de créer une machine virtuelle qui démarre sur la disquette on peut transformer le noyau en , pour pouvoir le tester sur un émulateur (qemu et virtualbox par exemple)
+on peut utiliser le noyau "SYST.BAZ" tel quel pour démarrer sur le réseau par bootp/pxe et tftp, j'ai créer le programme "bootnet.asm" pour effectuer les amorçage par réseau mais actuellement je le déconseille (trop compliqué a utiliser: le paramétrage se fait dans le fichier source)
+<h4>amorçage sur machine virtuel</h4>
+Si on souhaite utiliser le système sur une machine virtuelle, il suffit de générer une image de disquette 1.44Mo amorçable non formaté fat en utilisant le programme disquette.asm (avec la commande <kbd>fasm disquette.asm disquette.img</kbd>. et de créer une machine virtuelle qui démarre sur la disquette. fonctionne avec qemu et virtualbox
 
-
-
-
-<h3><a id="insgrub"></a>Installer Grub</h3>
-<h4>sous Windows:</h4><br>
-<br>
-<h4>sous Linux:</h4><br>
+<h3><a id="insgrub"></a>Grub</h3>
+<h4>Installer Grub avec Windows:</h4><br>
+je recherche actuellement une méthode simple pour l'installer sous windows mais hélas j'ai pas encore trouvé, si vous avez des suggestions contactez moi
+<h4>Installer Grub avec Linux:</h4><br>
 entrez la commande suivante <kbd>sudo grub-install /dev/sdX</kbd> en remplaçant sbX par le nom du lecteur sur lequel vous souhaitez l'installer, plus d'info sur <a href="https://doc.ubuntu-fr.org/tutoriel/comment_restaurer_grub">la documentation Ubuntu</a><br>
-
-
-<h3><a id="confgrub"></a>Configurer Grub</h3>
-Grub utilise un fichier de configuration pour définir ce qui est présent dans le menu, celui se trouve dans le disque sur lequel est installé Grub a l'adresse "GRUB/Grub.Cfg". 
+<h4>Configurer Grub</h4>
+Grub utilise un fichier de configuration pour définir ce qui est présent dans le menu, celui se trouve dans le disque sur lequel est installé Grub a l'adresse "GRUB2/Grub.Cfg". 
 ouvrez le fichier avec un editeur de texte pour y ajouter ces lignes:<br>
-menuentry "SEAC" {<br>
-	chainloader --forced GRUB/syst.bin<br>
-	boot<br>
+menuentry "SeaC" {<br>
+multiboot /grub2/CHARGEUR.IMB<br>
 }<br>
 <br>
 ajoutez cette ligne si vous souhaitez pouvoir Redémarrer l'ordinateur a partir de votre menu Grub:<br>
