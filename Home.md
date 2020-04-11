@@ -7,30 +7,26 @@ la version actuellement en cours de dévellopement est la 0.9</br>
 
 
 <h4>Installation</h4>
-<a href="#insgrub">Installer Grub</a><br>
+<a href="#prepnx">préparer le noyau</a><br>
+<a href="#instal">installer</a><br>
+<a href="#bid">description de la phase d'amorçage</a><br>
 <a href="#confgrub">Configurer Grub</a><br>
+<a href="#insgrub">Installer Grub</a><br>
 
 
-<h4>uttilisation</h4>
+<h4>utilisation</h4>
 <a href="#prez">fonctionnement</a><br>
 <a href="#nav">navigation entre les applications</a><br>
 <a href="#term">terminal de commande principal</a><br>
-<a href="#cmdi">commande integré</a><br>
+<a href="#cmdi">commande intégré</a><br>
 <a href="#cmdo">commande optionnelles</a><br>
+<a href="#script">Script</a><br>
 
 
-
-
-
-<h4>devellopement d'applications</h4>
-<a href="#bid">commandes système accesible par interruption</a><br>
-<a href="fe.htm">format du fichier executable</a></br>
-
-
-<h4>devellopement du noyau</h4>
-<a href="#bid">description de la phase d'amorçage</a><br>
-<a href="organisation_memoire.htm">organisation mémoire</a><br>
-<a href="#bid">variables utillisé par le noyau</a><br>
+<h4>Annexes</h4>
+<a href="#termsp">termes Spéciaux</a><br>
+<a href="#erreurs">liste des codes d'erreurs</a><br>
+<a href="#services">liste des codes services</a><br>
 
 
 
@@ -40,11 +36,12 @@ la version actuellement en cours de dévellopement est la 0.9</br>
 
 
 
-<h3>préparer le noyau</h3>
+
+<h3><a id="prepnx"></a>préparer le noyau</h3>
 le noyau est une archive constitué du noyau de base et de fichiers optionnels
 <br/><br/>
 <h4>compiler la base du noyau</h4>
-simplement compiler le fichier SYST.ASM avec la commande "fasm SYST.ASM SYST.BAZ"
+simplement compiler le fichier SYST.ASM avec la commande <kbd>fasm SYST.ASM SYST.BAZ</kbd>
 <br/><br/>
 <h4>ajouter fichier optionnels</h4>
 avec l'utilitaire AJARCH on peut ajouter d'autres fichier au noyau de base.
@@ -56,31 +53,31 @@ il faut veiller a ce que le noyau ne dépasse pas 256Ko car c'est la limite maxi
 
 
 
-<h3>installer</h3>
-une fois le noyau prêt il faut encore l'associer a un bootloader qui se chargera de copier le noyau au bon endroit et de l'executer. il ny as aucune possibilité d'installer directement le systeme a partir d'
+<h3><a id="instal"></a>installer</h3>
+une fois le noyau prêt il faut encore l'associer a un bootloader qui se chargera de copier le noyau au bon endroit et de l’exécuter. il n’y as aucune possibilité d'installer directement le système a partir d'un autre système d'exploitation
 <br/><br/>
 
 <h4>amorçage sur disque dur partitionné en MBR</h4>
-il faut copier le noyau comme une simple image dans une partition de type 30h et en installant le programme de mbr MBR_BIOS. pour ça vous devez utiliser le logiciel partd (disponible uniquement pour ?????)
+il faut copier le noyau comme une simple image dans une partition de type 30h et en installant le programme de mbr MBR_BIOS. pour ça vous devez utiliser le logiciel partd (disponible uniquement pour SeaC)
 Si vous effectuez une installation sur un disque amovible, mettez la partition 30h a la fin du disque car certains windows ne prennent en compte que la première partition
 il faut bien sûr que le partitionnement soit de type MBR et qu'il n'y ait qu'une partition de type 30h sur le disque
 <br/><br/>
 <h4>amorçage par GRUB / multiboot1</h4>
-on peut transformer le noyau en image multiboot 1 en utilisant le programme ????.asm, apres il faudrat modifier la config de grub pour ajouter une possibilité de démarrer via cette image (voir le manuel de grub)
+on peut transformer le noyau en image multiboot 1 en utilisant le programme ????.asm, après il faudra modifier la config de grub pour ajouter une possibilité de démarrer via cette image (voir le manuel de grub)
 <br/><br/>
 <h4>amorçage par réseau</h4>
 on peut utiliser le noyau tel quel pour démarrer sur le réseau par bootp/pxe et tftp
 <br/><br/>
 <h4>amorçage sur systeme virtuel</h4>
-Si on souhaite utiliser le systeme sur une machine virtuelle, il suffit de générer une image de disquette 1.44Mo amorçable non formatté fat en utilisant le programme ????.asm. et de créer une machine virtuelle qui démarre sur la disquetteon peut transformer le noyau en , pour pouvoir le tester sur un émulateur (qemu et virtualbox par exemple)
+Si on souhaite utiliser le système sur une machine virtuelle, il suffit de générer une image de disquette 1.44Mo amorçable non formaté fat en utilisant le programme ????.asm. et de créer une machine virtuelle qui démarre sur la disquette on peut transformer le noyau en , pour pouvoir le tester sur un émulateur (qemu et virtualbox par exemple)
 
 
 
 
 <h3><a id="insgrub"></a>Installer Grub</h3>
-sous Windows:<br>
+<h4>sous Windows:</h4><br>
 <br>
-sous Linux:<br>
+<h4>sous Linux:</h4><br>
 entrez la commande suivante <kbd>sudo grub-install /dev/sdX</kbd> en remplaçant sbX par le nom du lecteur sur lequel vous souhaitez l'installer, plus d'info sur <a href="https://doc.ubuntu-fr.org/tutoriel/comment_restaurer_grub">la documentation Ubuntu</a><br>
 
 
@@ -188,11 +185,11 @@ int 68h à int 6Fh <em>inutilisé</em><br>
 
 
 <h2>Annexes</h2>
-<h3><a id="tsx"></a>Termes "spéciaux"</h3>
+<h3><a id="termsp"></a>Termes "spéciaux"</h3>
 UTF8Z -> chaine de caractère codé en UTF8 dont la fin est signalé par le caractère NULL (octet a zéro)<br>
 TECOP -> <a href="#term">terminal de commande principal</a><br>
 
-<h3>codes d'erreurs</h3>
+<h3><a id="erreurs"></a><h3>codes d'erreurs</h3>
 <table>
 <tr><td>code</td><td>signification</td></tr>
 <tr><td>0</td><td>fonction exécute sans erreur</td></tr>
@@ -222,7 +219,7 @@ TECOP -> <a href="#term">terminal de commande principal</a><br>
 </table>
 
 
-<h3>codes de services</h3>
+<h3><a id="services"></a>codes de services</h3>
 <table>
 <tr><td>code</td><td>signification</td></tr>
 <tr><td>0</td><td>aucun service</td></tr>
