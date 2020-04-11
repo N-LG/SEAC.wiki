@@ -36,12 +36,6 @@ la version actuellement en cours de dévellopement est la 0.9</br>
 
 
 
-<h3>démarrage du syteme d'exploitation</h3>
-
-pour démarrer il faut charger le noyau a l'adresse 5000h:0000h et l'executer en mode réel.le noyau initalise alors le systeme (mode protégé, mémoire, périphériques de base, etc..) puis execute 2 commande:<br/> 
--<kbd>ver</kbd> pour afficher le numéros de version en cours dans le journal<br/> 
--<kbd>ex #dm/cfg.sh</kbd> pour executer la liste de commande dans le fichier cfg.sh qui est dans le disque mémoire. si vous n'avez pas ajouté de fichier cfg.sh au noyau de base vous verrez alors un message d'erreur s'afficher<br/>
-
 
 
 
@@ -110,7 +104,7 @@ menuentry "Éteindre" {halt}<br>
 <h3><a id="prez"></a>fonctionnement</h3>
 SeaC est un système multitâche préemptif, une tache principale est chargé de l'affichage et la gestion du TECOP (lorsque celle ci est affiché), de l’interprétation des commandes envoyé au système, de la mise a jour de l'écran, et de quelques travaux periodique (gestion moteur disquette, etc...). les autres taches sont créer lorsque que l'on exécute une commande associé a un fichier exécutable
 
-le système utilise un journal ou chaque tache peut ecrire le résultat de ces opérations
+le système utilise un journal ou chaque tache peut écrire le résultat de ces opérations
 
 le système d'exploitation emploie le BIOS de l'ordinateur uniquement pour obtenir des informations sur les modes vidéo utilisables, pour changer le mode vidéo de la carte, et pour accéder a la mémoire vidéo en mode fenêtré par contre il s'avère que certains bios ont des effet de bord sur le fonctionnement du système, il est donc recommandé de limiter l'usage des fonction LV et MODV et de choisir des mode vidéo avec accès a la mémoire linéaire
 
@@ -141,6 +135,12 @@ deux lignes son réserve a l'affichage de la ligne de commande en cours de réda
 
 <h3><a id="fonc"></a>fonction système</h3>
 les fonctions système sont appelé par le mécanisme de l'interruption, ce
+
+
+<h3><a id="cmdi"></a>démarrage du syteme d'exploitation</h3>
+pour démarrer il faut charger le noyau a l'adresse 5000h:0000h et l'executer en mode réel.le noyau initalise alors le systeme (mode protégé, mémoire, périphériques de base, etc..) puis execute 2 commande:<br/> 
+-<kbd>ver</kbd> pour afficher le numéros de version en cours dans le journal<br/> 
+-<kbd>ex #dm/cfg.sh</kbd> pour executer la liste de commande dans le fichier cfg.sh qui est dans le disque mémoire. si vous n'avez pas ajouté de fichier cfg.sh au noyau de base vous verrez alors un message d'erreur s'afficher<br/>
 
 
 
