@@ -60,7 +60,7 @@ il faut copier le noyau "SYST.BAZ" comme une simple image dans une partition de 
 Si vous effectuez une installation sur un disque amovible, mettez la partition 30h a la fin du disque car certains windows ne prennent en compte que la première partition
 il faut bien sûr que le partitionnement soit de type MBR et qu'il n'y ait qu'une partition de type 30h sur le disque
 <h4>amorçage par GRUB / multiboot1</h4>
-on peut transformer le noyau en image multiboot 1 en utilisant le programme disquette.asm (avec la commande <kbd>fasm chargeur.asm CHARGEUR.IMB</kbd>, après il faudra modifier la config de grub pour ajouter une possibilité de démarrer via cette image <a href="#instgrub">(voir plus bas)</a><br>
+on peut transformer le noyau en image multiboot 1 en utilisant le programme chargeur.asm (avec la commande <kbd>fasm chargeur.asm CHARGEUR.IMB</kbd>, après il faudra modifier la config de grub pour ajouter une possibilité de démarrer via cette image <a href="#instgrub">(voir plus bas)</a><br>
 <h4>amorçage par réseau</h4>
 on peut utiliser le noyau "SYST.BAZ" tel quel pour démarrer sur le réseau par bootp/pxe et tftp, j'ai créer le programme "bootnet.asm" pour effectuer les amorçage par réseau mais actuellement je le déconseille (trop compliqué a utiliser: le paramétrage se fait dans le fichier source)
 <h4>amorçage sur machine virtuel</h4>
@@ -96,14 +96,17 @@ le système d'exploitation emploie le BIOS de l'ordinateur uniquement pour obten
 
 
 <h3><a id="nav">navigation entres les interfaces</h3>
-une fois le système initialisé le terminal de commande (TECOP, voir plus loin) s'affiche. les touches F11 et F12 permettent de naviguer entre les différentes interface, et la touche F10 permet de revenir a l'affichage du terminal de commande.
+une fois le système initialisé le terminal de commande (TECOP, voir plus loin) s'affiche. la combinaison de touche alt+tab permettent de changer d'interface, et la touche list (entre la touche win et ctrl de droite) ou le placement du curseur de la souris en haut a gauche permettent de revenir a l'affichage du terminal de commande.
 
 
 <h3><a id="term">Terminal de Commande Principal (TECOP)</h3>
 
 le TECOP est l'interface standard entre l'utilisateur et le système, l'écran s'organise de la façon suivante:
 ![](https://raw.githubusercontent.com/N-LG/SEAC/master/TECOP.png)
-
+les première lignes sont réservé a l'affichage des interfaces disponibles (si existante)<br/>
+les lignes suivante sont réservé à l'affichage du "journal"<br/>
+deux lignes sont réservé a l'affichage du dossier en cours d’utilisation<br/>
+deux lignes son réserve a l'affichage de la ligne de commande en cours de rédaction<br/>
 
 <br/>
 les touches réserve sont:<br/>
@@ -111,13 +114,12 @@ les flèche gauche et droite déplace le curseur dans la ligne de commande<br/>
 les flèche haut et bas font défiler le journal<br/>
 la touche début fait visionner le début du journal<br/>
 la touche fin permet de visualiser la fin du journal<br/>
+la touche inser permet de réutiliser la dernière commande envoyé au systeme<br/>
+les touches F1 à F12 permettent d'acceder directement a une des interfaces listé en au du tecop
+la souris permet d'acceder directement a une des interfaces listé en au du tecop simplement cliquant sur le nom de celle ci
 
 
 
-le système étant prévu pour un usage personnel uniquement, il n'y as pas de gestion multi utilisateur<br/>
-les première lignes sont réservé a l'affichage du "journal"<br/>
-deux lignes sont réservé a l'affichage du dossier en cours d’utilisation<br/>
-deux lignes son réserve a l'affichage de la ligne de commande en cours de rédaction<br/>
 
 <h3><a id="fonc"></a>fonction système</h3>
 les fonctions système sont appelé par le mécanisme de l'interruption, ce
