@@ -46,10 +46,6 @@ simplement compiler le fichier SYST.ASM avec la commande <kbd>fasm SYST.ASM SYST
 avec l'utilitaire AJARCH on peut ajouter d'autres fichier au noyau de base.
 tout les fichier ajouté au noyau de base seront mis dans le disque mémoire lors de l'initialisation.
 il faut veiller a ce que le noyau ne dépasse pas 256Ko car c'est la limite maximum que l'on peut utiliser durant la phase d'amorçage.
- 
-
-
-
 
 
 <h3><a id="instal"></a>installer</h3>
@@ -96,13 +92,14 @@ le système d'exploitation emploie le BIOS de l'ordinateur uniquement pour obten
 
 
 <h3><a id="nav">navigation entres les interfaces</h3>
-une fois le système initialisé le terminal de commande (TECOP, voir plus loin) s'affiche. la combinaison de touche alt+tab permettent de changer d'interface, et la touche list (entre la touche win et ctrl de droite) ou le placement du curseur de la souris en haut a gauche permettent de revenir a l'affichage du terminal de commande.
+une fois le système initialisé, le terminal de commande principale (TECOP, voir plus loin) s'affiche. la combinaison de touche alt+tab permettent de changer d'interface, et la touche list (entre la touche win et ctrl de droite) ou le placement du curseur de la souris en haut a gauche permettent de revenir a l'affichage du TECOP
 
 
 <h3><a id="term">Terminal de Commande Principal (TECOP)</h3>
 
 le TECOP est l'interface standard entre l'utilisateur et le système, l'écran s'organise de la façon suivante:
 ![](https://raw.githubusercontent.com/N-LG/SEAC/master/TECOP.png)
+<br/>
 les première lignes sont réservé a l'affichage des interfaces disponibles (si existante)<br/>
 les lignes suivante sont réservé à l'affichage du "journal"<br/>
 deux lignes sont réservé a l'affichage du dossier en cours d’utilisation<br/>
@@ -122,13 +119,13 @@ la souris permet d'acceder directement a une des interfaces listé en au du teco
 
 
 <h3><a id="fonc"></a>fonction système</h3>
-les fonctions système sont appelé par le mécanisme de l'interruption, ce
+
 
 
 <h3><a id="cmdi"></a>démarrage du syteme d'exploitation</h3>
-pour démarrer il faut charger le noyau a l'adresse 5000h:0000h et l'executer en mode réel.le noyau initalise alors le systeme (mode protégé, mémoire, périphériques de base, etc..) puis execute 2 commande:<br/> 
+pour démarrer il faut charger le noyau a l'adresse 5000h:0000h et l'executer en mode réel.le noyau initalise alors le systeme (mode protégé, mémoire, périphériques de base, etc..), définis le disque mémoire comme disque de travail et systeme, puis execute 2 commande:<br/> 
 -<kbd>ver</kbd> pour afficher le numéros de version en cours dans le journal<br/> 
--<kbd>ex #dm/cfg.sh</kbd> pour executer la liste de commande dans le fichier cfg.sh qui est dans le disque mémoire. si vous n'avez pas ajouté de fichier cfg.sh au noyau de base vous verrez alors un message d'erreur s'afficher<br/>
+-<kbd>ex cfg.sh</kbd> pour executer la liste de commande dans le fichier cfg.sh qui est dans le disque mémoire. si vous n'avez pas ajouté de fichier cfg.sh au noyau de base vous verrez alors un message d'erreur s'afficher<br/>
 
 
 
@@ -146,15 +143,15 @@ pour démarrer il faut charger le noyau a l'adresse 5000h:0000h et l'executer en
 <kbd>mtt XXX YYY</kbd> fixe le temps d’exécution de la tache XXX a la valeur YYY (unité de temps 2.5ms)<br>
 <kbd>ren XXX YYY</kbd> renomme le fichier XXX en YYY<br>
 <kbd>sup XXX</kbd> supprime le fichier XXX <br>
-<kbd>ver</kbd> affiche la version du système<br>
-<kbd>modv XXX</kbd> change le mode vidéo de l'écran pour le mode XXX<br>
-<kbd>stop XXX</kbd> arrête la tâche numéros XXX<br>
-<kbd>nd XXX</kbd> créer le dossier XXX<br>
+<kbd>ver</kbd> affiche la version du système<br/>
+<kbd>modv XXX</kbd> change le mode vidéo de l'écran pour le mode XXX<br/>
+<kbd>stop XXX</kbd> arrête la tâche numéros XXX<br/>
+<kbd>nd XXX</kbd> créer le dossier XXX<br/>
+<kbd>def XXX</kbd> charge le fichier de définition XXX<br/>
 
 
 
-
-lors de l’exécution d'une commande, le système vérifie d'abord si le premier mot de la commande correspond a une commande integré, ensuite le système cherche dans le dossier système si un fichier exécutable est du même nom que le verbe et si il est trouvé l’exécute . si le 
+lors de l’exécution d'une commande, le système vérifie d'abord si le premier mot de la commande correspond a une commande integré, ensuite le système cherche dans le dossier système puis dans le dossier de travail du TECOP si un fichier exécutable est du même nom que le verbe et si il est trouvé l’exécute. si aucun fichier n'est trouvé, on affiche un message d'erreur dans le journal 
 
 
 
