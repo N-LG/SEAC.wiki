@@ -1,6 +1,6 @@
 <h1>SEAC</h1>
 
-SEAC (Système d'exploitation approximativement complet) est un système d'exploitation développé pour ordinateur de type "PC" par N-LG pour son usage personnel.
+SEAC (Système d'Exploitation Approximativement Complet) est un système d'exploitation développé pour ordinateur de type "PC" par N-LG pour son usage personnel. c'est un systeme d'exploitation monolithique en 32bit. il n'y as pas de GUI, chaque application qui as besoin d'interfacer avec l'utilisateur utilise la totalité de l'écran. 
 Le logiciel est écrit exclusivement en assembleur pour processeur x386 et compilable par le logiciel <a href="http://flatassembler.net">FASM 1.70.16</a> Cette documentation a été rédigé pour définir proprement les caractéristique du système et dans l'éventualité peu probable que quelqu'un d'autre souhaite utiliser ou modifier ce logiciel. l'intégralité du code source est en "osef* source" </br>
 </br>
 la version actuellement en cours de développement est la 0.9b</br>
