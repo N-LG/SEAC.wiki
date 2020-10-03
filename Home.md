@@ -3,7 +3,7 @@
 SEAC (Système d'Exploitation Approximativement Complet) est un système d'exploitation développé pour ordinateur de type "PC" par N-LG pour son usage personnel. c'est un systeme d'exploitation monolithique en 32bit. il n'y as pas de GUI, chaque application qui as besoin d'interfacer avec l'utilisateur utilise la totalité de l'écran. 
 Le logiciel est écrit exclusivement en assembleur pour processeur x386 et compilable par le logiciel <a href="http://flatassembler.net">FASM 1.70.16</a> Cette documentation a été rédigé pour définir proprement les caractéristique du système et dans l'éventualité peu probable que quelqu'un d'autre souhaite utiliser ou modifier ce logiciel. l'intégralité du code source est en "osef* source" </br>
 </br>
-la version actuellement en cours de développement est la 0.9b</br>
+la version actuellement en cours de développement est la 0.18</br>
 
 
 
@@ -177,7 +177,7 @@ int 68h à int 6Fh <em>inutilisé</em><br>
 <h3><a id="termsp"></a>Termes "spéciaux"</h3>
 UTF8Z -> chaine de caractère codé en UTF8 dont la fin est signalé par le caractère NULL (octet a zéro)<br>
 TECOP -> <a href="#term">terminal de commande principal</a><br>
-osef source -> <a href="#osef"> (osef = On S'En Fout) c'est open source et vous pouvez en faire tout ce que vous voulez avec (même l'integrer a un projet fermé et payant) par contre l'osef source ne vous empêchera pas d'être un trou-du-cul si vous ne respectez pas les regles éthiques des hackers<br>
+osef source -> <a href="#osef"> (osef = On S'En Fout) c'est open source et vous pouvez en faire tout ce que vous voulez avec (même l’intégrer a un projet fermé et payant) par contre l'osef source ne vous empêchera pas d'être un trou-du-cul si vous utilisez ce code pour nuir a autrui<br>
 <br>
 <h3><a id="erreurs"></a><h3>codes d'erreurs</h3>
 <table>
