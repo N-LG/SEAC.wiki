@@ -41,10 +41,10 @@ la version actuellement en cours de développement est la 0.9b</br>
 le noyau est une archive constitué du noyau de base et de fichiers optionnels
 <br/><br/>
 <h4>compiler la base du noyau</h4>
-simplement compiler le fichier SYST.ASM avec la commande <kbd>fasm SYST.ASM SYST.BAZ</kbd>
+simplement compiler le fichier SYST.ASM avec la commande <kbd>fasm SYST.ASM SYST.BAZ</kbd> (<a href="https://github.com/N-LG/SEAC/blob/master/BIN/SYST.BAZ">version déjà compilé</a>)
 <br/><br/>
 <h4>ajouter fichier optionnels</h4>
-avec l'utilitaire AJARCH on peut ajouter d'autres fichier au noyau de base.
+avec l'utilitaire AJARCH (disponible uniquement pour SeaC) on peut ajouter d'autres fichier au noyau de base.
 tout les fichier ajouté au noyau de base seront mis dans le disque mémoire lors de l'initialisation.
 il faut veiller a ce que le noyau ne dépasse pas 256Ko car c'est la limite maximum que l'on peut utiliser durant la phase d'amorçage.
 
@@ -53,15 +53,15 @@ il faut veiller a ce que le noyau ne dépasse pas 256Ko car c'est la limite maxi
 une fois le noyau prêt il faut encore l'associer a un bootloader qui se chargera de copier le noyau au bon endroit et de l’exécuter. il n’y as aucune possibilité d'installer directement le système a partir d'un autre système d'exploitation
 
 <h4>amorçage sur disque dur partitionné en MBR</h4>
-il faut copier le noyau "SYST.BAZ" comme une simple image dans une partition de type 30h et en installant le programme de mbr "MBR_BIOS.BIN" pour ça vous devez utiliser le logiciel partd (disponible uniquement pour SeaC)
+il faut copier le noyau "SYST.BAZ" comme une simple image dans une partition de type 30h et en installant le programme de mbr "MBR_BIOS.MBR" pour ça vous devez utiliser le logiciel partd (disponible uniquement pour SeaC)
 Si vous effectuez une installation sur un disque amovible, mettez la partition 30h a la fin du disque car certains windows ne prennent en compte que la première partition
 il faut bien sûr que le partitionnement soit de type MBR et qu'il n'y ait qu'une partition de type 30h sur le disque
 <h4>amorçage par GRUB / multiboot1</h4>
-on peut transformer le noyau en image multiboot 1 en utilisant le programme chargeur.asm (avec la commande <kbd>fasm chargeur.asm CHARGEUR.IMB</kbd>, après il faudra modifier la config de grub pour ajouter une possibilité de démarrer via cette image <a href="#instgrub">(voir plus bas)</a><br>
+on peut transformer le noyau en image multiboot 1 en utilisant le programme chargeur.asm avec la commande <kbd>fasm chargeur.asm CHARGEUR.IMB</kbd>(<a href="https://github.com/N-LG/SEAC/blob/master/BIN/SEAC_BAZ.IMB">version déjà compilé</a>), après il faudra modifier la config de grub pour ajouter une possibilité de démarrer via cette image <a href="#instgrub">(voir plus bas)</a><br>
 <h4>amorçage par réseau</h4>
 on peut utiliser le noyau "SYST.BAZ" tel quel pour démarrer sur le réseau par bootp/pxe et tftp, j'ai créer le programme "bootnet.asm" pour effectuer les amorçage par réseau mais actuellement je le déconseille (trop compliqué a utiliser: le paramétrage se fait dans le fichier source)
 <h4>amorçage sur machine virtuel</h4>
-Si on souhaite utiliser le système sur une machine virtuelle, il suffit de générer une image de disquette 1.44Mo amorçable non formaté fat en utilisant le programme disquette.asm (avec la commande <kbd>fasm disquette.asm disquette.img</kbd>. et de créer une machine virtuelle qui démarre sur la disquette. fonctionne avec qemu et virtualbox
+Si on souhaite utiliser le système sur une machine virtuelle, il suffit de générer une image de disquette 1.44Mo amorçable non formaté fat en utilisant le programme disquette.asm avec la commande <kbd>fasm disquette.asm disquette.img</kbd>(<a href="https://github.com/N-LG/SEAC/blob/master/BIN/DISQUETTE.IMG">version déjà compilé</a>). et de créer une machine virtuelle qui démarre sur la disquette. fonctionne avec qemu et virtualbox
 
 <h3><a id="insgrub"></a>Grub</h3>
 <h4>Installer Grub avec Windows:</h4><br>
