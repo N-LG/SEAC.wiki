@@ -30,11 +30,33 @@ la version actuellement en cours de développement est la 0.18</br>
 
 
 
+le fonctionnement de la procédure d'amorçage est organisé en étage (comme une fusée)<br>
+étage 1: charge les autres étages en mémoire<br>
+étage 2: détecte la mémoire et les fonctions disponible et charge les étage 3 et 4 au bon endroit<br>
+étage 3: initialise le système<br>
+étage 4: les fichiers optionnel qui seront chargé en disque Ram<br>
+<br>
 
 
 
+l'étage 3 est commun as toutes les fasçons de démarréer le systeme, l'étage 4 peut être simplement remplit par le script d'action initial
+l'étage 1 et 2 dépende de la fasçon de démarrer le systeme
+
+démarrage par bios
 
 
+
+démarrage par réseau (pxe/bootp)
+
+
+
+démarrage par Grub
+l'étage 1 est assuré par Grub
+ETAGE2_IMB.ASM
+
+
+démarrage par UEFI (en projet)
+a suivre...<br>
 
 
 <h3><a id="prepnx"></a>préparer le noyau</h3>
@@ -177,7 +199,7 @@ int 68h à int 6Fh <em>inutilisé</em><br>
 <h3><a id="termsp"></a>Termes "spéciaux"</h3>
 UTF8Z -> chaine de caractère codé en UTF8 dont la fin est signalé par le caractère NULL (octet a zéro)<br>
 TECOP -> <a href="#term">terminal de commande principal</a><br>
-osef source -> <a href="#osef"> (osef = On S'En Fout) c'est open source et vous pouvez en faire tout ce que vous voulez avec (même l’intégrer a un projet fermé et payant) par contre l'osef source ne vous empêchera pas d'être un trou-du-cul si vous utilisez ce code pour nuir a autrui<br>
+<a href="#osef">osef source</a> -> (osef = On S'En Fout) c'est open source et vous pouvez en faire tout ce que vous voulez avec (même l’intégrer a un projet fermé et payant) il n'y as aucunes garanties concernant son bon fonctionnement par contre l'osef source ne vous empêchera pas d'être un trou-du-cul si vous utilisez ce code pour nuire a autrui<br>
 <br>
 <h3><a id="erreurs"></a><h3>codes d'erreurs</h3>
 <table>
