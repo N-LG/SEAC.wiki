@@ -89,13 +89,11 @@ Si on souhaite utiliser le système sur une machine virtuelle, il suffit de gén
 <h4>Installer Grub avec Windows:</h4><br>
 je recherche actuellement une méthode simple pour l'installer sous Windows mais hélas j'ai pas encore trouvé, si vous avez des suggestions contactez moi
 <h4>Installer Grub avec Linux:</h4><br>
-entrez la commande suivante (en administrateur) <kbd>grub2-install -v --no-floppy --boot-directory=[XXXXX] --removable --locales= --fonts= --target=i386-pc [YYYYY]</kbd> en remplaçant [XXXXX] et [YYYYY] 
-[XXXXX] = adresse du point de montage du dossier racine de la clef
-[YYYYY] = adresse physique de la clef
-
-
-
-plus d'info sur <a href="https://doc.ubuntu-fr.org/tutoriel/comment_restaurer_grub">la documentation Ubuntu</a><br>
+entrez la commande suivante (en administrateur) <kbd>grub2-install -v --no-floppy --boot-directory=[XXXXX] --removable --locales= --fonts= --target=i386-pc [YYYYY]</kbd> en remplaçant [XXXXX] et [YYYYY] <br/>
+[XXXXX] = adresse du point de montage du dossier racine de la clef<br/>
+[YYYYY] = adresse physique de la clef<br/>
+<br/>
+plus d'info sur <a href="https://doc.ubuntu-fr.org/tutoriel/comment_restaurer_grub">la documentation Ubuntu</a> ou <a href="https://blog.garamotte.net/posts/2015/10/18/fr-one-usb-key-to-boot-them-all.html">le site de marmotte</a> <br/><br/>
 <h4>Configurer Grub</h4>
 Grub utilise un fichier de configuration pour définir ce qui est présent dans le menu, celui se trouve dans le disque sur lequel est installé Grub a l'adresse "GRUB2/Grub.Cfg". 
 ouvrez le fichier avec un editeur de texte pour y ajouter ces lignes:<br>
