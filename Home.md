@@ -87,9 +87,15 @@ Si on souhaite utiliser le système sur une machine virtuelle, il suffit de gén
 
 <h3><a id="insgrub"></a>Grub</h3>
 <h4>Installer Grub avec Windows:</h4><br>
-je recherche actuellement une méthode simple pour l'installer sous windows mais hélas j'ai pas encore trouvé, si vous avez des suggestions contactez moi
+je recherche actuellement une méthode simple pour l'installer sous Windows mais hélas j'ai pas encore trouvé, si vous avez des suggestions contactez moi
 <h4>Installer Grub avec Linux:</h4><br>
-entrez la commande suivante <kbd>sudo grub-install /dev/sdX</kbd> en remplaçant sbX par le nom du lecteur sur lequel vous souhaitez l'installer, plus d'info sur <a href="https://doc.ubuntu-fr.org/tutoriel/comment_restaurer_grub">la documentation Ubuntu</a><br>
+entrez la commande suivante (en administrateur) <kbd>grub2-install -v --no-floppy --boot-directory=[XXXXX] --removable --locales= --fonts= --target=i386-pc [YYYYY]</kbd> en remplaçant [XXXXX] et [YYYYY] 
+[XXXXX] = adresse du point de montage du dossier racine de la clef
+[YYYYY] = adresse physique de la clef
+
+
+
+plus d'info sur <a href="https://doc.ubuntu-fr.org/tutoriel/comment_restaurer_grub">la documentation Ubuntu</a><br>
 <h4>Configurer Grub</h4>
 Grub utilise un fichier de configuration pour définir ce qui est présent dans le menu, celui se trouve dans le disque sur lequel est installé Grub a l'adresse "GRUB2/Grub.Cfg". 
 ouvrez le fichier avec un editeur de texte pour y ajouter ces lignes:<br>
