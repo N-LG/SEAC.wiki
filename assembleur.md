@@ -38,7 +38,7 @@ En assembleur x86 j'ai parlé des <a href="/?art=15">instructions contitionnels<
 
 
 <hr>
-déplacement de données
+<h2>déplacement de données</h2>
 
 <strong>mov</strong> <em>dest</em>,<em>scr</em>
 deplace les données de <em>scr</em> vers <em>dest</em>. <em>dest</em> peut être un registre processeur ou un emplacement mémoire, <em>scr</em> peut être aussi une constante. <em>dest</em> et <em>scr</em> doit avoir la même taille (octet, mot ou double mot). si on déplace une constante a un emplacement mémoire il faut préciser de quel type est l'emlacement mémoire, par exemple:
@@ -100,8 +100,6 @@ inverse tout les bit dans <em>dest</em>
 
 
 
-
-
 <hr>
 <h2>appel de sous fonctions</h2>
 
@@ -119,7 +117,7 @@ appel une sous fonction dans un autre segment de code situé a l'adresse <em>seg
 équivalent à:
 <code>push cs
 push eip  
-jmp segment:label
+jmp segment:label</code>
 
 <em>note: la valeur de eip correspond a l'adresse de l'instruction immédiatement après l'instruction call</em></code>
 
@@ -179,7 +177,7 @@ empile le registre des drapeaux 16/32 bits.
 dépile le registre des drapeaux 16/32 bits.
 
 
-si il y a une série d'instruction qui sont bien pratique en assembleur ce sont les instructions conditionnels
+<h2>instructions conditionnels</h2>
 
 il y a a ma conaissance 4 type d'instruction conditionnels:
 les saut conditionnel (Jccc) p271v2
@@ -210,79 +208,82 @@ code des conditions
 
 de nombreuse opérations modifient les bits spéciaux du processeur mais certaines sont plus uttilisé que d'autre:
 
-cmp dest,scr
+<h2>opération de test</h2>
+
+<strong>cmp</strong> <em>dest</em>,<em>scr</em><br/>
 compare dest par rapport a scr, pour cela le processeur execute l'instruction sub dest,scr mais sans sauvegarter le résultat dans dest
 
-test dest,scr 
+
+<strong>test</strong> <em>dest</em>,<em>scr</em><br/> 
 effectue un "and dest,scr" mais sans sauvegarder le resultat dans dest
 
-bt dest,x
+<strong>bt</strong> <em>dest</em>,<em>x</em><br/>
 charge le bit x dans le bit spécial CF
 
-btr dest,x
+<strong>btr</strong> <em>dest</em>,<em>x</em><br/>
 fait la même chose que l'instruction bt et met a 0 le bit x de dest
 
-bts dest,x
+<strong>bts</strong> <em>dest</em>,<em>x</em><br/>
 fait la même chose que l'instruction bt et met a 1 le bit x de dest
 
-<strong>btc dest,x</strong>
+<strong>btc</strong> <em>dest</em>,<em>x</em><br/>
 fait la même chose que l'instruction bt et inverse le bit x de dest
 
-<strong>clc</strong>
+<strong>clc</strong><br/>
 clear carry flag
 
-<strong>stc</strong>
+<strong>stc</strong><br/>
 set carry flag
 
-<strong>cmc</strong>
+<strong>cmc</strong><br/>
 inverse carry flag
 
-<strong>bswap</strong> 
+<strong>bswap</strong><br/> 
 byte swap
 Cette instruction échange l'ordre des octets de son opérande qui est obligatoirement un registre 32 bits. Les 4 octets sont permutés de telle façon que les bits 0-7 sont  échangés avec les bits de 24-31, et les bits 8-15 avec les bits 16-23. Cette instruction permet de convertir une valeur 32 bits entre bigendian et little endian.
 
 
-<strong>std</strong> 
+<strong>std</strong><br/> 
 set direction flag
 
-<strong>cld</strong>
+<strong>cld</strong><br/>
 clear direction flag
 
 
-<strong>sti</strong>
+<strong>sti</strong><br/>
 set interruption flag
 (autorise les irq)
 
-<strong>cli</strong>
+<strong>cli</strong><br/>
 interdit les irq
 
 
-si il y a des instruction dont on ne voie pas l'interet lorsque que l'on débute la programmation c'est bien les instruction de décalage de bit dans un mot
+<h2>instruction de décalage de bit dans un mot</h2>
 
-deux sens de décalage
-droite(right): décale n fois des MSB(bit de poid fort) vers les LSB(bit de poid faible)  
-gauche(left): décale n fois des LSB vers les MSB
-
-
-rol/ror
-décale les bit et réinjecte le bit sortie de l'autre coté, CF contient le dernier bit réinjecté
+<strong>sor</strong> <em>dest</em>,<em>scr</em><br/>
+<strong>rol</strong> <em>dest</em>,<em>scr</em><br/>
+décale les bit <em>scr</em> fois les bit de <em>scr</em> et réinjecte le bit sortie de l'autre coté, CF contient le dernier bit réinjecté<br/>
 ![](https://raw.githubusercontent.com/N-LG/SEAC/master/IMGWIKI/rorl.png)
 
-rcr/rcl
-décale les bit et réinjecte le bit sortie dans CF l'ancienne valeur de CF est alors injecté de l'autre coté
+<strong>rcr</strong> <em>dest</em>,<em>scr</em><br/>
+<strong>rcl</strong> <em>dest</em>,<em>scr</em><br/>
+décale les bit <em>scr</em> fois les bit de <em>scr</em> et réinjecte le bit sortie dans CF l'ancienne valeur de CF est alors injecté de l'autre coté<br/>
 ![](https://raw.githubusercontent.com/N-LG/SEAC/master/IMGWIKI/rcrl.png)
 
 
-shr
-décale les bit n fois les bit a droite, les LSB qui sortent sont perdu, les MSB qui sont injecté sont nul. cette instruction reviens a diviser par 2 puissance n un nombre non signé
+<strong>shr</strong> <em>dest</em>,<em>scr</em><br/>
+décale les bit <em>scr</em> fois les bit de <em>scr</em> a droite, les LSB qui sortent sont perdu, les MSB qui sont injecté sont nul. cette instruction reviens a diviser par 2 puissance n un nombre non signé<br/>
 ![](https://raw.githubusercontent.com/N-LG/SEAC/master/IMGWIKI/shr.png)
 
 shl/sal
-décale les bit n fois les bit a gauche, les MSB qui sortent sont perdu, les LSB qui sont injecté sont nul. ces instruction reviennennt a multiplier par 2 puissance n un nombre (signé ou non) a la compilation les deux instruction sont identique, 
+
+<strong>shl</strong> <em>dest</em>,<em>scr</em><br/>
+<strong>sal</strong> <em>dest</em>,<em>scr</em><br/>
+décale les bit <em>scr</em> fois les bit de <em>scr</em> a gauche, les MSB qui sortent sont perdu, les LSB qui sont injecté sont nul. ces instruction reviennennt a multiplier par 2 puissance n un nombre (signé ou non) a la compilation les deux instruction sont identique<br/>
 ![](https://raw.githubusercontent.com/N-LG/SEAC/master/IMGWIKI/shal.png)
 
-sar
-décale les bit n fois les bit a droite, les LSB qui sortent sont perdu, les MSB qui sont injecté on la valeur du MSB d'origine. cette instruction reviens a diviser par 2 puissance n un nombre signé
+<strong>sar</strong> <em>dest</em>,<em>scr</em><br/>
+décale les bit <em>scr</em> fois les bit de <em>scr</em> a droite, les LSB qui sortent sont perdu, les MSB qui sont injecté on la valeur du MSB d'origine. cette instruction reviens a diviser par 2 puissance n un nombre signé<br/>
 ![](https://raw.githubusercontent.com/N-LG/SEAC/master/IMGWIKI/sar.png)
 
 
