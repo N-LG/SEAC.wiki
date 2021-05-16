@@ -225,35 +225,35 @@ fait la même chose que l'instruction bt et met a 0 le bit x de dest
 bts dest,x
 fait la même chose que l'instruction bt et met a 1 le bit x de dest
 
-btc dest,x
+<strong>btc dest,x</strong>
 fait la même chose que l'instruction bt et inverse le bit x de dest
 
-clc
+<strong>clc</strong>
 clear carry flag
 
-stc
+<strong>stc</strong>
 set carry flag
 
-cmc
+<strong>cmc</strong>
 inverse carry flag
 
-bswap - byte swap
+<strong>bswap</strong> 
+byte swap
 Cette instruction échange l'ordre des octets de son opérande qui est obligatoirement un registre 32 bits. Les 4 octets sont permutés de telle façon que les bits 0-7 sont  échangés avec les bits de 24-31, et les bits 8-15 avec les bits 16-23. Cette instruction permet de convertir une valeur 32 bits entre bigendian et little endian.
 
 
-std 
+<strong>std</strong> 
 set direction flag
 
-cld
+<strong>cld</strong>
 clear direction flag
 
 
-sti
+<strong>sti</strong>
 set interruption flag
 (autorise les irq)
 
-cli
-
+<strong>cli</strong>
 interdit les irq
 
 
