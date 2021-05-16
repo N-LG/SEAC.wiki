@@ -266,26 +266,24 @@ gauche(left): décale n fois des LSB vers les MSB
 
 rol/ror
 décale les bit et réinjecte le bit sortie de l'autre coté, CF contient le dernier bit réinjecté
-<center><img src="img/rorl.png"></center>
+![](https://raw.githubusercontent.com/N-LG/SEAC/master/IMGWIKI/rorl.png)
 
 rcr/rcl
 décale les bit et réinjecte le bit sortie dans CF l'ancienne valeur de CF est alors injecté de l'autre coté
-<center><img src="img/rcrl.png"></center>
+![](https://raw.githubusercontent.com/N-LG/SEAC/master/IMGWIKI/rcrl.png)
 
 
 shr
 décale les bit n fois les bit a droite, les LSB qui sortent sont perdu, les MSB qui sont injecté sont nul. cette instruction reviens a diviser par 2 puissance n un nombre non signé
-<center><img src="img/shr.png"></center>
+![](https://raw.githubusercontent.com/N-LG/SEAC/master/IMGWIKI/shr.png)
 
 shl/sal
 décale les bit n fois les bit a gauche, les MSB qui sortent sont perdu, les LSB qui sont injecté sont nul. ces instruction reviennennt a multiplier par 2 puissance n un nombre (signé ou non) a la compilation les deux instruction sont identique, 
-<center><img src="img/shal.png"></center>
-
+![](https://raw.githubusercontent.com/N-LG/SEAC/master/IMGWIKI/shal.png)
 
 sar
 décale les bit n fois les bit a droite, les LSB qui sortent sont perdu, les MSB qui sont injecté on la valeur du MSB d'origine. cette instruction reviens a diviser par 2 puissance n un nombre signé
-<center><img src="img/sar.png"></center>
-
+![](https://raw.githubusercontent.com/N-LG/SEAC/master/IMGWIKI/sar.png)
 
 
 
