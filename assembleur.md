@@ -1,14 +1,3 @@
-voici le sommaire concernant les articles relatif a la programmation en assembleur disponible sur ce site.
-Ces articles ont pour but d'être que de simple résumé et pense bête, il n'ont pas été initialement pensé pour être lu par quelqu'un d'autre que moi  et si vous avez une question, je vous conseil de la poser sur le forum dédié a l'assembleur sur le site de <a href="http://www.developpez.net/forums/f20/autres-langages/assembleur">devellopez.com</a>
-
-<a href="?art=28">instructions de base</a>
-<a href="?art=15">instruction conditionnelles</a>
-<a href="?art=27">instruction de décalage</a>
-<span style="color:red;">directives FASM</span>(projet)
-<span style="color:red;">directives NASM</span>(projet)
-<span style="color:red;">Sous fonctions disponible sous linux</span>(projet)
-
-
 je suis désolé pour vous si vous debarquez ici via un quelconque moteur de recherche dans l'espoir de trouver un cours pour débutant sur le langage de programmation de nos bons vieux processeur 386. comme je ne suis pas trop méchant je vais vous indiquer ceux qui me semble bien foutu (et dans la langue de molière)
 <a href="http://asm.developpez.com/intro">cours par Haypo</a> (j'ai debuté avec celui la)
 <a href="http://benoit-m.developpez.com/assembleur/tutoriel/index.php">cours par Benoit-M</a>(j'ai continué sur celui la) 
@@ -18,37 +7,55 @@ je suis désolé pour vous si vous debarquez ici via un quelconque moteur de rec
 
 
 
+<h1>petit récapitulatif des instructions de base en assembleur x86</h1>
 
 
-
-
-
-
-pour finir voici une liste des site sur lequels trouver de la documentations sur les composants des pc et sur le fonctionnement du reseau
-<a href="http://www.stanislavs.org/helppc">Helppc</a>
-<a href="?art=12">commandes pour modem serie</a>
-<a href="http://www.frameip.com">frameip un bon site qui explique les protocoles de bas niveau</a>
-<a href="http://abcdrfc.free.fr">beaucoups de "request for comment" traduite en français</a>
-<a href="http://www.rfc-archive.org"> et les autres RFC (en anglais)</a>
-
-
-
-
-En assembleur x86 j'ai parlé des <a href="/?art=15">instructions contitionnels</a> et des <a href="/?art=27">instructions de décalage</a> mais j'ai oublié de parler des instructions de base! je corrige donc le tir en vous décrivant ici celles qui sont principalement uttilisé
-
-
-<hr>
 <h2>déplacement de données</h2>
 
-<strong>mov</strong> <em>dest</em>,<em>scr</em>
+<strong>mov</strong> <em>dest</em>,<em>scr</em><br/>
 deplace les données de <em>scr</em> vers <em>dest</em>. <em>dest</em> peut être un registre processeur ou un emplacement mémoire, <em>scr</em> peut être aussi une constante. <em>dest</em> et <em>scr</em> doit avoir la même taille (octet, mot ou double mot). si on déplace une constante a un emplacement mémoire il faut préciser de quel type est l'emlacement mémoire, par exemple:
 <code>mov byte[0],42 ;enregistre 42 dans l'octet d'adresse 0</code>
 
-rep movsb
 
-in
+<strong>in</strong> <em>dest</em>,<em>scr</em><br/>
+lit les données du port <em>scr</em> et les écrit dans <em>dest</em><br/>
+<em>dest</em> peut être al, ah, ou eax, <em>scr</em> peut être dx ou une constante 8 bits
 
-out
+<strong>out</strong> <em>dest</em>,<em>scr</em><br/>
+lit les données du port <em>scr</em> et les écrit dans <em>dest</em><br/>
+<em>dest</em> peut être dx ou une constante 8 bits, <em>scr</em> peut être al, ah, ou eax
+
+
+<em>rep</em> <strong>lodsb</strong><br/>
+copie ds:[esi] dans al et incrémente esi, <em>rep</em>est optionel et permet de répeter l'opération ecx fois (ecx vaut zéros a la fin de l'opération)
+
+<em>rep</em> <strong>lodsw</strong><br/>
+copie ds:[esi] dans ax et ajoute 2 à esi, <em>rep</em>est optionel et permet de répeter l'opération ecx fois (ecx vaut zéros a la fin de l'opération)
+
+<em>rep</em> <strong>lodsd</strong><br/>
+copie ds:[esi] dans eax et ajoute 4 à esi, <em>rep</em>est optionel et permet de répeter l'opération ecx fois (ecx vaut zéros a la fin de l'opération)
+
+<em>rep</em> <strong>stosb</strong><br/>
+copie al dans es:[edi] et incrémente edi, <em>rep</em>est optionel et permet de répeter l'opération ecx fois (ecx vaut zéros a la fin de l'opération)
+
+<em>rep</em> <strong>stosw</strong><br/>
+copie ax dans es:[edi] et  ajoute 2 à edi, <em>rep</em>est optionel et permet de répeter l'opération ecx fois (ecx vaut zéros a la fin de l'opération)
+
+<em>rep</em> <strong>stosd</strong><br/>
+copie eax dans es:[edi] et ajoute 4 edi, <em>rep</em>est optionel et permet de répeter l'opération ecx fois (ecx vaut zéros a la fin de l'opération)
+
+<em>rep</em> <strong>movsb</strong><br/>
+copie l'octet ds:[esi] dans es:[edi] et incrémente esi et edi, <em>rep</em>est optionel et permet de répeter l'opération ecx fois (ecx vaut zéros a la fin de l'opération)
+
+<em>rep</em> <strong>movsw</strong><br/>
+copie le mot ds:[esi] dans es:[edi] et  ajoute 2 à esi et edi, <em>rep</em>est optionel et permet de répeter l'opération ecx fois (ecx vaut zéros a la fin de l'opération)
+
+<em>rep</em> <strong>movsd</strong><br/>
+copie le double mot ds:[esi] dans es:[edi] et ajoute 4 à esi et edi, <em>rep</em>est optionel et permet de répeter l'opération ecx fois (ecx vaut zéros a la fin de l'opération)
+
+
+
+
 
 <hr>
 <h2>saut dans le programme</h2>
@@ -59,7 +66,6 @@ saute vers <em>label</em>, par exemple:
 ...
 blabla: ;une destination de saut est sinalé par deux point a la fin du nom</code> 
 
-pour les sauts conditionnels <a href="/?art=15">ici</a>
 
 <hr>
 <h2>opération arithmétiques</h2>
