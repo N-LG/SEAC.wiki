@@ -246,7 +246,7 @@ TECOP -> <a href="#term">terminal de commande principal</a><br>
 <tr><td>5</td><td>son</td></tr>
 <tr><td>6</td><td>réseau Ethernet</td></tr>
 <tr><td>7</td><td>reseau wifi</td></tr>
-<tr><td>8</td><td></td></tr>
+<tr><td>8</td><td>service dns</td></tr>
 <tr><td>9</td><td></td></tr>
 <tr><td>10</td><td>aucun service</td></tr>
 <tr><td>11 à 63</td><td>réservé pour les standard</td></tr>
