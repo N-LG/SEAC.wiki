@@ -46,28 +46,28 @@ fonctions générales<br>
 <a href="#int61_17">effacer la zone de copier/coller</a><br>
 <a href="#int61_18">lire le dossier de travail en cours</a><br>
 
-<a href="#int61_100">convertir chaine décimale asciiz en entier 32bits
-<a href="#int61_101">convertir chaine hexadécimale en entier 32bits
-<a href="#int61_102">convertir entier 32bits en chaine décimale asciiz
-<a href="#int61_103">convertir entier 32bits en chaine hexadécimale asciiz
-<a href="#int61_104">convertir entier 16bits en chaine hexadécimale asciiz
-<a href="#int61_105">convertir entier 8bits en chaine hexadécimale asciiz
+<a href="#int61_100">convertir chaine décimale asciiz en entier 32bits</a><br>
+<a href="#int61_101">convertir chaine hexadécimale en entier 32bits</a><br>
+<a href="#int61_102">convertir entier 32bits en chaine décimale asciiz</a><br>
+<a href="#int61_103">convertir entier 32bits en chaine hexadécimale asciiz</a><br>
+<a href="#int61_104">convertir entier 16bits en chaine hexadécimale asciiz</a><br>
+<a href="#int61_105">convertir entier 8bits en chaine hexadécimale asciiz</a><br>
 
-<a href="#int61_108">convertir chaine asciiz en adresse Ethernet 
-<a href="#int61_109">convertir chaine asciiz en adresse ipv4 
-<a href="#int61_110">convertir chaine asciiz en adresse ipv6 
-<a href="#int61_111">convertir adresse Ethernet en chaine asciiz
-<a href="#int61_112">convertir adresse ipv4 en chaine asciiz
-<a href="#int61_113">convertir adresse ipv6 en chaine asciiz
-<a href="#int61_114">convertir chaine asciiz en GUID/UUID
-<a href="#int61_115">convertir GUID/UUID en chaine asciiz
-<a href="#int61_116">convertir données base64 en données binaires
-<a href="#int61_117">convertir données binaires en base64 
-<a href="#int61_118">convertir données binaires en base64url
+<a href="#int61_108">convertir chaine asciiz en adresse Ethernet</a><br> 
+<a href="#int61_109">convertir chaine asciiz en adresse ipv4</a><br>
+<a href="#int61_110">convertir chaine asciiz en adresse ipv6</a><br>
+<a href="#int61_111">convertir adresse Ethernet en chaine asciiz</a><br>
+<a href="#int61_112">convertir adresse ipv4 en chaine asciiz</a><br>
+<a href="#int61_113">convertir adresse ipv6 en chaine asciiz</a><br>
+<a href="#int61_114">convertir chaine asciiz en GUID/UUID</a><br>
+<a href="#int61_115">convertir GUID/UUID en chaine asciiz</a><br>
+<a href="#int61_116">convertir données base64 en données binaires</a><br>
+<a href="#int61_117">convertir données binaires en base64</a><br> 
+<a href="#int61_118">convertir données binaires en base64url</a><br>
 
-<a href="#int61_150">calcul un crc16
-<a href="#int61_151">calcul un crc32
-<a href="#int61_152">décompresse une zone compressé par deflate
+<a href="#int61_150">calcul un crc16</a><br>
+<a href="#int61_151">calcul un crc32</a><br>
+<a href="#int61_152">décompresse une zone compressé par deflate</a><br>
 
 
 
