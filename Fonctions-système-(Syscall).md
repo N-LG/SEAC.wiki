@@ -9,15 +9,7 @@ si il y as plusieurs fonction disponible, le numéros de la fonction sera dans l
 <a href="#int64">int 64h</a> fonctions fichier<br>
 <a href="#int65">int 65h</a> fonction de communication inter-tâche<br>
 <a href="#int66">int 66h</a> fonctions port série et parallèles<br>
-<a href="#int67">int 67h</a> inutilisé<br>
 <a href="#int68">int 68h</a> fonctions périphériques usb<br>
-<a href="#int69">int 69h</a> inutilisé<br>
-<a href="#int6a">int 6Ah</a> inutilisé<br>
-<a href="#int6b">int 6Bh</a> inutilisé<br>
-<a href="#int6c">int 6Ch</a> inutilisé<br>
-<a href="#int6d">int 6Dh</a> inutilisé<br>
-<a href="#int6e">int 6Eh</a> inutilisé<br>
-<a href="#int6f">int 6Fh</a> inutilisé<br>
 
 
 <hr>
