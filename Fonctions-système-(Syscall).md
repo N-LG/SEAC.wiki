@@ -20,8 +20,8 @@ si il y as plusieurs fonction disponible, le numéros de la fonction sera dans l
 <a href="#int6f">int 6Fh</a> inutilisé<br>
 
 
-
-<h3><a id="int60"></a>int 60h</h3>
+<hr>
+<h2><a id="int60"></a>int 60h</h2>
 termine la tache en cours (pas d'argument)<br>
 
 <hr>
@@ -72,11 +72,12 @@ fonctions générales<br>
 
 
 <hr>
-<h3><a id="int61_0"></a>envouyer une commande au systeme</h3>
-<span>entrées:</span>
-<span>al = 0<br>ds:edx = pointeur vers la commande a envoyer sous la forme d'une chaine utf8Z</span><br>
-<span>sorties:</span>
-<span>eax = code d'erreur</span><br>
+<h3><a id="int61_0"></a>envoyer une commande au système</h3>
+<table border:0><tr><td>entrées:</td><td>
+al = 0<br>ds:edx = pointeur vers la commande a envoyer sous la forme d'une chaine utf8Z
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
 
 
 
@@ -86,43 +87,32 @@ fonctions générales<br>
 
 
 
-
-
-<h3><a id="int62"></a>int 62h</h3>
+<hr>
+<h2><a id="int62"></a>int 62h</h2>
 force la commutation de tâche (pas d'argument)<br>
 
-<h3><a id="int63"></a>int 63h</h3>
+<hr>
+<h2><a id="int63"></a>int 63h</h2>
 fonctions d'interface<br>
 
-<h3><a id="int64"></a>int 64h</h3>
+<hr>
+<h2><a id="int64"></a>int 64h</h2>
 fonctions fichier<br>
 
-<h3><a id="int65"></a>int 65h</h3>
+<hr>
+<h2><a id="int65"></a>int 65h</h2>
 fonction de communication inter-tâche<br>
 
-<h3><a id="int66"></a>int 66h</h3>
+<hr>
+<h2><a id="int66"></a>int 66h</h2>
 fonctions port série et parallèles<br>
 
-<h3><a id="int67"></a>int 67h</h3>
-inutilisé<br>
 
-<h3><a id="int68"></a>int 68h</h3>
+<hr>
+<h2><a id="int68"></a>int 68h</h2>
 fonctions périphériques usb
 
-<h3><a id="int69"></a>int 69h</h3>
-inutilisé<br>
-<h3><a id="int6a"></a>int 6Ah</h3>
-inutilisé<br>
-<h3><a id="int6b"></a>int 6Bh</h3>
-inutilisé<br>
-<h3><a id="int6c"></a>int 6Ch</h3>
-inutilisé<br>
-<h3><a id="int6d"></a>int 6Dh</h3>
-inutilisé<br>
-<h3><a id="int6e"></a>int 6Eh</h3>
-inutilisé<br>
-<h3><a id="int6f"></a>int 6Fh</h3>
-inutilisé<br>
+
 
 
 
