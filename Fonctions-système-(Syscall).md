@@ -172,6 +172,71 @@ eax = 32bit de poids faible du compteur temps<br>edx = 32bit de poids fort du co
 </td></tr></table>
 
 <hr>
+<h3><a id="int61_13"></a>lire  message système et message d'erreur</h3>
+<table><tr><td>entrées:</td><td>
+al = 13<br>ah = type de message (0 = système, 1 = erreur)<br>ds:edx = pointeur vers la zone ou copier le message sous la forme d'une chaine utf8Z<br>cl = numéros du message<br>ch = taille maximum du message
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
+
+<hr>
+<h3><a id="int61_14"></a>lire le journal système<h3>
+<table><tr><td>entrées:</td><td>
+al = 14<br>es:edx = pointeur vers la zone ou copier le journal sous la forme d'une chaine utf8Z<br>ecx = taille maximum du message
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
+
+<hr>
+<h3><a id="int61_15"></a>copier des données dans le presse papier<h3>
+<table><tr><td>entrées:</td><td>
+al = 15<br>es:edx = pointeur vers les données a copier<br>ecx = taille des données a copier
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
+
+<hr>
+<h3><a id="int61_16"></a>lire des données dans le presse papier<h3>
+<table><tr><td>entrées:</td><td>
+al = 16<br>es:edx = pointeur vers l'endroit ou il faut écrire le presse papier<br>ecx = taille des données a maximum que l'on peut écrire
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
+
+<hr>
+<h3><a id="int61_17"></a>effacer le contenue du presse papier<h3>
+<table><tr><td>entrées:</td><td>
+al = 17
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
+
+<hr>
+<h3><a id="int61_18"></a>lire l'adresse du dossier de travail<h3>
+<table><tr><td>entrées:</td><td>
+al = 18<br>es:edx = pointeur vers la zone de 512 octet ou copier l'adresse du dossier de travail sous la forme d'une chaine utf8Z
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
+
+<hr>
+<h3><a id="int61_100"></a>convertir une chaine de caractère représentant un nombre décimal<h3>
+<table><tr><td>entrées:</td><td>
+al = 100<br>ds:edx = pointeur vers la chaine a convertir
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur<br>ecx = valeur de ce nombre
+</td></tr></table>
+
+<hr>
+<h3><a id="int61_101"></a>convertir une chaine de caractère représentant un nombre hexadécimal<h3>
+<table><tr><td>entrées:</td><td>
+al = 101<br>ds:edx = pointeur vers la chaine a convertir
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur<br>ecx = valeur de ce nombre
+</td></tr></table>
+
+
+<hr>
 <h2><a id="int62"></a>int 62h</h2>
 force la commutation de tâche (pas d'argument)<br>
 
