@@ -132,6 +132,46 @@ eax = code d'erreur
 </td></tr></table>
 
 <hr>
+<h3><a id="int61_8"></a>modifier la taille d'un des segment de la tâche</h3>
+<table><tr><td>entrées:</td><td>
+al = 8<br>dx = sélecteur du segment a modifier<br>ecx = taille du segment souhaité
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
+
+<hr>
+<h3><a id="int61_9"></a>lire la date et l'heure</h3>
+<table><tr><td>entrées:</td><td>
+al = 9
+</td></tr><tr><td>sorties:</td><td>
+al = heure<br>ah = minute<br>bx = seconde (en millième)<br>dl = jour<br>dh = mois<br>cx = année
+</td></tr></table>
+
+<hr>
+<h3><a id="int61_10"></a>change le code de service de la tâche</h3>
+<table><tr><td>entrées:</td><td>
+al = 10<br>ah = code service
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
+
+<hr>
+<h3><a id="int61_11"></a>recherche des services</h3>
+<table><tr><td>entrées:</td><td>
+al = 11<br>ah = code service recherché<br>ds:edx = pointeur vers la zone ou copier la table des services<br>cl = nombre de service maximum dans la table
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
+
+<hr>
+<h3><a id="int61_12"></a>lire le compteur temps</h3>
+<table><tr><td>entrées:</td><td>
+al = 12
+</td></tr><tr><td>sorties:</td><td>
+eax = 32bit de poids faible du compteur temps<br>edx = 32bit de poids fort du compteur temps
+</td></tr></table>
+
+<hr>
 <h2><a id="int62"></a>int 62h</h2>
 force la commutation de tâche (pas d'argument)<br>
 
