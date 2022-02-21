@@ -24,7 +24,8 @@ si il y as plusieurs fonction disponible, le numéros de la fonction sera dans l
 <h3><a id="int60"></a>int 60h</h3>
 termine la tache en cours (pas d'argument)<br>
 
-<h3><a id="int61"></a>int 61h</h3>
+<hr>
+<h2><a id="int61"></a>int 61h</h2>
 fonctions générales<br>
 <a href="#int61_0">envoyer une commande au système</a><br>
 <a href="#int61_1">mettre en veille la tache</a><br>
@@ -45,14 +46,12 @@ fonctions générales<br>
 <a href="#int61_16">lire les données dans la zone de copier/coller</a><br>
 <a href="#int61_17">effacer la zone de copier/coller</a><br>
 <a href="#int61_18">lire le dossier de travail en cours</a><br>
-
 <a href="#int61_100">convertir chaine décimale asciiz en entier 32bits</a><br>
 <a href="#int61_101">convertir chaine hexadécimale en entier 32bits</a><br>
 <a href="#int61_102">convertir entier 32bits en chaine décimale asciiz</a><br>
 <a href="#int61_103">convertir entier 32bits en chaine hexadécimale asciiz</a><br>
 <a href="#int61_104">convertir entier 16bits en chaine hexadécimale asciiz</a><br>
 <a href="#int61_105">convertir entier 8bits en chaine hexadécimale asciiz</a><br>
-
 <a href="#int61_108">convertir chaine asciiz en adresse Ethernet</a><br> 
 <a href="#int61_109">convertir chaine asciiz en adresse ipv4</a><br>
 <a href="#int61_110">convertir chaine asciiz en adresse ipv6</a><br>
@@ -64,7 +63,6 @@ fonctions générales<br>
 <a href="#int61_116">convertir données base64 en données binaires</a><br>
 <a href="#int61_117">convertir données binaires en base64</a><br> 
 <a href="#int61_118">convertir données binaires en base64url</a><br>
-
 <a href="#int61_150">calcul un crc16</a><br>
 <a href="#int61_151">calcul un crc32</a><br>
 <a href="#int61_152">décompresse une zone compressé par deflate</a><br>
@@ -73,12 +71,12 @@ fonctions générales<br>
 
 
 
-
-
-
-
-
-
+<hr>
+<h3><a id="int61_0"></a>envouyer une commande au systeme</h3>
+<span>entrées:</span>
+<span>al = 0<br>ds:edx = pointeur vers la commande a envoyer sous la forme d'une chaine utf8Z</span><br>
+<span>sorties:</span>
+<span>eax = code d'erreur</span><br>
 
 
 
