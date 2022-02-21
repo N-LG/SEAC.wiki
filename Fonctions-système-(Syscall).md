@@ -67,25 +67,69 @@ fonctions générales<br>
 <a href="#int61_151">calcul un crc32</a><br>
 <a href="#int61_152">décompresse une zone compressé par deflate</a><br>
 
-
-
-
-
 <hr>
 <h3><a id="int61_0"></a>envoyer une commande au système</h3>
-<table border:0><tr><td>entrées:</td><td>
+<table><tr><td>entrées:</td><td>
 al = 0<br>ds:edx = pointeur vers la commande a envoyer sous la forme d'une chaine utf8Z
 </td></tr><tr><td>sorties:</td><td>
 eax = code d'erreur
 </td></tr></table>
 
+<hr>
+<h3><a id="int61_1"></a>mettre la tache en pause</h3>
+<table><tr><td>entrées:</td><td>
+al = 1<br>ecx = durée de la pause divisé par 2.5ms
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
 
+<hr>
+<h3><a id="int61_2"></a>obtenir l'ID de la tâche</h3>
+<table><tr><td>entrées:</td><td>
+al = 2
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur<br>bx = ID de la tache
+</td></tr></table>
 
+<hr>
+<h3><a id="int61_3"></a>lire la commande qui as appelé la tache</h3>
+<table><tr><td>entrées:</td><td>
+al = 3<br>ds:edx = zone de 512 octet ou sera écrit la commande
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
 
+<hr>
+<h3><a id="int61_4"></a>lire un argument de la tache (par numéro)</h3>
+<table><tr><td>entrées:</td><td>
+al = 4<br>ah = numéros de l'argument<br>ds:edx = pointeur vers la zone mémoire ou copier l'argument<br>cl = taille maximum (0=255)
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
 
+<hr>
+<h3><a id="int61_5"></a>lire un argument de la tache (par lettre)</h3>
+<table><tr><td>entrées:</td><td>
+al = 5<br>ah = lettre de l'argument<br>ds:edx = pointeur vers la zone mémoire ou copier l'argument<br>cl = taille maximum (0=255)
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
 
+<hr>
+<h3><a id="int61_6"></a>ajouter du texte dans le journal systeme</h3>
+<table><tr><td>entrées:</td><td>
+al = 6<br>ds:edx = pointeur vers le texte a écrire dans le journal sous la forme d'une chaine utf8Z
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
 
-
+<hr>
+<h3><a id="int61_7"></a>modifier le descripteur de la tâche</h3>
+<table><tr><td>entrées:</td><td>
+al = 7<br>ds:edx = pointeur vers le texte a écrire dans le descripteur de tache sous la forme d'une chaine utf8Z
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
 
 <hr>
 <h2><a id="int62"></a>int 62h</h2>
