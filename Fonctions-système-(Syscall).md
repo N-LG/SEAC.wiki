@@ -50,8 +50,8 @@ fonctions générales<br>
 <a href="#int61_111">convertir adresse Ethernet en chaine asciiz</a><br>
 <a href="#int61_112">convertir adresse ipv4 en chaine asciiz</a><br>
 <a href="#int61_113">convertir adresse ipv6 en chaine asciiz</a><br>
-<a href="#int61_114">convertir chaine asciiz en GUID/UUID</a><br>
-<a href="#int61_115">convertir GUID/UUID en chaine asciiz</a><br>
+<a href="#int61_114">convertir chaine utf8Z en GUID/UUID</a>(en cours de dévellopement)<br>
+<a href="#int61_115">convertir GUID/UUID en chaine utf8Z</a>(en cours de dévellopement)<br>
 <a href="#int61_116">convertir données base64 en données binaires</a><br>
 <a href="#int61_117">convertir données binaires en base64</a><br> 
 <a href="#int61_118">convertir données binaires en base64url</a><br>
@@ -226,6 +226,138 @@ al = 101<br>ds:edx = pointeur vers la chaine a convertir
 </td></tr><tr><td>sorties:</td><td>
 eax = code d'erreur<br>ecx = valeur de ce nombre
 </td></tr></table>
+
+<hr>
+<h3><a id="int61_102"></a>convertir un nombre 32bits en une chaine de caractère de sa représentation décimal<h3>
+<table><tr><td>entrées:</td><td>
+al = 102<br>ecx = nombre<br>ds:edx = pointeur vers une zone mémoire de 16 octet ou sera copié le résultat
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
+
+<hr>
+<h3><a id="int61_103"></a>convertir un nombre 32bits en une chaine de caractère de sa représentation hexadécimal<h3>
+<table><tr><td>entrées:</td><td>
+al = 103<br>ecx = nombre<br>ds:edx = pointeur vers une zone mémoire de 16 octet ou sera copié le résultat
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
+
+<hr>
+<h3><a id="int61_104"></a>convertir un nombre 16bits en une chaine de caractère de sa représentation hexadécimal<h3>
+<table><tr><td>entrées:</td><td>
+al = 104<br>ecx = nombre<br>ds:edx = pointeur vers une zone mémoire de 16 octet ou sera copié le résultat
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
+
+<hr>
+<h3><a id="int61_105"></a>convertir un nombre 8bits en une chaine de caractère de sa représentation hexadécimal<h3>
+<table><tr><td>entrées:</td><td>
+al = 105<br>ecx = nombre<br>ds:edx = pointeur vers une zone mémoire de 16 octet ou sera copié le résultat
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
+
+<hr>
+<h3><a id="int61_108"></a>convertir une chaine de caractère représentant une adresse ethernet en adresse ethernet codé comme dans une trame<h3>
+<table><tr><td>entrées:</td><td>
+al = 108<br>ds:ecx = pointeur vers l'adresse a convertir<br>ds:edx = pointeur vers une zone mémoire ou sera copié le résultat
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
+
+<hr>
+<h3><a id="int61_109"></a>convertir une chaine de caractère représentant une adresse ipv4 en adresse ipv4 codé comme dans une trame<h3>
+<table><tr><td>entrées:</td><td>
+al = 109<br>ds:ecx = pointeur vers l'adresse a convertir<br>ds:edx = pointeur vers une zone mémoire ou sera copié le résultat
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
+
+<hr>
+<h3><a id="int61_110"></a>convertir une chaine de caractère représentant une adresse ipv6 en adresse ipv6 codé comme dans une trame<h3>
+<table><tr><td>entrées:</td><td>
+al = 110<br>ds:ecx = pointeur vers l'adresse a convertir<br>ds:edx = pointeur vers une zone mémoire ou sera copié le résultat
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
+
+<hr>
+<h3><a id="int61_111"></a>convertir adresse ethernet codé comme dans une trame en une chaine de caractère représentant une adresse ethernet<h3>
+<table><tr><td>entrées:</td><td>
+al = 111<br>ds:ecx = pointeur vers la a zone ou ser copié le résultat<br>ds:edx = pointeur vers la chaine de caractère a convertir
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
+
+<hr>
+<h3><a id="int61_112"></a>convertir adresse ipv4 codé comme dans une trame en une chaine de caractère représentant une adresse ipv4<h3>
+<table><tr><td>entrées:</td><td>
+al = 112<br>ds:ecx = pointeur vers la a zone ou ser copié le résultat<br>ds:edx = pointeur vers la chaine de caractère a convertir
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
+
+<hr>
+<h3><a id="int61_113"></a>convertir adresse ipv6 codé comme dans une trame en une chaine de caractère représentant une adresse ipv6<h3>
+<table><tr><td>entrées:</td><td>
+al = 113<br>ds:ecx = pointeur vers la a zone ou ser copié le résultat<br>ds:edx = pointeur vers la chaine de caractère a convertir
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
+
+<hr>
+<h3><a id="int61_116"></a>convertir une chaine Base64(tout type) en binaire<h3>
+<table><tr><td>entrées:</td><td>
+al = 116<br>ds:esi = chaine en base64 a convertir<br>ecx = taille de la chaine<br>ds:edi = pointeur vers une zone mémoire ou sera copié le résultat
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
+
+<hr>
+<h3><a id="int61_117"></a>convertir donnée binaire en une chaine Base64 générale<h3>
+<table><tr><td>entrées:</td><td>
+al = 117<br>ds:esi = données binaire a convertir<br>ecx = taille des donnée<br>ds:edi = pointeur vers une zone mémoire ou sera copié le résultat
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
+
+<hr>
+<h3><a id="int61_118"></a>convertir donnée binaire en une chaine Base64 pour Url <h3>
+<table><tr><td>entrées:</td><td>
+al = 118<br>ds:esi = données binaire a convertir<br>ecx = taille des donnée<br>ds:edi = pointeur vers une zone mémoire ou sera copié le résultat
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
+
+
+<hr>
+<h3><a id="int61_150"></a>calcul un CRC16<h3>
+<table><tr><td>entrées:</td><td>
+al = 150<br>ds:esi = début de la chaine<br>ecx = Nb d'octet de la chaine<br>ax = valeur initiale du CRC<br>dx = "polynome"
+</td></tr><tr><td>sorties:</td><td>
+ax = valeur du CRC
+</td></tr></table>
+
+<hr>
+<h3><a id="int61_151"></a>calcul un CRC32<h3>
+<table><tr><td>entrées:</td><td>
+al = 151<br>ds:esi = début de la chaine<br>ecx = Nb d'octet de la chaine<br>eax = valeur initiale du CRC<br>edx = "polynome"
+</td></tr><tr><td>sorties:</td><td>
+eax = valeur du CRC
+</td></tr></table>
+
+<hr>
+<h3><a id="int61_152"></a>décompression deflate<h3>
+<table><tr><td>entrées:</td><td>
+al = 152<br>ds:esi = pointeur vers les données a décompresser<br>es:edi =  pointeur ver la zone ou seront décompressé les données
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
+
+
+
 
 
 <hr>
