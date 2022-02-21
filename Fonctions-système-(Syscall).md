@@ -281,28 +281,120 @@ al = 0<br>ah = options<br>dx = selecteur du segment a uttiliser pour la console
 eax = code d'erreur
 </td></tr></table>
 
+<hr>
+<h3><a id="int63_1"></a>fermeture console<h3>
+<table><tr><td>entrées:</td><td>
+al = 1
+</td></tr><tr><td>sorties:</td><td>
+aucunes sorties
+</td></tr></table>
 
+<hr>
+<h3><a id="int63_2"></a>lit les caractéristiques de l'écran<h3>
+<table><tr><td>entrées:</td><td>
+al = 2<br>ds:edx = pointeur ou copier la table des informations (voir ci dessous)
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
 
+<hr>
+<h3><a id="int63_3"></a>changement console affiché<h3>
+<table><tr><td>entrées:</td><td>
+al = 3<br>dx = id de la tâche que l'on souhaite afficher
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
 
+<hr>
+<h3><a id="int63_4"></a>lecture saisie clavier<h3>
+<table><tr><td>entrées:</td><td>
+al = 4
+</td></tr><tr><td>sorties:</td><td>
+al = code de touche ou du bouton souris (valeurs F0h à FFh)<br>ah = état des touche spéciales<br>ebx = 0 ou position X si souris<br>ecx = caractère associé a la touche ou position Y si souris
+</td></tr></table>
 
 <hr>
 <h2><a id="int64"></a>int 64h</h2>
 fonctions fichier<br>
 
+<a href="#int64_0">création console</a><br>
+;al=0  ouvrir fichier 
+;al=1  fermer le fichier
+;al=2  créer fichier
+;al=3  supprimer fichier
+;al=4  lit le fichier
+;al=5  ecrire dans le fichier
+;al=6  lit les attributs d'un fichier
+;al=7  ecrire les attributs d'un fichier
+;al=8  lire dans un secteur
+;al=9  ecrire dans un secteur
+;al=10 lire les information d'un disque
+;al=11 définit le msb du numéros de secteur lors des fonction 8 et 9
+;al=12 met a jour la table des partition d'un disque
+;al=13 definis vitesse disque
+;al=14 définis le msb de l'adresse de lecture/ecriture fichier (fonction 4 et 5)
+;al=15 réserve espace pour fichier
+;al=16 lit contenue répertoire
+;al=17 lit disques disponible
+;al=18 lit nombre de secteur et taille secteur
+
+
+
 <hr>
 <h2><a id="int65"></a>int 65h</h2>
 fonction de communication inter-tâche<br>
 
+<a href="#int65_0">création console</a><br>
+;al=0  ouverture canal
+;al=1  fermeture canal
+;al=2  tester changement descripteur
+;al=3  tester donnée disponible sur canaux
+;al=4  lire descripteur
+;al=5  ecrire descripteur
+;al=6  lire donnée sur canal
+;al=7  envoyer donnée sur canal
+;al=8  attendre changement descripteur sur canal
+;al=9  attendre donnée disponible sur canal
+;al=10 lire info sur canal
+
+
 <hr>
 <h2><a id="int66"></a>int 66h</h2>
 fonctions port série et parallèles<br>
-
+<a href="#int66_0">création console</a><br>
+;al=0 envoyer octet
+;al=1 envoyer chaine
+;al=2 reçevoir octet
+;al=3 reçevoir chaine
+;al=4 lecture des bit de controle des ports 
+;al=5 ecriture des bit de controle des ports
+;al=6 configurer port 
+;al=7 reserver accès port
+;al=8 liberer accès port
+;al=9 changer la taille de la zt de reception
 
 <hr>
 <h2><a id="int68"></a>int 68h</h2>
 fonctions périphériques usb
+<a href="#int68_0">réservation périphérique</a><br>
+<a href="#int68_0">réservation périphérique</a><br>
+<a href="#int68_0">réservation périphérique</a><br>
+<a href="#int68_0">réservation périphérique</a><br>
+cmp al,0   ;
+je sf_usb_reserve
+cmp al,1   ;liberation acces périphérique
+je sf_usb_libere
 
-
-
+cmp al,2   ;lecture descripteur
+je sfusb_lec_desc
+cmp al,3   ;selection configuration actuelle
+je sfusb_active_config
+;cmp al,4   ;lecture configuration actuelle
+;cmp al,5   ;envoie commande brute
+;cmp al,6   ;envoie donnée bulk
+;cmp al,7   ;reception donnée bulk
+;cmp al,8   ;ouverture connexion isocrone vers terminaison
+;cmp al,9   ;ouverture connexion interruption vers terminaison
+;cmp al,10  ;fermeture connexion iso ou int
 
 
