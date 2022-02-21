@@ -244,6 +244,47 @@ force la commutation de tâche (pas d'argument)<br>
 <h2><a id="int63"></a>int 63h</h2>
 fonctions d'interface<br>
 
+
+<a href="#int63_0">création console</a><br>
+<a href="#int63_1">suppression console</a><br>
+<a href="#int63_2">obtenir information écran</a><br>
+<a href="#int63_3">change la console affiché</a><br>
+<a href="#int63_5">obtient le caractère+touche de la fifo de réception clavier</a><br>
+<a href="#int63_6">acquisition d'une chaine de caractère validé par entrée</a><br>
+<a href="#int63_7">demande la mise a jour complète de l'écran</a><br>
+<a href="#int63_8">demande la mise a jour partielle de l'écran</a><br>
+<a href="#int63_10">écrire une chaine utf8Z a une position défini</a><br>
+<a href="#int63_11">écrire une chaine a la position du curseur</a><br>
+<a href="#int63_12">définir la position du curseur</a><br>
+<a href="#int63_13">système de choix par menu</a><br>
+<a href="#int63_14">barre de progression mode texte</a><br>
+<a href="#int63_21">dessine un pixel a la position x y avec une couleur prédéterminé</a><br>
+<a href="#int63_22">dessiner un carré de couleur avec une couleur prédéterminé</a><br>
+<a href="#int63_23">dessiner un segment avec une couleur prédéterminé</a><br>
+<a href="#int63_24">dessiner un disque avec une couleur prédéterminé</a><br>
+<a href="#int63_25">écrire une chaine a la position x y</a><br>
+<a href="#int63_26">écrire une chaine a la position x y suivant une largeur maximale</a><br>
+<a href="#int63_27">écrire une image a la position x y</a><br>
+<a href="#int63_50">crée une image vide</a><br>
+<a href="#int63_51">lit les caractéristiques d'un fichier image</a><br>
+<a href="#int63_52">lit l'image d'un fichier image</a><br>
+<a href="#int63_53">déplace une image avec réadaptation de la taille</a><br>
+<a href="#int63_54">déplace un fragment d'image</a><br>
+<a href="#int63_55">insère une image dans une autre</a><br>
+
+
+<hr>
+<h3><a id="int63_0"></a>création console<h3>
+<table><tr><td>entrées:</td><td>
+al = 0<br>ah = options<br>dx = selecteur du segment a uttiliser pour la console
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
+
+
+
+
+
 <hr>
 <h2><a id="int64"></a>int 64h</h2>
 fonctions fichier<br>
