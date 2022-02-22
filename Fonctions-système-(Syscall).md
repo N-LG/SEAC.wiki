@@ -335,7 +335,7 @@ eax = code d'erreur
 <hr>
 <h3><a id="int61_150"></a>calcul un CRC16<h3>
 <table><tr><td>entrées:</td><td>
-al = 150<br>ds:esi = début de la chaine<br>ecx = Nb d'octet de la chaine<br>ax = valeur initiale du CRC<br>dx = "polynome"
+al = 150<br>ds:esi = début de la chaine<br>ecx = Nb d'octet de la chaine<br>bx = valeur initiale du CRC<br>dx = "polynome"
 </td></tr><tr><td>sorties:</td><td>
 ax = valeur du CRC
 </td></tr></table>
@@ -343,7 +343,7 @@ ax = valeur du CRC
 <hr>
 <h3><a id="int61_151"></a>calcul un CRC32<h3>
 <table><tr><td>entrées:</td><td>
-al = 151<br>ds:esi = début de la chaine<br>ecx = Nb d'octet de la chaine<br>eax = valeur initiale du CRC<br>edx = "polynome"
+al = 151<br>ds:esi = début de la chaine<br>ecx = Nb d'octet de la chaine<br>ebx = valeur initiale du CRC<br>edx = "polynome"
 </td></tr><tr><td>sorties:</td><td>
 eax = valeur du CRC
 </td></tr></table>
