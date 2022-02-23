@@ -430,12 +430,190 @@ eax = code d'erreur
 </td></tr></table>
 
 <hr>
-<h3><a id="int63_4"></a>lecture saisie clavier<h3>
+<h3><a id="int63_5"></a>lecture saisie clavier<h3>
 <table><tr><td>entrées:</td><td>
-al = 4
+al = 5
 </td></tr><tr><td>sorties:</td><td>
 al = code de touche ou du bouton souris (valeurs F0h à FFh)<br>ah = état des touche spéciales<br>ebx = 0 ou position X si souris<br>ecx = caractère associé a la touche ou position Y si souris
 </td></tr></table>
+
+;????????????????????????????????
+
+<hr>
+<h3><a id="int63_6"></a>acquisition d'une chaine de caractère validé par entrée<h3>
+<table><tr><td>entrées:</td><td>
+al = 6
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
+
+
+<hr>
+<h3><a id="int63_7"></a>demande la mise a jour complète de l'écran<h3>
+<table><tr><td>entrées:</td><td>
+al = 7
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
+
+<hr>
+<h3><a id="int63_8"></a>demande la mise a jour partielle de l'écran<h3>
+<table><tr><td>entrées:</td><td>
+al = 8
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
+
+
+
+
+<hr>
+<h3><a id="int63_10"></a>écrire une chaine utf8Z a une position défini<h3>
+<table><tr><td>entrées:</td><td>
+al = 10
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
+
+<hr>
+<h3><a id="int63_11"></a>écrire une chaine a la position du curseur<h3>
+<table><tr><td>entrées:</td><td>
+al = 11
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
+
+
+<hr>
+<h3><a id="int63_12"></a>définir la position du curseur<h3>
+<table><tr><td>entrées:</td><td>
+al = 12
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
+
+
+<hr>
+<h3><a id="int63_13"></a>système de choix par menu<h3>
+<table><tr><td>entrées:</td><td>
+al = 13
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
+
+<hr>
+<h3><a id="int63_14"></a>barre de progression mode texte<h3>
+<table><tr><td>entrées:</td><td>
+al = 14
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
+
+<hr>
+<h3><a id="int63_21"></a>dessine un pixel a la position x y avec une couleur prédéterminé<h3>
+<table><tr><td>entrées:</td><td>
+al = 21
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
+
+<hr>
+<h3><a id="int63_22"></a>dessiner un carré de couleur avec une couleur prédéterminé<h3>
+<table><tr><td>entrées:</td><td>
+al = 22
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
+
+<hr>
+<h3><a id="int63_23"></a>dessiner un segment avec une couleur prédéterminé<h3>
+<table><tr><td>entrées:</td><td>
+al = 23
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
+
+<hr>
+<h3><a id="int63_24"></a>dessiner un disque avec une couleur prédéterminé<h3>
+<table><tr><td>entrées:</td><td>
+al = 24
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
+
+<hr>
+<h3><a id="int63_25"></a>écrire une chaine a la position x y<h3>
+<table><tr><td>entrées:</td><td>
+al = 25
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
+
+<hr>
+<h3><a id="int63_26"></a>écrire une chaine a la position x y suivant une largeur maximale<h3>
+<table><tr><td>entrées:</td><td>
+al = 26
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
+
+<hr>
+<h3><a id="int63_27"></a>écrire une image a la position x y<h3>
+<table><tr><td>entrées:</td><td>
+al = 27
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
+
+<hr>
+<h3><a id="int63_50"></a>crée une image vide<h3>
+<table><tr><td>entrées:</td><td>
+al = 50
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
+
+<hr>
+<h3><a id="int63_51"></a>lit les caractéristiques d'un fichier image<h3>
+<table><tr><td>entrées:</td><td>
+al = 51
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
+
+<hr>
+<h3><a id="int63_52"></a>lit l'image d'un fichier image<h3>
+<table><tr><td>entrées:</td><td>
+al = 52
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
+
+<hr>
+<h3><a id="int63_53"></a>déplace une image avec réadaptation de la taille<h3>
+<table><tr><td>entrées:</td><td>
+al = 53
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
+
+<hr>
+<h3><a id="int63_54"></a>déplace un fragment d'image<h3>
+<table><tr><td>entrées:</td><td>
+al = 54
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
+
+<hr>
+<h3><a id="int63_55"></a>insère une image dans une autre<h3>
+<table><tr><td>entrées:</td><td>
+al = 55
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
+
+
 
 <hr>
 <h2><a id="int64"></a>int 64h</h2>
@@ -461,6 +639,161 @@ fonctions fichier<br>
 <a href="#int64_17">lit disques disponible</a><br>
 <a href="#int64_18">lit nombre de secteur et taille secteur</a><br>
 
+<hr>
+<h3><a id="int64_0"></a>ouvrir fichier<h3>
+<table><tr><td>entrées:</td><td>
+al = 0
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
+
+<hr>
+<h3><a id="int64_1"></a>fermer fichier<h3>
+<table><tr><td>entrées:</td><td>
+al = 1
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
+
+<hr>
+<h3><a id="int64_2"></a>créer fichier<h3>
+<table><tr><td>entrées:</td><td>
+al = 2
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
+
+<hr>
+<h3><a id="int64_3"></a>supprimer fichier<h3>
+<table><tr><td>entrées:</td><td>
+al = 3
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
+
+<hr>
+<h3><a id="int64_4"></a>lit le fichier<h3>
+<table><tr><td>entrées:</td><td>
+al = 4
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
+
+<hr>
+<h3><a id="int64_5"></a>ecrire dans le fichier<h3>
+<table><tr><td>entrées:</td><td>
+al = 5
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
+
+<hr>
+<h3><a id="int64_6"></a>lit les attributs d'un fichier<h3>
+<table><tr><td>entrées:</td><td>
+al = 6
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
+
+<hr>
+<h3><a id="int64_7"></a>ecrire les attributs d'un fichier<h3>
+<table><tr><td>entrées:</td><td>
+al = 7
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
+
+<hr>
+<h3><a id="int64_8"></a>lire dans un secteur<h3>
+<table><tr><td>entrées:</td><td>
+al = 8
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
+
+<hr>
+<h3><a id="int64_9"></a>ecrire dans un secteur<h3>
+<table><tr><td>entrées:</td><td>
+al = 9
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
+
+<hr>
+<h3><a id="int64_10"></a>lire les information d'un disque<h3>
+<table><tr><td>entrées:</td><td>
+al = 10
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
+
+<hr>
+<h3><a id="int64_11"></a>définit le msb du numéros de secteur lors des fonction 8 et 9<h3>
+<table><tr><td>entrées:</td><td>
+al = 11
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
+
+<hr>
+<h3><a id="int64_12"></a>met a jour la table des partition d'un disque<h3>
+<table><tr><td>entrées:</td><td>
+al = 12
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
+
+<hr>
+<h3><a id="int64_13"></a>definis vitesse disque<h3>
+<table><tr><td>entrées:</td><td>
+al = 13
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
+
+<hr>
+<h3><a id="int64_14"></a>définis le msb de l'adresse de lecture/ecriture fichier (fonction 4 et 5)<h3>
+<table><tr><td>entrées:</td><td>
+al = 14
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
+
+<hr>
+<h3><a id="int64_15"></a>réserve espace pour fichier<h3>
+<table><tr><td>entrées:</td><td>
+al = 15
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
+
+<hr>
+<h3><a id="int64_16"></a>lit contenue répertoire<h3>
+<table><tr><td>entrées:</td><td>
+al = 16
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
+
+<hr>
+<h3><a id="int64_17"></a>lit disques disponible<h3>
+<table><tr><td>entrées:</td><td>
+al = 17
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
+
+<hr>
+<h3><a id="int64_18"></a>lit nombre de secteur et taille secteur<h3>
+<table><tr><td>entrées:</td><td>
+al = 18
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
+
+
+
+
 
 
 <hr>
@@ -478,6 +811,96 @@ fonction de communication inter-tâche<br>
 <a href="#int65_8">attendre changement descripteur sur canal</a><br>
 <a href="#int65_9">attendre donnée disponible sur canal</a><br>
 <a href="#int65_10">lire info sur canal</a><br>
+
+<hr>
+<h3><a id="int65_0"></a>ouverture canal<h3>
+<table><tr><td>entrées:</td><td>
+al = 0
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
+
+<hr>
+<h3><a id="int65_1"></a>fermeture canal<h3>
+<table><tr><td>entrées:</td><td>
+al = 1
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
+
+<hr>
+<h3><a id="int65_2"></a>tester changement descripteur<h3>
+<table><tr><td>entrées:</td><td>
+al = 2
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
+
+<hr>
+<h3><a id="int65_3"></a>tester donnée disponible sur canaux<h3>
+<table><tr><td>entrées:</td><td>
+al = 3
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
+
+<hr>
+<h3><a id="int65_4"></a>lire descripteur<h3>
+<table><tr><td>entrées:</td><td>
+al = 4
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
+
+<hr>
+<h3><a id="int65_5"></a>ecrire descripteur<h3>
+<table><tr><td>entrées:</td><td>
+al = 5
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
+
+<hr>
+<h3><a id="int65_6"></a>lire donnée sur canal<h3>
+<table><tr><td>entrées:</td><td>
+al = 6
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
+
+<hr>
+<h3><a id="int65_7"></a>envoyer donnée sur canal<h3>
+<table><tr><td>entrées:</td><td>
+al = 7
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
+
+<hr>
+<h3><a id="int65_8"></a>attendre changement descripteur sur canal<h3>
+<table><tr><td>entrées:</td><td>
+al = 8
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
+
+<hr>
+<h3><a id="int65_9"></a>attendre donnée disponible sur canal<h3>
+<table><tr><td>entrées:</td><td>
+al = 9
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
+
+<hr>
+<h3><a id="int65_10"></a>lire info sur canal<h3>
+<table><tr><td>entrées:</td><td>
+al = 10
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
+
+
 
 
 
@@ -497,6 +920,92 @@ fonctions port série et parallèles<br>
 
 
 <hr>
+<h3><a id="int66_0"></a>envoyer octet<h3>
+<table><tr><td>entrées:</td><td>
+al = 0
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
+
+<hr>
+<h3><a id="int66_1"></a>envoyer chaine<h3>
+<table><tr><td>entrées:</td><td>
+al = 1
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
+
+<hr>
+<h3><a id="int66_2"></a>reçevoir octet<h3>
+<table><tr><td>entrées:</td><td>
+al = 2
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
+
+<hr>
+<h3><a id="int66_3"></a>reçevoir chaine<h3>
+<table><tr><td>entrées:</td><td>
+al = 3
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
+
+<hr>
+<h3><a id="int66_4"></a>lecture des bit de controle des ports<h3>
+<table><tr><td>entrées:</td><td>
+al = 4
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
+
+<hr>
+<h3><a id="int66_5"></a>ecriture des bit de controle des ports<h3>
+<table><tr><td>entrées:</td><td>
+al = 5
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
+
+<hr>
+<h3><a id="int66_6"></a>configurer port<h3>
+<table><tr><td>entrées:</td><td>
+al = 6
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
+
+<hr>
+<h3><a id="int66_7"></a>reserver accès port<h3>
+<table><tr><td>entrées:</td><td>
+al = 7
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
+
+<hr>
+<h3><a id="int66_8"></a>liberer accès port<h3>
+<table><tr><td>entrées:</td><td>
+al = 8
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
+
+<hr>
+<h3><a id="int66_9"></a>changer la taille de la zt de reception<h3>
+<table><tr><td>entrées:</td><td>
+al = 9
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
+
+
+
+
+
+
+
+<hr>
 <h2><a id="int68"></a>int 68h</h2>
 fonctions périphériques usb<br>
 <a href="#int68_0">réservation périphérique</a><br>
@@ -513,4 +1022,92 @@ fonctions périphériques usb<br>
 
 
 
+
+<hr>
+<h3><a id="int68_0"></a>réservation périphérique<h3>
+<table><tr><td>entrées:</td><td>
+al = 0
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
+
+<hr>
+<h3><a id="int68_1"></a>liberation acces périphérique<h3>
+<table><tr><td>entrées:</td><td>
+al = 1
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
+
+<hr>
+<h3><a id="int68_2"></a>lecture descripteur<h3>
+<table><tr><td>entrées:</td><td>
+al = 2
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
+
+<hr>
+<h3><a id="int68_3"></a>selection configuration actuelle<h3>
+<table><tr><td>entrées:</td><td>
+al = 3
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
+
+<hr>
+<h3><a id="int68_4"></a>lecture configuration actuelle<h3>
+<table><tr><td>entrées:</td><td>
+al = 4
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
+
+<hr>
+<h3><a id="int68_5"></a>envoie commande brute<h3>
+<table><tr><td>entrées:</td><td>
+al = 5
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
+
+<hr>
+<h3><a id="int68_6"></a>envoie donnée bulk<h3>
+<table><tr><td>entrées:</td><td>
+al = 6
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
+
+<hr>
+<h3><a id="int68_7"></a>reception donnée bulk<h3>
+<table><tr><td>entrées:</td><td>
+al = 7
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
+
+<hr>
+<h3><a id="int68_8"></a>ouverture connexion isocrone vers terminaison<h3>
+<table><tr><td>entrées:</td><td>
+al = 8
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
+
+<hr>
+<h3><a id="int68_9"></a>ouverture connexion interruption vers terminaison<h3>
+<table><tr><td>entrées:</td><td>
+al = 9
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
+
+<hr>
+<h3><a id="int68_10"></a>fermeture connexion iso ou int<h3>
+<table><tr><td>entrées:</td><td>
+al = 10
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur
+</td></tr></table>
 
