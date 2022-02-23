@@ -437,16 +437,13 @@ al = 5
 al = code de touche ou du bouton souris (valeurs F0h à FFh)<br>ah = état des touche spéciales<br>ebx = 0 ou position X si souris<br>ecx = caractère associé a la touche ou position Y si souris
 </td></tr></table>
 
-;????????????????????????????????
-
 <hr>
-<h3><a id="int63_6"></a>acquisition d'une chaine de caractère validé par entrée<h3>
+<h3><a id="int63_6"></a>acquisition d'une chaine<h3>
 <table><tr><td>entrées:</td><td>
-al = 6
+al = 6<br>ah = couleur<br>ds:edx=adresse ou sera ecrit la chaine (avec chaine de pré remplissage obligatoire)<br>ecx = nombre d'octet max
 </td></tr><tr><td>sorties:</td><td>
-eax = code d'erreur
+al = code touche qui a validé la saisie
 </td></tr></table>
-
 
 <hr>
 <h3><a id="int63_7"></a>demande la mise a jour complète de l'écran<h3>
@@ -459,18 +456,15 @@ eax = code d'erreur
 <hr>
 <h3><a id="int63_8"></a>demande la mise a jour partielle de l'écran<h3>
 <table><tr><td>entrées:</td><td>
-al = 8
+al = 8<br>ebx = coordonnée X coin supérieur gauche<br>ecx = coordonnée Y coin supérieur gauche<br>esi = coordonné X coin inférieur droit<br>edi = coordonné X coin inférieur droit
 </td></tr><tr><td>sorties:</td><td>
 eax = code d'erreur
 </td></tr></table>
 
-
-
-
 <hr>
 <h3><a id="int63_10"></a>écrire une chaine utf8Z a une position défini<h3>
 <table><tr><td>entrées:</td><td>
-al = 10
+al = 10<br>ah = couleur<br>ds:edx = pointeur vers chaine de caractère utf8z<br>ebx = position en X<br>ecx = position en Y
 </td></tr><tr><td>sorties:</td><td>
 eax = code d'erreur
 </td></tr></table>
@@ -478,7 +472,7 @@ eax = code d'erreur
 <hr>
 <h3><a id="int63_11"></a>écrire une chaine a la position du curseur<h3>
 <table><tr><td>entrées:</td><td>
-al = 11
+al = 11<br>ah = couleur<br>ds:edx = pointeur vers chaine de caractère utf8z
 </td></tr><tr><td>sorties:</td><td>
 eax = code d'erreur
 </td></tr></table>
@@ -487,7 +481,7 @@ eax = code d'erreur
 <hr>
 <h3><a id="int63_12"></a>définir la position du curseur<h3>
 <table><tr><td>entrées:</td><td>
-al = 12
+al = 12<br>ebx = position en X<br>ecx = position en Y
 </td></tr><tr><td>sorties:</td><td>
 eax = code d'erreur
 </td></tr></table>
@@ -496,19 +490,19 @@ eax = code d'erreur
 <hr>
 <h3><a id="int63_13"></a>système de choix par menu<h3>
 <table><tr><td>entrées:</td><td>
-al = 13
+al = 13<br>bl = ligne preselectionné<br>bh = couleur de base (3bits)<br>cl = première ligne du menu<br>ch = nombre de ligne  
 </td></tr><tr><td>sorties:</td><td>
-eax = code d'erreur
+eax = code d'erreur<br>bl = ligne selectionné<br>bh = touche qui as validé
 </td></tr></table>
 
 <hr>
 <h3><a id="int63_14"></a>barre de progression mode texte<h3>
 <table><tr><td>entrées:</td><td>
-al = 14
+al = 14<br>esi = progression<br>edi = total<br>ebx = position X de la barre<br>ecx = position Y de la barre<br>edx = taille de la barre en nombre de caractère
 </td></tr><tr><td>sorties:</td><td>
 eax = code d'erreur
 </td></tr></table>
-
+;?????????????????????????????
 <hr>
 <h3><a id="int63_21"></a>dessine un pixel a la position x y avec une couleur prédéterminé<h3>
 <table><tr><td>entrées:</td><td>
