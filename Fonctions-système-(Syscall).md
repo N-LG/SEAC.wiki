@@ -636,15 +636,15 @@ fonctions fichier<br>
 <hr>
 <h3><a id="int64_0"></a>ouvrir fichier<h3>
 <table><tr><td>entrées:</td><td>
-al = 0
+al = 0<br>ds:edx = chaine de caractère du nom du fichier a ouvrir<br>ebx = numéros de dossier qui contient
 </td></tr><tr><td>sorties:</td><td>
-eax = code d'erreur
+eax = code d'erreur<br>bx=numéros du fichier
 </td></tr></table>
 
 <hr>
 <h3><a id="int64_1"></a>fermer fichier<h3>
 <table><tr><td>entrées:</td><td>
-al = 1
+al = 1<br>ebx = numéros du fichier a fermer  
 </td></tr><tr><td>sorties:</td><td>
 eax = code d'erreur
 </td></tr></table>
@@ -652,15 +652,15 @@ eax = code d'erreur
 <hr>
 <h3><a id="int64_2"></a>créer fichier<h3>
 <table><tr><td>entrées:</td><td>
-al = 2
+al = 2<br>ds:edx = chaine de caractère du nom du fichier a créer<br>ebx = numéros de dossier qui contiendra le fichier
 </td></tr><tr><td>sorties:</td><td>
-eax = code d'erreur
+eax = code d'erreur<br>bx=numéros du fichier
 </td></tr></table>
 
 <hr>
 <h3><a id="int64_3"></a>supprimer fichier<h3>
 <table><tr><td>entrées:</td><td>
-al = 3
+al = 3<br>ebx = numéros du fichier a fermer
 </td></tr><tr><td>sorties:</td><td>
 eax = code d'erreur
 </td></tr></table>
@@ -668,7 +668,7 @@ eax = code d'erreur
 <hr>
 <h3><a id="int64_4"></a>lit le fichier<h3>
 <table><tr><td>entrées:</td><td>
-al = 4
+al = 4<br>es:edi = zone ou copier les données<br>ebx = numéros du fichier ouvert<br>edx = offset dans le fichier<br>ecx = quantité a lire
 </td></tr><tr><td>sorties:</td><td>
 eax = code d'erreur
 </td></tr></table>
@@ -676,7 +676,7 @@ eax = code d'erreur
 <hr>
 <h3><a id="int64_5"></a>ecrire dans le fichier<h3>
 <table><tr><td>entrées:</td><td>
-al = 5
+al = 5<br>es:esi = adresse des données a copier<br>ebx = numéros du fichier ouvert<br>edx = offset dans le fichier<br>ecx = quantité a ecrire
 </td></tr><tr><td>sorties:</td><td>
 eax = code d'erreur
 </td></tr></table>
@@ -684,7 +684,7 @@ eax = code d'erreur
 <hr>
 <h3><a id="int64_6"></a>lit les attributs d'un fichier<h3>
 <table><tr><td>entrées:</td><td>
-al = 6
+al = 6<br>ah = type d'attribut a lire(0=nom 1=taille fichier 2=attributs)<br>ebx = numéros du fichier<br>ds:edx=destination des données demandé
 </td></tr><tr><td>sorties:</td><td>
 eax = code d'erreur
 </td></tr></table>
@@ -692,7 +692,7 @@ eax = code d'erreur
 <hr>
 <h3><a id="int64_7"></a>ecrire les attributs d'un fichier<h3>
 <table><tr><td>entrées:</td><td>
-al = 7
+al = 7<br>ah = type d'attribut a modifier(0=nom 1=taille fichier 2=attributs)<br>ebx = numéros du fichier<br>ds:edx = données demandé
 </td></tr><tr><td>sorties:</td><td>
 eax = code d'erreur
 </td></tr></table>
@@ -700,7 +700,7 @@ eax = code d'erreur
 <hr>
 <h3><a id="int64_8"></a>lire dans un secteur<h3>
 <table><tr><td>entrées:</td><td>
-al = 8
+al = 8<br>ch = n° de disque<br>cl = nombre de secteur a lire<br>ebx = numéros de secteur<br>es:edi = zone de destination
 </td></tr><tr><td>sorties:</td><td>
 eax = code d'erreur
 </td></tr></table>
@@ -708,7 +708,7 @@ eax = code d'erreur
 <hr>
 <h3><a id="int64_9"></a>ecrire dans un secteur<h3>
 <table><tr><td>entrées:</td><td>
-al = 9
+al = 9<br>ch = n° de disque<br>cl = nombre de secteur a lire<br>ebx = numéros de secteur<br>ds:esi = donnée a écrire
 </td></tr><tr><td>sorties:</td><td>
 eax = code d'erreur
 </td></tr></table>
@@ -716,15 +716,7 @@ eax = code d'erreur
 <hr>
 <h3><a id="int64_10"></a>lire les information d'un disque<h3>
 <table><tr><td>entrées:</td><td>
-al = 10
-</td></tr><tr><td>sorties:</td><td>
-eax = code d'erreur
-</td></tr></table>
-
-<hr>
-<h3><a id="int64_11"></a>définit le msb du numéros de secteur lors des fonction 8 et 9<h3>
-<table><tr><td>entrées:</td><td>
-al = 11
+al = 10<br>ch = n° de disque<br>es:edi = zone de destination
 </td></tr><tr><td>sorties:</td><td>
 eax = code d'erreur
 </td></tr></table>
@@ -732,31 +724,18 @@ eax = code d'erreur
 <hr>
 <h3><a id="int64_12"></a>met a jour la table des partition d'un disque<h3>
 <table><tr><td>entrées:</td><td>
-al = 12
+al = 12<br>ch = n° de disque
 </td></tr><tr><td>sorties:</td><td>
 eax = code d'erreur
 </td></tr></table>
 
-<hr>
-<h3><a id="int64_13"></a>definis vitesse disque<h3>
-<table><tr><td>entrées:</td><td>
-al = 13
-</td></tr><tr><td>sorties:</td><td>
-eax = code d'erreur
-</td></tr></table>
 
-<hr>
-<h3><a id="int64_14"></a>définis le msb de l'adresse de lecture/ecriture fichier (fonction 4 et 5)<h3>
-<table><tr><td>entrées:</td><td>
-al = 14
-</td></tr><tr><td>sorties:</td><td>
-eax = code d'erreur
-</td></tr></table>
+
 
 <hr>
 <h3><a id="int64_15"></a>réserve espace pour fichier<h3>
 <table><tr><td>entrées:</td><td>
-al = 15
+al = 15<br>ebx = numéros de descripteur fichier<br>ecx = taille du fichier a reserver
 </td></tr><tr><td>sorties:</td><td>
 eax = code d'erreur
 </td></tr></table>
@@ -764,25 +743,34 @@ eax = code d'erreur
 <hr>
 <h3><a id="int64_16"></a>lit contenue répertoire<h3>
 <table><tr><td>entrées:</td><td>
-al = 16
+al = 16<br>ds:edi = zt ou copier les données<br>ecx = taille max<br>edx = premier fichier a lire
 </td></tr><tr><td>sorties:</td><td>
-eax = code d'erreur
+eax = code d'erreur<br>ebx = nombre de fichier chargé dans la zt
 </td></tr></table>
 
 <hr>
 <h3><a id="int64_17"></a>lit disques disponible<h3>
 <table><tr><td>entrées:</td><td>
-al = 17
+al = 17<br>ds:edx = pointeur ou copier le bitmap de 32 octet
 </td></tr><tr><td>sorties:</td><td>
 eax = code d'erreur
 </td></tr></table>
 
+octet 0 à 15 partitions
+octet 16 a 19 usb
+octet 20 a 23 sata
+octet 24 a 28 reservé
+octet 29 = b0-b6 reservé b7= disquette 
+octet 30 = cdrom (ide+sata)
+octet 31 = ata/atapi  
+
+
 <hr>
 <h3><a id="int64_18"></a>lit nombre de secteur et taille secteur<h3>
 <table><tr><td>entrées:</td><td>
-al = 18
+al = 18<br>ch = numéros de disque
 </td></tr><tr><td>sorties:</td><td>
-eax = code d'erreur
+eax = code d'erreur<br>ecx = taille des secteurs<br>edx = msb nb de secteur<br>ebx = lsb nb de secteur
 </td></tr></table>
 
 
