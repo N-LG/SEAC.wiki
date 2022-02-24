@@ -506,7 +506,7 @@ eax = code d'erreur
 <hr>
 <h3><a id="int63_21"></a>dessine un pixel a la position x y avec une couleur prédéterminé<h3>
 <table><tr><td>entrées:</td><td>
-al = 21
+al = 21<br>ah = bit par pixel de la couleur<br>bx = position X<br>cx = position Y<br>edx = couleur 
 </td></tr><tr><td>sorties:</td><td>
 eax = code d'erreur
 </td></tr></table>
@@ -514,7 +514,7 @@ eax = code d'erreur
 <hr>
 <h3><a id="int63_22"></a>dessiner un carré de couleur avec une couleur prédéterminé<h3>
 <table><tr><td>entrées:</td><td>
-al = 22
+al = 22<br>ah = bit par pixel de la couleur<br>bx = coordonnée X coin supérieur gauche<br>cx = coordonnée Y coin supérieur gauche<br>si = coordonné X coin inférieur droit<br>di = coordonné X coin inférieur droit<br>edx = couleur 
 </td></tr><tr><td>sorties:</td><td>
 eax = code d'erreur
 </td></tr></table>
@@ -522,7 +522,7 @@ eax = code d'erreur
 <hr>
 <h3><a id="int63_23"></a>dessiner un segment avec une couleur prédéterminé<h3>
 <table><tr><td>entrées:</td><td>
-al = 23
+al = 23<br>ah = bit par pixel de la couleur<br>bx = coordonnée X début<br>cx = coordonnée Y début<br>si = coordonné X fin<br>di = coordonné X fin<br>edx = couleur
 </td></tr><tr><td>sorties:</td><td>
 eax = code d'erreur
 </td></tr></table>
@@ -530,7 +530,7 @@ eax = code d'erreur
 <hr>
 <h3><a id="int63_24"></a>dessiner un disque avec une couleur prédéterminé<h3>
 <table><tr><td>entrées:</td><td>
-al = 24
+al = 24<br>ah = bit par pixel de la couleur<br>bx = position X<br>cx = position Y<br>edx = couleur<br>esi=rayon du cercle
 </td></tr><tr><td>sorties:</td><td>
 eax = code d'erreur
 </td></tr></table>
@@ -538,7 +538,7 @@ eax = code d'erreur
 <hr>
 <h3><a id="int63_25"></a>écrire une chaine a la position x y<h3>
 <table><tr><td>entrées:</td><td>
-al = 25
+al = 25<br>ah = couleur<br>bx = position X<br>cx = position Y<br>ds:edx = pointeur vers la chaine utf8Z
 </td></tr><tr><td>sorties:</td><td>
 eax = code d'erreur
 </td></tr></table>
@@ -546,7 +546,7 @@ eax = code d'erreur
 <hr>
 <h3><a id="int63_26"></a>écrire une chaine a la position x y suivant une largeur maximale<h3>
 <table><tr><td>entrées:</td><td>
-al = 26
+al = 26<br>ah = couleur<br>bx = position X<br>cx = position Y<br>ds:edx = pointeur vers la chaine utf8Z<br>esi = nombre de caractère max en largeur
 </td></tr><tr><td>sorties:</td><td>
 eax = code d'erreur
 </td></tr></table>
@@ -554,7 +554,7 @@ eax = code d'erreur
 <hr>
 <h3><a id="int63_27"></a>écrire une image a la position x y<h3>
 <table><tr><td>entrées:</td><td>
-al = 27
+al = 27<br>bx = position X<br>cx = position Y<br>ds:edx = pointeur vers une image au format BMS
 </td></tr><tr><td>sorties:</td><td>
 eax = code d'erreur
 </td></tr></table>
@@ -562,7 +562,7 @@ eax = code d'erreur
 <hr>
 <h3><a id="int63_50"></a>crée une image vide<h3>
 <table><tr><td>entrées:</td><td>
-al = 50
+al = 50<br>ah = nombre de bit par couleur<br>ebx = largeur de l'image<br>ecx = hauteur de l'image<br>edx = couleur de l'image<br>ds:edi=position de l'image
 </td></tr><tr><td>sorties:</td><td>
 eax = code d'erreur
 </td></tr></table>
@@ -570,15 +570,15 @@ eax = code d'erreur
 <hr>
 <h3><a id="int63_51"></a>lit les caractéristiques d'un fichier image<h3>
 <table><tr><td>entrées:</td><td>
-al = 51
+al = 51<br>ebx = Id du fichier image
 </td></tr><tr><td>sorties:</td><td>
-eax = code d'erreur
+eax = code d'erreur<br>ebx = largeur de l'image<br>ecx = hauteur de l'image<br>edx = [24MSB = taille image au format BMS 8LSB = bit par pixel]
 </td></tr></table>
 
 <hr>
 <h3><a id="int63_52"></a>lit l'image d'un fichier image<h3>
 <table><tr><td>entrées:</td><td>
-al = 52
+al = 52<br>ebx = Id du fichier image<br>ds:edi = adresse ou copier l'image
 </td></tr><tr><td>sorties:</td><td>
 eax = code d'erreur
 </td></tr></table>
@@ -586,15 +586,15 @@ eax = code d'erreur
 <hr>
 <h3><a id="int63_53"></a>déplace une image avec réadaptation de la taille<h3>
 <table><tr><td>entrées:</td><td>
-al = 53
+al = 53<br>ds:esi = image d'origine<br>ds:edi = image de sortie
 </td></tr><tr><td>sorties:</td><td>
 eax = code d'erreur
 </td></tr></table>
 
 <hr>
-<h3><a id="int63_54"></a>déplace un fragment d'image<h3>
+<h3><a id="int63_54"></a>extrait un fragment d'image<h3>
 <table><tr><td>entrées:</td><td>
-al = 54
+al = 54<br>ds:esi = image d'origine<br>ds:edi = image de sortie<br>ebx = position x du fragment<br>ecx = position y du fragment
 </td></tr><tr><td>sorties:</td><td>
 eax = code d'erreur
 </td></tr></table>
@@ -602,7 +602,7 @@ eax = code d'erreur
 <hr>
 <h3><a id="int63_55"></a>insère une image dans une autre<h3>
 <table><tr><td>entrées:</td><td>
-al = 55
+al = 55<br>ds:esi = image d'origine<br>ds:edi = image de sortie<br>ebx = position x du fragment<br>ecx = position y du fragment
 </td></tr><tr><td>sorties:</td><td>
 eax = code d'erreur
 </td></tr></table>
