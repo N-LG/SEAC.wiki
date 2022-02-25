@@ -624,10 +624,10 @@ fonctions fichier<br>
 <a href="#int64_8">lire dans un secteur</a><br>
 <a href="#int64_9">ecrire dans un secteur</a><br>
 <a href="#int64_10">lire les information d'un disque</a><br>
-<a href="#int64_11">définit le msb du numéros de secteur lors des fonction 8 et 9</a><br>
+<a href="#int64_11">définit le msb du numéros de secteur lors des fonction 8 et 9</a>(en cours de dévellopement)<br>
 <a href="#int64_12">met a jour la table des partition d'un disque</a><br>
-<a href="#int64_13">definis vitesse disque</a><br>
-<a href="#int64_14">définis le msb de l'adresse de lecture/ecriture fichier (fonction 4 et 5)</a><br>
+<a href="#int64_13">definis vitesse disque</a>(en cours de dévellopement)<br>
+<a href="#int64_14">définis le msb de l'adresse de lecture/ecriture fichier (fonction 4 et 5)</a>(en cours de dévellopement)<br>
 <a href="#int64_15">réserve espace pour fichier</a><br>
 <a href="#int64_16">lit contenue répertoire</a><br>
 <a href="#int64_17">lit disques disponible</a><br>
@@ -797,15 +797,15 @@ fonction de communication inter-tâche<br>
 <hr>
 <h3><a id="int65_0"></a>ouverture canal<h3>
 <table><tr><td>entrées:</td><td>
-al = 0
+al = 0<br>bx = ID de la tache avec qui communiquer<br>ecx = taille du descripteur<br>edx = attribut canal<br>esi = taille de la zone tampon d'envoie ou masque d'alignement mode 2<br>edi = taille de la zone tampon de reception
 </td></tr><tr><td>sorties:</td><td>
-eax = code d'erreur
+eax = code d'erreur<br>ebx = adresse de la zone dans la mémoire haute<br>edx = adresse physique du descripteur
 </td></tr></table>
 
 <hr>
 <h3><a id="int65_1"></a>fermeture canal<h3>
 <table><tr><td>entrées:</td><td>
-al = 1
+al = 1<br>ebx = adresse du canal dans la mémoire haute
 </td></tr><tr><td>sorties:</td><td>
 eax = code d'erreur
 </td></tr></table>
@@ -815,7 +815,7 @@ eax = code d'erreur
 <table><tr><td>entrées:</td><td>
 al = 2
 </td></tr><tr><td>sorties:</td><td>
-eax = code d'erreur
+eax = code d'erreur<br>ebx = adresse du canal dans la mémoire haute
 </td></tr></table>
 
 <hr>
@@ -823,13 +823,13 @@ eax = code d'erreur
 <table><tr><td>entrées:</td><td>
 al = 3
 </td></tr><tr><td>sorties:</td><td>
-eax = code d'erreur
+eax = code d'erreur<br>ebx = adresse du canal dans la mémoire haute
 </td></tr></table>
 
 <hr>
 <h3><a id="int65_4"></a>lire descripteur<h3>
 <table><tr><td>entrées:</td><td>
-al = 4
+al = 4<br>ebx = adresse du canal dans la mémoire haute<br>ecx = quantité a lire<br>esi = adresse dans la zone<br>es:edi = desitination
 </td></tr><tr><td>sorties:</td><td>
 eax = code d'erreur
 </td></tr></table>
@@ -837,7 +837,7 @@ eax = code d'erreur
 <hr>
 <h3><a id="int65_5"></a>ecrire descripteur<h3>
 <table><tr><td>entrées:</td><td>
-al = 5
+al = 5<br>ebx = adresse du canal dans la mémoire haute<br>ecx = quantité a lire<br>edi = adresse dans la zone<br>ds:esi = origine des données
 </td></tr><tr><td>sorties:</td><td>
 eax = code d'erreur
 </td></tr></table>
@@ -845,23 +845,23 @@ eax = code d'erreur
 <hr>
 <h3><a id="int65_6"></a>lire donnée sur canal<h3>
 <table><tr><td>entrées:</td><td>
-al = 6
+al = 6<br>ebx = adresse du canal dans la mémoire haute<br>ecx = taille des donnée maximum a lire<br>es:edi = zone ou seront écrite les données
 </td></tr><tr><td>sorties:</td><td>
-eax = code d'erreur
+eax = code d'erreur<br>ecx = taille des données lue
 </td></tr></table>
 
 <hr>
 <h3><a id="int65_7"></a>envoyer donnée sur canal<h3>
 <table><tr><td>entrées:</td><td>
-al = 7
+al = 7<br>ebx = adresse du canal dans la mémoire haute<br>ecx = taille des donnée a envoyer<br>ds:esi = données a envoyer
 </td></tr><tr><td>sorties:</td><td>
-eax = code d'erreur
+eax = code d'erreur<br>ecx = taille des données écrite
 </td></tr></table>
 
 <hr>
 <h3><a id="int65_8"></a>attendre changement descripteur sur canal<h3>
 <table><tr><td>entrées:</td><td>
-al = 8
+al = 8<br>ebx = adresse du canal dans la mémoire haute<br>ecx = temps a attendre
 </td></tr><tr><td>sorties:</td><td>
 eax = code d'erreur
 </td></tr></table>
@@ -869,7 +869,7 @@ eax = code d'erreur
 <hr>
 <h3><a id="int65_9"></a>attendre donnée disponible sur canal<h3>
 <table><tr><td>entrées:</td><td>
-al = 9
+al = 9<br>ebx = adresse du canal dans la mémoire haute<br>ecx = temps a attendre
 </td></tr><tr><td>sorties:</td><td>
 eax = code d'erreur
 </td></tr></table>
@@ -877,9 +877,9 @@ eax = code d'erreur
 <hr>
 <h3><a id="int65_10"></a>lire info sur canal<h3>
 <table><tr><td>entrées:</td><td>
-al = 10
+al = 10<br>ebx = adresse du canal dans la mémoire haute
 </td></tr><tr><td>sorties:</td><td>
-eax = code d'erreur
+eax = code d'erreur<br>bx = ID de la tache au bout du canal<br>ecx = taille du descripteur<br>edx = attribut canal<br>esi = taille de la zone tampon d'envoie<br>edi = taille de la zone tampon de reception<br>ebp = données en attente de lecture
 </td></tr></table>
 
 
