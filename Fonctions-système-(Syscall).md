@@ -904,7 +904,7 @@ fonctions port série et parallèles<br>
 <hr>
 <h3><a id="int66_0"></a>envoyer octet<h3>
 <table><tr><td>entrées:</td><td>
-al = 0
+al = 0<br>ah = numéros de port<br>cl = octet a envoyer
 </td></tr><tr><td>sorties:</td><td>
 eax = code d'erreur
 </td></tr></table>
@@ -912,7 +912,7 @@ eax = code d'erreur
 <hr>
 <h3><a id="int66_1"></a>envoyer chaine<h3>
 <table><tr><td>entrées:</td><td>
-al = 1
+al = 1<br>ah = numéros de port<br>es:esi = donnée a envoyer<br>ecx = nombre d'octet a envoyer
 </td></tr><tr><td>sorties:</td><td>
 eax = code d'erreur
 </td></tr></table>
@@ -920,15 +920,15 @@ eax = code d'erreur
 <hr>
 <h3><a id="int66_2"></a>reçevoir octet<h3>
 <table><tr><td>entrées:</td><td>
-al = 2
+al = 2<br>ah = numéros de port
 </td></tr><tr><td>sorties:</td><td>
-eax = code d'erreur
+eax = code d'erreur<br>cl = octet reçu
 </td></tr></table>
 
 <hr>
 <h3><a id="int66_3"></a>reçevoir chaine<h3>
 <table><tr><td>entrées:</td><td>
-al = 3
+al = 3<br>ah = numéros de port<br>es:edi = zone ou ecrire les données<br>ecx = nombre d'octet a reçevoir maximum
 </td></tr><tr><td>sorties:</td><td>
 eax = code d'erreur
 </td></tr></table>
@@ -936,31 +936,49 @@ eax = code d'erreur
 <hr>
 <h3><a id="int66_4"></a>lecture des bit de controle des ports<h3>
 <table><tr><td>entrées:</td><td>
-al = 4
+al = 4<br>ah = numéros de port
 </td></tr><tr><td>sorties:</td><td>
-eax = code d'erreur
+eax = code d'erreur<br>ecx = bit d'état
 </td></tr></table>
+
+;b0=DTR b1=RTS b2=CTS b3=DSR b4=RI b5=DCD/RLSD
+;ecx pour port lpt:
+;b0=saut de page
+;b1=reset
+;b2=selection périphérique
+;b3=signal erreur
+;b4=signal périphérique on line
+;b5=signal plus de papier
+
 
 <hr>
 <h3><a id="int66_5"></a>ecriture des bit de controle des ports<h3>
 <table><tr><td>entrées:</td><td>
-al = 5
+al = 5<br>ah = numéros de port<br>ecx = bit d'état
 </td></tr><tr><td>sorties:</td><td>
 eax = code d'erreur
 </td></tr></table>
 
 <hr>
-<h3><a id="int66_6"></a>configurer port<h3>
+<h3><a id="int66_6"></a>configurer port com<h3>
 <table><tr><td>entrées:</td><td>
-al = 6
+al = 6<br>ah = numéros de port<br>ecx = vitesse du port (max 115200bit/s)<br>dl = attribut
 </td></tr><tr><td>sorties:</td><td>
 eax = code d'erreur
 </td></tr></table>
+
+;4|3|2|1|0|  
+;| | | | `-- 0 = 7 bits par caractère 1 = 8bit par caractère
+;| | | `---- innutilisé
+;| | `------ 0 = 1 bit de stop, 1 =  2 bit de stop 
+;| `-------- 0 = pas de bit de parité, 1 = présence d'un bit de parité
+;`---------- 0 = parité impaire(odd), 1 = parité paire(even)
+
 
 <hr>
 <h3><a id="int66_7"></a>reserver accès port<h3>
 <table><tr><td>entrées:</td><td>
-al = 7
+al = 7<br>ah = numéros de port
 </td></tr><tr><td>sorties:</td><td>
 eax = code d'erreur
 </td></tr></table>
@@ -968,15 +986,15 @@ eax = code d'erreur
 <hr>
 <h3><a id="int66_8"></a>liberer accès port<h3>
 <table><tr><td>entrées:</td><td>
-al = 8
+al = 8<br>ah = numéros de port
 </td></tr><tr><td>sorties:</td><td>
 eax = code d'erreur
 </td></tr></table>
 
 <hr>
-<h3><a id="int66_9"></a>changer la taille de la zt de reception<h3>
+<h3><a id="int66_9"></a>changer la taille de la zt de reception d'un port com<h3>
 <table><tr><td>entrées:</td><td>
-al = 9
+al = 9<br>ah = numéros de port<br>ecx = taille de la zone tampon de réception
 </td></tr><tr><td>sorties:</td><td>
 eax = code d'erreur
 </td></tr></table>
