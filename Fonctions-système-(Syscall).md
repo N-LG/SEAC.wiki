@@ -909,6 +909,12 @@ al = 0<br>ah = numéros de port<br>cl = octet a envoyer
 eax = code d'erreur
 </td></tr></table>
 
+numéros de port<br>
+<table>
+<tr><td>0 à 7</td><td>Port COM 1 à COM 8</td></tr>
+<tr><td>8 à 15</td><td>Port LPT 1 à LPT 8</td></tr>
+</table>
+
 <hr>
 <h3><a id="int66_1"></a>envoyer chaine<h3>
 <table><tr><td>entrées:</td><td>
@@ -941,14 +947,25 @@ al = 4<br>ah = numéros de port
 eax = code d'erreur<br>ecx = bit d'état
 </td></tr></table>
 
-;b0=DTR b1=RTS b2=CTS b3=DSR b4=RI b5=DCD/RLSD
-;ecx pour port lpt:
-;b0=saut de page
-;b1=reset
-;b2=selection périphérique
-;b3=signal erreur
-;b4=signal périphérique on line
-;b5=signal plus de papier
+bit de controle pour port COM<br>
+<table>
+<tr><td>0</td><td>DTR</td></tr>
+<tr><td>1</td><td>RTS</td></tr>
+<tr><td>2</td><td>CTS</td></tr>
+<tr><td>3</td><td>DSR</td></tr>
+<tr><td>4</td><td>RI</td></tr>
+<tr><td>5</td><td>DCD/RLSD</td></tr>
+</table>
+
+bit de controle pour port LPT<br>
+<table>
+<tr><td>0</td><td>saut de page</td></tr>
+<tr><td>1</td><td>reset</td></tr>
+<tr><td>2</td><td>selection périphérique</td></tr>
+<tr><td>3</td><td>signal erreur</td></tr>
+<tr><td>4</td><td>signal périphérique on line</td></tr>
+<tr><td>5</td><td>signal plus de papier</td></tr>
+</table>
 
 
 <hr>
@@ -967,13 +984,14 @@ al = 6<br>ah = numéros de port<br>ecx = vitesse du port (max 115200bit/s)<br>dl
 eax = code d'erreur
 </td></tr></table>
 
-;4|3|2|1|0|  
-;| | | | `-- 0 = 7 bits par caractère 1 = 8bit par caractère
-;| | | `---- innutilisé
-;| | `------ 0 = 1 bit de stop, 1 =  2 bit de stop 
-;| `-------- 0 = pas de bit de parité, 1 = présence d'un bit de parité
-;`---------- 0 = parité impaire(odd), 1 = parité paire(even)
-
+détail des attributs<br>
+<table>
+<tr><td>0</td><td>0 = 7 bits par caractère 1 = 8bit par caractère</td></tr>
+<tr><td>1</td><td>innutilisé</td></tr>
+<tr><td>2</td><td>0 = 1 bit de stop, 1 =  2 bit de stop </td></tr>
+<tr><td>3</td><td>0 = pas de bit de parité, 1 = présence d'un bit de parité</td></tr>
+<tr><td>4</td><td>0 = parité impaire(odd), 1 = parité paire(even)</td></tr>
+</table>
 
 <hr>
 <h3><a id="int66_7"></a>reserver accès port<h3>
@@ -1026,7 +1044,7 @@ fonctions périphériques usb<br>
 <hr>
 <h3><a id="int68_0"></a>réservation périphérique<h3>
 <table><tr><td>entrées:</td><td>
-al = 0
+al = 0<br>bl = adresse du périphérique à reserver
 </td></tr><tr><td>sorties:</td><td>
 eax = code d'erreur
 </td></tr></table>
@@ -1034,7 +1052,7 @@ eax = code d'erreur
 <hr>
 <h3><a id="int68_1"></a>liberation acces périphérique<h3>
 <table><tr><td>entrées:</td><td>
-al = 1
+al = 1<br>bl = adresse du périphérique à liberer
 </td></tr><tr><td>sorties:</td><td>
 eax = code d'erreur
 </td></tr></table>
@@ -1042,7 +1060,7 @@ eax = code d'erreur
 <hr>
 <h3><a id="int68_2"></a>lecture descripteur<h3>
 <table><tr><td>entrées:</td><td>
-al = 2
+al = 2<br>bl = adresse du périphérique à liberer<br>bh = terminaison<br>dl = index du descripteur<br>dh = type de descripteur
 </td></tr><tr><td>sorties:</td><td>
 eax = code d'erreur
 </td></tr></table>
