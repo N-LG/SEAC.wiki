@@ -136,7 +136,7 @@ eax = code d'erreur
 <table><tr><td>entrées:</td><td>
 al = 9
 </td></tr><tr><td>sorties:</td><td>
-al = heure<br>ah = minute<br>bx = seconde (en millième)<br>dl = jour<br>dh = mois<br>cx = année
+bh = heure<br>bl = minute<br>si = seconde (en millième)<br>dl = jour<br>dh = mois<br>cx = année
 </td></tr></table>
 
 <hr>
