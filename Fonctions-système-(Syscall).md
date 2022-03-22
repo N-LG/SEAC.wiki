@@ -55,6 +55,8 @@ fonctions générales<br>
 <a href="#int61_116">convertir données base64 en données binaires</a><br>
 <a href="#int61_117">convertir données binaires en base64</a><br> 
 <a href="#int61_118">convertir données binaires en base64url</a><br>
+<a href="#int61_119">convertire un compteur temp unix (unix timestamp) en date et heure</a><br> 
+<a href="#int61_120">convertire une date et une heure en un compteur temp unix (unix timestamp)</a><br>
 <a href="#int61_150">calcul un crc16</a><br>
 <a href="#int61_151">calcul un crc32</a><br>
 <a href="#int61_152">décompresse une zone compressé par deflate</a><br>
@@ -331,6 +333,21 @@ al = 118<br>ds:esi = données binaire a convertir<br>ecx = taille des donnée<br
 eax = code d'erreur
 </td></tr></table>
 
+<hr>
+<h3><a id="int61_119"></a>convertire un compteur temp unix (unix timestamp) en date et heure </h3>
+<table><tr><td>entrées:</td><td>
+al = 119<br>ecx = lsb du comteur temp<br>edx = msb du compteur temp
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur<br>bh = heure<br>bl = minute<br>si = seconde (en millième)<br>dl = jour<br>dh = mois<br>cx = année
+</td></tr></table>
+
+<hr>
+<h3><a id="int61_120"></a>convertire une date et une heure en un compteur temp unix (unix timestamp)</h3>
+<table><tr><td>entrées:</td><td>
+al = 119<br>bh = heure<br>bl = minute<br>si = seconde (en millième)<br>dl = jour<br>dh = mois<br>cx = année
+</td></tr><tr><td>sorties:</td><td>
+eax = code d'erreur<br>ecx = lsb du comteur temp<br>edx = msb du compteur temp
+</td></tr></table>
 
 <hr>
 <h3><a id="int61_150"></a>calcul un CRC16<h3>
