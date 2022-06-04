@@ -374,11 +374,10 @@ al = 152<br>ds:esi = pointeur vers les données a décompresser<br>es:edi =  poi
 eax = code d'erreur<br>esi = nombre d'octet de la partie compressé<br>edi = nombre d'octet de la partie decompressé
 </td></tr></table>
 
-
 <hr>
 <h3><a id="int61_153"></a>décompression de fichier deflate<h3>
 <table><tr><td>entrées:</td><td>
-al = 153<br>edx = adresse dans le fichier ou se trouve les données compressé<br>esi = n° du descripteur du fichier compressé<br>es:edi =  n° du descripteur du fichier ou seront décopressé les données
+al = 153<br>edx = adresse dans le fichier ou se trouve les données compressé<br>esi = n° du descripteur du fichier compressé<br>edi =  n° du descripteur du fichier ou seront décopressé les données
 </td></tr><tr><td>sorties:</td><td>
 eax = code d'erreur<br>esi = nombre d'octet de la partie compressé<br>edi = nombre d'octet de la partie decompressé
 </td></tr></table>
