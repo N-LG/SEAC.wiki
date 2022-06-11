@@ -10,6 +10,11 @@ si il y as plusieurs fonction disponible, le numéros de la fonction sera dans l
 <a href="#int65">int 65h</a> fonction de communication inter-tâche<br>
 <a href="#int66">int 66h</a> fonctions port série et parallèles<br>
 <a href="#int68">int 68h</a> fonctions périphériques usb<br>
+<br>
+<a href="#erreurs">codes d'erreurs</a><br>
+<a href="#services">codes de service</a><br>
+
+
 
 
 <hr>
@@ -67,7 +72,7 @@ fonctions générales<br>
 <table><tr><td>entrées:</td><td>
 al = 0<br>ds:edx = pointeur vers la commande a envoyer sous la forme d'une chaine utf8Z
 </td></tr><tr><td>sorties:</td><td>
-eax = code d'erreur
+eax = <a href="#erreurs">code d'erreur</a>
 </td></tr></table>
 
 <hr>
@@ -75,7 +80,7 @@ eax = code d'erreur
 <table><tr><td>entrées:</td><td>
 al = 1<br>ecx = durée de la pause divisé par 2.5ms
 </td></tr><tr><td>sorties:</td><td>
-eax = code d'erreur
+eax = <a href="#erreurs">code d'erreur</a>
 </td></tr></table>
 
 <hr>
@@ -83,7 +88,7 @@ eax = code d'erreur
 <table><tr><td>entrées:</td><td>
 al = 2
 </td></tr><tr><td>sorties:</td><td>
-eax = code d'erreur<br>bx = ID de la tache
+eax = <a href="#erreurs">code d'erreur</a><br>bx = ID de la tache
 </td></tr></table>
 
 <hr>
@@ -91,7 +96,7 @@ eax = code d'erreur<br>bx = ID de la tache
 <table><tr><td>entrées:</td><td>
 al = 3<br>ds:edx = zone de 512 octet ou sera écrit la commande
 </td></tr><tr><td>sorties:</td><td>
-eax = code d'erreur
+eax = <a href="#erreurs">code d'erreur</a>
 </td></tr></table>
 
 <hr>
@@ -99,7 +104,7 @@ eax = code d'erreur
 <table><tr><td>entrées:</td><td>
 al = 4<br>ah = numéros de l'argument<br>ds:edx = pointeur vers la zone mémoire ou copier l'argument<br>cl = taille maximum (0=255)
 </td></tr><tr><td>sorties:</td><td>
-eax = code d'erreur
+eax = <a href="#erreurs">code d'erreur</a>
 </td></tr></table>
 
 <hr>
@@ -107,7 +112,7 @@ eax = code d'erreur
 <table><tr><td>entrées:</td><td>
 al = 5<br>ah = lettre de l'argument<br>ds:edx = pointeur vers la zone mémoire ou copier l'argument<br>cl = taille maximum (0=255)
 </td></tr><tr><td>sorties:</td><td>
-eax = code d'erreur
+eax = <a href="#erreurs">code d'erreur</a>
 </td></tr></table>
 
 <hr>
@@ -115,7 +120,7 @@ eax = code d'erreur
 <table><tr><td>entrées:</td><td>
 al = 6<br>ds:edx = pointeur vers le texte a écrire dans le journal sous la forme d'une chaine utf8Z
 </td></tr><tr><td>sorties:</td><td>
-eax = code d'erreur
+eax = <a href="#erreurs">code d'erreur</a>
 </td></tr></table>
 
 <hr>
@@ -123,7 +128,7 @@ eax = code d'erreur
 <table><tr><td>entrées:</td><td>
 al = 7<br>ds:edx = pointeur vers le texte a écrire dans le descripteur de tache sous la forme d'une chaine utf8Z
 </td></tr><tr><td>sorties:</td><td>
-eax = code d'erreur
+eax = <a href="#erreurs">code d'erreur</a>
 </td></tr></table>
 
 <hr>
@@ -131,7 +136,7 @@ eax = code d'erreur
 <table><tr><td>entrées:</td><td>
 al = 8<br>dx = sélecteur du segment a modifier<br>ecx = taille du segment souhaité
 </td></tr><tr><td>sorties:</td><td>
-eax = code d'erreur
+eax = <a href="#erreurs">code d'erreur</a>
 </td></tr></table>
 
 <hr>
@@ -147,15 +152,15 @@ bh = heure<br>bl = minute<br>si = seconde (en millième)<br>dl = jour<br>dh = mo
 <table><tr><td>entrées:</td><td>
 al = 10<br>ah = code service
 </td></tr><tr><td>sorties:</td><td>
-eax = code d'erreur
+eax = <a href="#erreurs">code d'erreur</a>
 </td></tr></table>
 
 <hr>
 <h3><a id="int61_11"></a>recherche des services</h3>
 <table><tr><td>entrées:</td><td>
-al = 11<br>ah = code service recherché<br>ds:edx = pointeur vers la zone ou copier la table des services<br>cl = nombre de service maximum dans la table
+al = 11<br>ah = <a href="#services">code service</a> recherché<br>ds:edx = pointeur vers la zone ou copier la table des services<br>cl = nombre de service maximum dans la table
 </td></tr><tr><td>sorties:</td><td>
-eax = code d'erreur
+eax = <a href="#erreurs">code d'erreur</a>
 </td></tr></table>
 
 <hr>
@@ -1098,3 +1103,61 @@ al = 3
 </td></tr><tr><td>sorties:</td><td>
 eax = code d'erreur
 </td></tr></table>
+
+
+
+
+<hr>
+<h3><a id="erreurs"></a><h3>codes d'erreurs</h3>
+<table>
+<tr><td>code</td><td>signification</td></tr>
+<tr><td>0</td><td>fonction exécute sans erreur</td></tr>
+<tr><td>1</td><td>paramètre incorrecte</td></tr>
+<tr><td>2</td><td>erreur de lecture</td></tr>
+<tr><td>3</td><td>lecteur/disque/fichier non trouvé</td></tr>
+<tr><td>4</td><td>erreur du système de fichier</td></tr>
+<tr><td>5</td><td>erreur d'écriture</td></tr>
+<tr><td>6</td><td>pas de réponse disque</td></tr>
+<tr><td>7</td><td>disque occupé</td></tr>
+<tr><td>8</td><td>fichier déjà ouvert</td></tr>
+<tr><td>9</td><td>interdiction de lecture</td></tr>
+<tr><td>10</td><td>interdiction d'ouverture</td></tr>
+<tr><td>11</td><td>plus assez de mémoire</td></tr>
+<tr><td>12</td><td>le fichier ouvert est un dossier</td></tr>
+<tr><td>13</td><td>erreur d'origine inconnue (normalement jamais utilisé, sauf erreur)</td></tr>
+<tr><td>14</td><td>nombre de couleur non reconnue</td></tr>
+<tr><td>15</td><td>écran absent</td></tr>
+<tr><td>16</td><td>zone tampon vide</td></tr>
+<tr><td>17</td><td>zone tampon pleine</td></tr>
+<tr><td>18</td><td>contrôleur ne répond pas</td></tr>
+<tr><td>19</td><td>contrôleur absent</td></tr>
+<tr><td>20</td><td>dossier non vide (dans le cas d'une suppression)</td></tr>
+<tr><td>21</td><td>dossier non vide (dans le cas d'une suppression)</td></tr>
+<tr><td>22</td><td>caractère interdit dans le nom de fichier</td></tr>
+<tr><td>23</td><td>création de fichier impossible</td></tr>
+</table>
+
+<hr>
+<h3><a id="services"></a>codes de services</h3>
+<table>
+<tr><td>code</td><td>signification</td></tr>
+<tr><td>0</td><td>aucun service</td></tr>
+<tr><td>1</td><td>écran</td></tr>
+<tr><td>2</td><td>camera</td></tr>
+<tr><td>3</td><td>imprimante</td></tr>
+<tr><td>4</td><td>scanner</td></tr>
+<tr><td>5</td><td>son</td></tr>
+<tr><td>6</td><td>réseau Ethernet</td></tr>
+<tr><td>7</td><td>reseau wifi</td></tr>
+<tr><td>8</td><td>service dns</td></tr>
+<tr><td>9</td><td></td></tr>
+<tr><td>10</td><td>aucun service</td></tr>
+<tr><td>11 à 63</td><td>réservé pour les standard</td></tr>
+<tr><td>64 à 255</td><td>utilisable</td></tr>
+</table>
+
+
+
+
+
+
