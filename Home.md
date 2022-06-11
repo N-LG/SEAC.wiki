@@ -1,7 +1,7 @@
 <h1>SEAC</h1>
 
 SEAC (Système d'Exploitation Approximativement Complet) est un système d'exploitation développé pour ordinateur de type "PC" par N-LG pour son usage personnel. c'est un système d'exploitation monolithique en 32bit. il n'y as pas de GUI, chaque application qui as besoin d'interfacer avec l'utilisateur utilise la totalité de l'écran. 
-Le logiciel est écrit exclusivement en assembleur pour processeur x386 et compilable par le logiciel <a href="http://flatassembler.net">FASM 1.70.16</a> Cette documentation a été rédigé pour définir proprement les caractéristique du système et dans l'éventualité peu probable que quelqu'un d'autre souhaite utiliser ou modifier ce logiciel. l'intégralité du code source est en "<a href="#osef">osef</a> source" </br>
+Le logiciel est écrit exclusivement en assembleur pour processeur x386 et compilable par le logiciel <a href="http://flatassembler.net">FASM 1.70.16</a> Cette documentation a été rédigé pour définir proprement les caractéristique du système et dans l'éventualité peu probable que quelqu'un d'autre souhaite utiliser ou modifier ce logiciel. l'intégralité du code source est en "<a href="#osef">osef source</a>" </br>
 </br>
 la version actuellement en cours de développement est la 0.20</br>
 
@@ -34,6 +34,8 @@ la version actuellement en cours de développement est la 0.20</br>
 <a href="#erreurs">liste des codes d'erreurs</a><br>
 <a href="#services">liste des codes services</a><br>
 
+
+<hr>
 
 
 le fonctionnement de la procédure d'amorçage est organisé en étage (comme une fusée)<br>
@@ -193,71 +195,15 @@ les commandes optionnelles sont tous les fichier exécutable rangé dans le doss
 
 
 
-<h3>sous fonctions système</h3>
-int 60h - fin de l’exécution de la tache<br>
-int 61h - sous fonction général (voir SF_GEN.ASM)<br>
-int 62h - déclenche la commutation de tache<br>
-int 63h - sous fonction interface (voir SF_VID.ASM)<br>
-int 64h - sous fonction fichier(voir SF_FICH.ASM)<br>
-int 65h - sous fonction communication(voir SF_COM.ASM)<br>
-int 66h - sous fonction port COM et LPT(voir SF_PORT.ASM)<br>
-int 67h - sous fonction périphériques USB(voir SF_USB.ASM)<br>
-int 68h à int 6Fh <em>inutilisé</em><br> 
 
-
+<hr>
 <h2>Annexes</h2>
 <h3><a id="termsp"></a>Termes "spéciaux"</h3>
 UTF8Z -> chaine de caractère codé en UTF8 dont la fin est signalé par le caractère NULL (octet a zéro)<br>
 TECOP -> <a href="#term">terminal de commande principal</a><br>
-<a href="#osef">osef source</a> -> (osef = On S'En Fout) c'est open source et vous pouvez en faire tout ce que vous voulez avec (même l’intégrer a un projet fermé et payant) il n'y as aucunes garanties concernant son bon fonctionnement par contre l'osef source ne vous empêchera pas d'être un trou-du-cul si vous utilisez ce code pour nuire a autrui<br>
+<a id="#osef"></a>osef source -> (osef = On S'En Fout) c'est open source et vous pouvez en faire tout ce que vous voulez avec (même l’intégrer a un projet fermé et payant) il n'y as aucunes garanties concernant son bon fonctionnement par contre l'osef source ne vous empêchera pas d'être un trou-du-cul si vous utilisez ce code pour nuire a autrui ou si vous prétendez en être l'auteur<br>
 <br>
-<h3><a id="erreurs"></a><h3>codes d'erreurs</h3>
-<table>
-<tr><td>code</td><td>signification</td></tr>
-<tr><td>0</td><td>fonction exécute sans erreur</td></tr>
-<tr><td>1</td><td>paramètre incorrecte</td></tr>
-<tr><td>2</td><td>erreur de lecture</td></tr>
-<tr><td>3</td><td>lecteur/disque/fichier non trouvé</td></tr>
-<tr><td>4</td><td>erreur du système de fichier</td></tr>
-<tr><td>5</td><td>erreur d'écriture</td></tr>
-<tr><td>6</td><td>pas de réponse disque</td></tr>
-<tr><td>7</td><td>disque occupé</td></tr>
-<tr><td>8</td><td>fichier déjà ouvert</td></tr>
-<tr><td>9</td><td>interdiction de lecture</td></tr>
-<tr><td>10</td><td>interdiction d'ouverture</td></tr>
-<tr><td>11</td><td>plus assez de mémoire</td></tr>
-<tr><td>12</td><td>le fichier ouvert est un dossier</td></tr>
-<tr><td>13</td><td>erreur d'origine inconnue (normalement jamais utilisé, sauf erreur)</td></tr>
-<tr><td>14</td><td>nombre de couleur non reconnue</td></tr>
-<tr><td>15</td><td>écran absent</td></tr>
-<tr><td>16</td><td>zone tampon vide</td></tr>
-<tr><td>17</td><td>zone tampon pleine</td></tr>
-<tr><td>18</td><td>contrôleur ne répond pas</td></tr>
-<tr><td>19</td><td>contrôleur absent</td></tr>
-<tr><td>20</td><td>dossier non vide (dans le cas d'une suppression)</td></tr>
-<tr><td>21</td><td>dossier non vide (dans le cas d'une suppression)</td></tr>
-<tr><td>22</td><td>caractère interdit dans le nom de fichier</td></tr>
-<tr><td>23</td><td>création de fichier impossible</td></tr>
-</table>
 
-
-<h3><a id="services"></a>codes de services</h3>
-<table>
-<tr><td>code</td><td>signification</td></tr>
-<tr><td>0</td><td>aucun service</td></tr>
-<tr><td>1</td><td>écran</td></tr>
-<tr><td>2</td><td>camera</td></tr>
-<tr><td>3</td><td>imprimante</td></tr>
-<tr><td>4</td><td>scanner</td></tr>
-<tr><td>5</td><td>son</td></tr>
-<tr><td>6</td><td>réseau Ethernet</td></tr>
-<tr><td>7</td><td>reseau wifi</td></tr>
-<tr><td>8</td><td>service dns</td></tr>
-<tr><td>9</td><td></td></tr>
-<tr><td>10</td><td>aucun service</td></tr>
-<tr><td>11 à 63</td><td>réservé pour les standard</td></tr>
-<tr><td>64 à 255</td><td>utilisable</td></tr>
-</table>
 
 
 
