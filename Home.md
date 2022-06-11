@@ -1,9 +1,9 @@
 <h1>SEAC</h1>
 
-SEAC (Système d'Exploitation Approximativement Complet) est un système d'exploitation développé pour ordinateur de type "PC" par N-LG pour son usage personnel. c'est un systeme d'exploitation monolithique en 32bit. il n'y as pas de GUI, chaque application qui as besoin d'interfacer avec l'utilisateur utilise la totalité de l'écran. 
-Le logiciel est écrit exclusivement en assembleur pour processeur x386 et compilable par le logiciel <a href="http://flatassembler.net">FASM 1.70.16</a> Cette documentation a été rédigé pour définir proprement les caractéristique du système et dans l'éventualité peu probable que quelqu'un d'autre souhaite utiliser ou modifier ce logiciel. l'intégralité du code source est en "osef* source" </br>
+SEAC (Système d'Exploitation Approximativement Complet) est un système d'exploitation développé pour ordinateur de type "PC" par N-LG pour son usage personnel. c'est un système d'exploitation monolithique en 32bit. il n'y as pas de GUI, chaque application qui as besoin d'interfacer avec l'utilisateur utilise la totalité de l'écran. 
+Le logiciel est écrit exclusivement en assembleur pour processeur x386 et compilable par le logiciel <a href="http://flatassembler.net">FASM 1.70.16</a> Cette documentation a été rédigé pour définir proprement les caractéristique du système et dans l'éventualité peu probable que quelqu'un d'autre souhaite utiliser ou modifier ce logiciel. l'intégralité du code source est en "<a href="#osef">osef</a> source" </br>
 </br>
-la version actuellement en cours de développement est la 0.19</br>
+la version actuellement en cours de développement est la 0.20</br>
 
 
 
@@ -21,6 +21,12 @@ la version actuellement en cours de développement est la 0.19</br>
 <a href="#cmdi">commande intégré</a><br>
 <a href="#cmdo">commande optionnelles</a><br>
 <a href="#script">Script</a><br>
+
+
+<h4>Dévellopement</h4>
+
+<a href="Fonctions-système-(Syscall)">Fonctions systèmes</a><br>
+<a href="assembleur">assembleur</a><br>
 
 
 <h4>Annexes</h4>
