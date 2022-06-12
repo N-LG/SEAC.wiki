@@ -1,7 +1,7 @@
 <h1>SEAC</h1>
 
 SEAC (Système d'Exploitation Approximativement Complet) est un système d'exploitation développé pour ordinateur de type "PC" par N-LG pour son usage personnel. c'est un système d'exploitation monolithique en 32bit. il n'y as pas de GUI, chaque application qui as besoin d'interfacer avec l'utilisateur utilise la totalité de l'écran. 
-Le logiciel est écrit exclusivement en assembleur pour processeur x386 et compilable par le logiciel <a href="http://flatassembler.net">FASM 1.70.16</a> Cette documentation a été rédigé pour définir proprement les caractéristique du système et dans l'éventualité peu probable que quelqu'un d'autre souhaite utiliser ou modifier ce logiciel. l'intégralité du code source est en "<a href="#osef">osef source</a>" </br>
+Le logiciel est écrit exclusivement en assembleur pour processeur x386 et compilable par le logiciel <a href="http://flatassembler.net">FASM 1.73.08</a> Cette documentation a été rédigé pour définir proprement les caractéristique du système et dans l'éventualité peu probable que quelqu'un d'autre souhaite utiliser ou modifier ce logiciel. l'intégralité du code source est en "<a href="#osef">osef source</a>" </br>
 </br>
 la version actuellement en cours de développement est la 0.20</br>
 
@@ -21,9 +21,10 @@ la version actuellement en cours de développement est la 0.20</br>
 <a href="#cmdi">commande intégré</a><br>
 <a href="#cmdo">commande optionnelles</a><br>
 <a href="#script">Script</a><br>
+<a href="#person">Personnalisation</a><br>
 
 
-<h4>Dévellopement</h4>
+
 
 
 
@@ -48,24 +49,7 @@ le fonctionnement de la procédure d'amorçage est organisé en étage (comme un
 
 
 
-l'étage 3 est commun as toutes les façons de démarrer le système, l'étage 4 peut être simplement remplit par le script d'action initial
-l'étage 1 et 2 dépende de la façon de démarrer le système
 
-démarrage par bios
-
-
-
-démarrage par réseau (pxe/bootp)
-
-
-
-démarrage par Grub
-l'étage 1 est assuré par Grub
-ETAGE2_IMB.ASM
-
-
-démarrage par UEFI (en projet)
-a suivre...<br>
 
 
 <h3><a id="prepnx"></a>préparer le noyau</h3>
@@ -75,7 +59,7 @@ le noyau est une archive constitué du noyau de base et de fichiers optionnels
 simplement compiler le fichier SYST.ASM avec la commande <kbd>fasm SYST.ASM SYST.BAZ</kbd> (<a href="https://github.com/N-LG/SEAC/raw/master/BIN/SYST.BAZ">version déjà compilé</a>)
 <br/><br/>
 <h4>ajouter fichier optionnels</h4>
-avec l'utilitaire AJARCH (disponible uniquement pour SeaC) on peut ajouter d'autres fichier au noyau de base.
+avec l'utilitaire AJARCH (disponible dans le repertoire OUTIL) on peut ajouter d'autres fichier au noyau de base.
 tout les fichier ajouté au noyau de base seront mis dans le disque mémoire lors de l'initialisation.
 il faut veiller a ce que le noyau ne dépasse pas 256Ko car c'est la limite maximum que l'on peut utiliser durant la phase d'amorçage.
 
@@ -154,7 +138,6 @@ la souris permet d'acceder directement a une des interfaces listé en au du teco
 
 
 
-<h3><a id="fonc"></a>fonction système</h3>
 
 
 
@@ -194,9 +177,36 @@ lors de l’exécution d'une commande, le système vérifie d'abord si le premie
 <h3><a id="cmdo"></a>commande optionnelles</h3>
 les commandes optionnelles sont tous les fichier exécutable rangé dans le dossier système, comme leur nom l'indique ces commande ne sont pas obligatoirement présente dans le système surtout si le dossier système n'as pas été définis (par la commande <kbd>fix</kbd>) on peut simplement considérer que les commande optionnelles sont de simple exécutable qui sont présent dans le répertoire du système
 
+<h3><a id="script"></a>Script</h3>
+la commande EX permet d’exécuter des script, les fichier script ont l'extension <kbd>.sh</kbd>. Pour l'instant on ne peut que exécuter une liste de commande 
 
 
+<h3><a id="person">Personnalisation</a></h3>
+<h4>langue</h4>
+Les messages systèmes sont par défaut en français.<br>
+Pour passer a une autre langue, il faut entre les commande suivantes:<br>
+anglais: <kbd>def en-txt.def</kbd><br>
+français: <kbd>def en-txt.def</kbd><br>
 
+<h4>clavier</h4>
+La configuration clavier est par défaut le clavier azerty français.<br>
+Pour passer a une autre configuration, il faut entre les commande suivantes:<br>
+qwerty international: <kbd>def en-qwi.def</kbd><br>
+azerty belge: <kbd>def be-azs.def</kbd><br>
+azerty français: <kbd>def fr-aza.def</kbd><br>
+bépo français: <kbd>def fr-bpo.def</kbd><br>
+
+
+<h4>polices</h4>
+Le système utilise des chaines de caractère codé en UTF8 mais ne connait par défaut que les 256 premier caractères. En mode texte, le système est limité a ces 256 premier caractères<br>
+Pour ajouter la possibilité d'afficher plus de caractère en mode graphique, il faut entre les commande suivantes:<br>
+caractère 0 a FFh:<kbd>def 0u0.def</kbd><br>
+caractère 100h a 1FFh:<kbd>def 1u0.def</kbd><br>
+caractère 2500h a 25FFh:<kbd>def 25u0.def</kbd><br>
+Chacun des fichiers de définition de caractères peut être édité grâce a la commande <kbd>EDG</kbd><br>
+
+<h4>interface</h4>
+...
 <hr>
 <h2>Annexes</h2>
 <h3><a id="termsp"></a>Termes "spéciaux"</h3>
