@@ -12,12 +12,12 @@ la version actuellement en cours de développement est la 0.20</br>
 <a href="#modedem">Modes de démarrage</a><br>
 <a href="#insgrub">Installer Grub</a><br>
 
-
 <h4>utilisation</h4>
 <a href="#prez">fonctionnement</a><br>
 <a href="#nav">navigation entre les applications</a><br>
 <a href="#term">terminal de commande principal</a><br>
-<a href="#cmdi">commande intégré</a><br>
+<a href="#disq">systeme de fichier</a><br>
+<a href="#cmdi">commande de base</a><br>
 <a href="#cmdo">commande optionnelles</a><br>
 <a href="#script">Script</a><br>
 <a href="#person">Personnalisation</a><br>
@@ -32,23 +32,27 @@ la version actuellement en cours de développement est la 0.20</br>
 
 <hr>
 <h3><a id="compile">Compiler le noyau</a></h3>
-d'abord il faut installer sur votre système l'utilitaire AJARCH qui se trouve dans le répertoire OUTILS. Ensuite la compilation est simple: dans le répertoire ASM, il faut exécuter le script compilation.bat (batch pour Windows) ou compilation.sh (shell pour Gnu/Linux) 
-si vous n'avez pas envie de compiler quoi que ce soit, j'upload régulièrement des version pré compilé dans le répertoire BIN
+d'abord il faut installer sur votre système l'utilitaire AJARCH qui se trouve dans le répertoire <a href="https://github.com/N-LG/SEAC/tree/master/OUTILS">OUTILS</a>. Ensuite la compilation est simple: dans le répertoire ASM, il faut exécuter le script compilation.bat (batch pour Windows) ou compilation.sh (shell pour Gnu/Linux) 
+si vous n'avez pas envie de compiler quoi que ce soit, j'upload régulièrement des version pré compilé dans le répertoire <a href="https://github.com/N-LG/SEAC/tree/master/BIN">BIN</a>
 
 <h3><a id="modedem">Modes de démarrage</a></h3>
 
+<h4>amorçage par GRUB / multiboot1</h4>
+le fichier<a href="https://github.com/N-LG/SEAC/raw/master/BIN/SEAC.IMB">SEAC.IMB</a> est le fichier au format Multiboot1, après avoir copié ce fichier sur un disque ou se trouve Grub d'installé, il faudra modifier la config de grub pour ajouter une possibilité de démarrer via cette image <a href="#instgrub">(voir plus bas)</a></br>
+
+<h4>amorçage sur machine virtuel</h4>
+Si on souhaite utiliser le système sur une machine virtuelle, il suffit d’utiliser l'image de disquette (1.44Mo mais non formaté) <a href="https://github.com/N-LG/SEAC/raw/master/BIN/SEAC.IMG">SEAC.IMG</a>. ou l'image de CD <a href="https://github.com/N-LG/SEAC/raw/master/BIN/SEAC.ISO">SEAC.ISO</a></br>
+
 <h4>amorçage sur disque dur partitionné en MBR</h4>
-il faut copier le noyau "SYST.BAZ" comme une simple image dans une partition de type 30h et en installant le programme de mbr "MBR_BIOS.MBR" pour ça vous devez utiliser le logiciel partd (disponible uniquement pour SeaC)
+il faut copier le noyau <a href="https://github.com/N-LG/SEAC/raw/master/BIN/SEAC.BAZ">SEAC.BAZ</a> comme une simple image dans une partition de type 30h et en installant le programme de mbr <a href="https://github.com/N-LG/SEAC/raw/master/BIN/MBR_BIOS.MBR">MBR_BIOS.MBR</a> pour ça vous devez utiliser le logiciel partd (disponible uniquement pour SeaC)
 Si vous effectuez une installation sur un disque amovible, mettez la partition 30h a la fin du disque car certains windows ne prennent en compte que la première partition
 il faut bien sûr que le partitionnement soit de type MBR et qu'il n'y ait qu'une partition de type 30h sur le disque
 
-<h4>amorçage par GRUB / multiboot1</h4>
-on peut transformer le noyau en image multiboot 1 en utilisant le programme chargeur.asm avec la commande <kbd>fasm chargeur.asm CHARGEUR.IMB</kbd>(<a href="https://github.com/N-LG/SEAC/raw/master/BIN/SEAC_BAZ.IMB">version déjà compilé</a>), après il faudra modifier la config de grub pour ajouter une possibilité de démarrer via cette image <a href="#instgrub">(voir plus bas)</a><br>
-
 <h4>amorçage par réseau</h4>
-on peut utiliser le noyau "SYST.BAZ" tel quel pour démarrer sur le réseau par bootp/pxe et tftp, j'ai créer le programme "bootnet.asm" pour effectuer les amorçage par réseau mais actuellement je le déconseille (trop compliqué a utiliser: le paramétrage se fait dans le fichier source)
-<h4>amorçage sur machine virtuel</h4>
-Si on souhaite utiliser le système sur une machine virtuelle, il suffit de générer une image de disquette 1.44Mo amorçable non formaté fat en utilisant le programme disquette.asm avec la commande <kbd>fasm disquette.asm disquette.img</kbd>(<a href="https://github.com/N-LG/SEAC/raw/master/BIN/DISQUETTE.IMG">version déjà compilé</a>). et de créer une machine virtuelle qui démarre sur la disquette. fonctionne avec qemu et virtualbox
+on peut utiliser le fichier <a href="https://github.com/N-LG/SEAC/raw/master/BIN/SEAC.PXE">SEAC.PXE</a> pour démarrer sur le réseau par bootp/pxe et tftp, j'ai créer le programme "bootnet.asm" pour effectuer les amorçage par réseau mais actuellement je le déconseille (trop compliqué a utiliser: le paramétrage se fait dans le fichier source)</br>
+
+
+
 
 <h3><a id="insgrub"></a>Grub</h3>
 <h4>Installer Grub avec Windows:</h4><br>
@@ -62,9 +66,11 @@ plus d'info sur <a href="https://doc.ubuntu-fr.org/tutoriel/comment_restaurer_gr
 <h4>Configurer Grub</h4>
 Grub utilise un fichier de configuration pour définir ce qui est présent dans le menu, celui se trouve dans le disque sur lequel est installé Grub a l'adresse "GRUB2/Grub.Cfg". 
 ouvrez le fichier avec un editeur de texte pour y ajouter ces lignes:<br>
-menuentry "SeaC" {<br>
-multiboot /grub2/SEAC.IMB<br>
-}<br>
+<code>menuentry "SeaC" {</br>
+multiboot /grub2/SEAC.IMB</br> 
+}</br></code>
+en adaptant l'adresse du fichier si vous ne l'avez pas copié dans le répertoire grub2</br>
+
 <italic>bonus:</italic><br>
 ajoutez cette ligne si vous souhaitez pouvoir Redémarrer l'ordinateur a partir de votre menu Grub:<br>
 menuentry "Redémarrer" {reboot}<br>
@@ -103,24 +109,22 @@ les flèche gauche et droite déplace le curseur dans la ligne de commande<br/>
 les flèche haut et bas font défiler le journal<br/>
 la touche début fait visionner le début du journal<br/>
 la touche fin permet de visualiser la fin du journal<br/>
-la touche inser permet de réutiliser la dernière commande envoyé au systeme<br/>
-les touches F1 à F12 permettent d'acceder directement a une des interfaces listé en au du tecop
-la souris permet d'acceder directement a une des interfaces listé en au du tecop simplement cliquant sur le nom de celle ci
+la touche inser permet de réutiliser la dernière commande envoyé au système<br/>
+les touches F1 à F12 permettent d’accéder directement a une des interfaces listé en au du tecop
+la souris permet d’accéder directement a une des interfaces listé en au du tecop simplement cliquant sur le nom de celle ci
+
+
+<h3><a id="disq"></a>Système de fichier</h3>
+les nom de lecteur commencent par le symbole #
+on peut obtenir la liste des dossier installé par la commande LD
+#dm disque mémoire (pas de sous dossier, contenue effacé a chaque arrêt de la machine)
+#di disquette
+#ddX partition de disque dur et de clef usb
+#cdX cdrom ou dvdrom
 
 
 
-
-
-
-
-<h3><a id="cmdi"></a>démarrage du syteme d'exploitation</h3>
-pour démarrer il faut charger le noyau a l'adresse 5000h:0000h et l'executer en mode réel.le noyau initalise alors le systeme (mode protégé, mémoire, périphériques de base, etc..), définis le disque mémoire comme disque de travail et systeme, puis execute 2 commande:<br/> 
--<kbd>ver</kbd> pour afficher le numéros de version en cours dans le journal<br/> 
--<kbd>ex cfg.sh</kbd> pour executer la liste de commande dans le fichier cfg.sh qui est dans le disque mémoire. si vous n'avez pas ajouté de fichier cfg.sh au noyau de base vous verrez alors un message d'erreur s'afficher<br/>
-
-
-
-<h3><a id="cmdi"></a>commande intégré</h3>
+<h3><a id="cmdi"></a>commandes de base</h3>
 <kbd>af XXX</kbd> ajoute le texte XXX au journal<br>
 <kbd>cd</kbd> change de dossier, cd.. permet de revenir au dossier parent<br>
 <kbd>ld</kbd> Liste les partitions et cdrom qui ont été détecté par le système<br>
@@ -147,7 +151,7 @@ lors de l’exécution d'une commande, le système vérifie d'abord si le premie
 
 
 <h3><a id="cmdo"></a>commande optionnelles</h3>
-les commandes optionnelles sont tous les fichier exécutable rangé dans le dossier système, comme leur nom l'indique ces commande ne sont pas obligatoirement présente dans le système surtout si le dossier système n'as pas été définis (par la commande <kbd>fix</kbd>) on peut simplement considérer que les commande optionnelles sont de simple exécutable qui sont présent dans le répertoire du système
+les commandes optionnelles sont tous les fichier exécutable rangé dans le dossier système, comme leur nom l'indique ces commande ne sont pas obligatoirement présente dans le système surtout si le dossier système n'as pas été définis (par la commande <kbd>fix</kbd>) on peut simplement considérer que les commande optionnelles sont de simple exécutable qui sont présent dans le répertoire du système. utilisez la commande <kbd>man commandes</kbd> pour avoir un listing et une description des commandes
 
 <h3><a id="script"></a>Script</h3>
 la commande EX permet d’exécuter des script, les fichier script ont l'extension <kbd>.sh</kbd>. Pour l'instant on ne peut que exécuter une liste de commande 
@@ -184,7 +188,7 @@ Chacun des fichiers de définition de caractères peut être édité grâce a la
 <h3><a id="termsp"></a>Termes "spéciaux"</h3>
 UTF8Z -> chaine de caractère codé en UTF8 dont la fin est signalé par le caractère NULL (octet a zéro)<br>
 TECOP -> <a href="#term">terminal de commande principal</a><br>
-<a id="#osef"></a>osef source -> (osef = On S'En Fout) c'est open source et vous pouvez en faire tout ce que vous voulez avec (même l’intégrer a un projet fermé et payant) il n'y as aucunes garanties concernant son bon fonctionnement par contre l'osef source ne vous empêchera pas d'être un trou-du-cul si vous utilisez ce code pour nuire a autrui ou si vous prétendez en être l'auteur<br>
+<a id="osef"></a>osef source -> (osef = On S'En Fout) c'est open source et vous pouvez en faire tout ce que vous voulez avec (même l’intégrer a un projet fermé et payant) il n'y as aucunes garanties concernant son bon fonctionnement par contre l'osef source ne vous empêchera pas d'être un trou-du-cul si vous utilisez ce code pour nuire a autrui ou si vous prétendez en être l'auteur<br>
 <br>
 
 
