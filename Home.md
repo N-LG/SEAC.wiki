@@ -8,9 +8,8 @@ la version actuellement en cours de développement est la 0.20</br>
 
 
 <h4>Installation</h4>
-<a href="#prepnx">préparer le noyau</a><br>
-<a href="#instal">installer</a><br>
-<a href="#bid">description de la phase d'amorçage</a><br>
+<a href="#compile">Compiler le noyau</a><br>
+<a href="#modedem">Modes de démarrage</a><br>
 <a href="#insgrub">Installer Grub</a><br>
 
 
@@ -23,12 +22,6 @@ la version actuellement en cours de développement est la 0.20</br>
 <a href="#script">Script</a><br>
 <a href="#person">Personnalisation</a><br>
 
-
-
-
-
-
-
 <h4>Annexes</h4>
 <a href="#termsp">termes Spéciaux</a><br>
 <a href="Fonctions-système-(Syscall)">Fonctions systèmes</a><br>
@@ -38,41 +31,20 @@ la version actuellement en cours de développement est la 0.20</br>
 
 
 <hr>
+<h3><a id="compile">Compiler le noyau</a></h3>
+d'abord il faut installer sur votre système l'utilitaire AJARCH qui se trouve dans le répertoire OUTILS. Ensuite la compilation est simple: dans le répertoire ASM, il faut exécuter le script compilation.bat (batch pour Windows) ou compilation.sh (shell pour Gnu/Linux) 
+si vous n'avez pas envie de compiler quoi que ce soit, j'upload régulièrement des version pré compilé dans le répertoire BIN
 
-
-le fonctionnement de la procédure d'amorçage est organisé en étage (comme une fusée)<br>
-étage 1: charge les autres étages en mémoire<br>
-étage 2: détecte la mémoire et les fonctions disponible et charge les étage 3 et 4 au bon endroit<br>
-étage 3: initialise le système<br>
-étage 4: les fichiers optionnel qui seront chargé en disque Ram<br>
-<br>
-
-
-
-
-
-
-<h3><a id="prepnx"></a>préparer le noyau</h3>
-le noyau est une archive constitué du noyau de base et de fichiers optionnels
-<br/><br/>
-<h4>compiler la base du noyau</h4>
-simplement compiler le fichier SYST.ASM avec la commande <kbd>fasm SYST.ASM SYST.BAZ</kbd> (<a href="https://github.com/N-LG/SEAC/raw/master/BIN/SYST.BAZ">version déjà compilé</a>)
-<br/><br/>
-<h4>ajouter fichier optionnels</h4>
-avec l'utilitaire AJARCH (disponible dans le repertoire OUTIL) on peut ajouter d'autres fichier au noyau de base.
-tout les fichier ajouté au noyau de base seront mis dans le disque mémoire lors de l'initialisation.
-il faut veiller a ce que le noyau ne dépasse pas 256Ko car c'est la limite maximum que l'on peut utiliser durant la phase d'amorçage.
-
-
-<h3><a id="instal"></a>installer</h3>
-une fois le noyau prêt il faut encore l'associer a un bootloader qui se chargera de copier le noyau au bon endroit et de l’exécuter. il n’y as aucune possibilité d'installer directement le système a partir d'un autre système d'exploitation
+<h3><a id="modedem">Modes de démarrage</a></h3>
 
 <h4>amorçage sur disque dur partitionné en MBR</h4>
 il faut copier le noyau "SYST.BAZ" comme une simple image dans une partition de type 30h et en installant le programme de mbr "MBR_BIOS.MBR" pour ça vous devez utiliser le logiciel partd (disponible uniquement pour SeaC)
 Si vous effectuez une installation sur un disque amovible, mettez la partition 30h a la fin du disque car certains windows ne prennent en compte que la première partition
 il faut bien sûr que le partitionnement soit de type MBR et qu'il n'y ait qu'une partition de type 30h sur le disque
+
 <h4>amorçage par GRUB / multiboot1</h4>
 on peut transformer le noyau en image multiboot 1 en utilisant le programme chargeur.asm avec la commande <kbd>fasm chargeur.asm CHARGEUR.IMB</kbd>(<a href="https://github.com/N-LG/SEAC/raw/master/BIN/SEAC_BAZ.IMB">version déjà compilé</a>), après il faudra modifier la config de grub pour ajouter une possibilité de démarrer via cette image <a href="#instgrub">(voir plus bas)</a><br>
+
 <h4>amorçage par réseau</h4>
 on peut utiliser le noyau "SYST.BAZ" tel quel pour démarrer sur le réseau par bootp/pxe et tftp, j'ai créer le programme "bootnet.asm" pour effectuer les amorçage par réseau mais actuellement je le déconseille (trop compliqué a utiliser: le paramétrage se fait dans le fichier source)
 <h4>amorçage sur machine virtuel</h4>
@@ -91,9 +63,9 @@ plus d'info sur <a href="https://doc.ubuntu-fr.org/tutoriel/comment_restaurer_gr
 Grub utilise un fichier de configuration pour définir ce qui est présent dans le menu, celui se trouve dans le disque sur lequel est installé Grub a l'adresse "GRUB2/Grub.Cfg". 
 ouvrez le fichier avec un editeur de texte pour y ajouter ces lignes:<br>
 menuentry "SeaC" {<br>
-multiboot /grub2/CHARGEUR.IMB<br>
+multiboot /grub2/SEAC.IMB<br>
 }<br>
-<br>
+<italic>bonus:</italic><br>
 ajoutez cette ligne si vous souhaitez pouvoir Redémarrer l'ordinateur a partir de votre menu Grub:<br>
 menuentry "Redémarrer" {reboot}<br>
 <br>
