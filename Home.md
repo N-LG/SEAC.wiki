@@ -28,7 +28,7 @@ la version actuellement en cours de développement est la 0.20</br>
 <a href="assembleur">petit récapitulatif des instructions de base en assembleur x86</a><br>
 <a href="#erreurs">liste des codes d'erreurs</a><br>
 <a href="#services">liste des codes services</a><br>
-
+<a href="#dispclav">Disposition clavier</a></br>
 
 <hr>
 <h3><a id="compile">Compiler le noyau</a></h3>
@@ -96,7 +96,7 @@ une fois le système initialisé, le terminal de commande principale (TECOP, voi
 <h3><a id="term">Terminal de Commande Principal (TECOP)</h3>
 
 le TECOP est l'interface standard entre l'utilisateur et le système, l'écran s'organise de la façon suivante:
-![](https://raw.githubusercontent.com/N-LG/SEAC/master/TECOP.png)
+![](https://raw.githubusercontent.com/N-LG/SEAC/master/IMGWIKI/tecop.png)
 <br/>
 les première lignes sont réservé a l'affichage des interfaces disponibles (si existante)<br/>
 les lignes suivante sont réservé à l'affichage du "journal"<br/>
@@ -192,8 +192,8 @@ TECOP -> <a href="#term">terminal de commande principal</a><br>
 <br>
 
 
-
-
+<h3><a id="dispclav"></a>Disposition clavier</h3>
+![](https://raw.githubusercontent.com/N-LG/SEAC/master/IMGWIKI/clavier.png)
 
 
 
