@@ -193,7 +193,10 @@ TECOP -> <a href="#term">terminal de commande principal</a><br>
 
 
 <h3><a id="dispclav"></a>Disposition clavier</h3>
+
 ![](https://raw.githubusercontent.com/N-LG/SEAC/master/IMGWIKI/clavier.png)
+
+
 
 
 
