@@ -43,6 +43,7 @@ fonctions générales<br>
 <a href="#int61_16">lire les données dans la zone de copier/coller</a><br>
 <a href="#int61_17">effacer la zone de copier/coller</a><br>
 <a href="#int61_18">lire le dossier de travail en cours</a><br>
+<a href="#int61_19">rechercher les taches que l'on as crée</a><br>
 <a href="#int61_100">convertir chaine décimale asciiz en entier 32bits</a><br>
 <a href="#int61_101">convertir chaine hexadécimale en entier 32bits</a><br>
 <a href="#int61_102">convertir entier 32bits en chaine décimale asciiz</a><br>
@@ -218,6 +219,16 @@ al = 18<br>es:edx = pointeur vers la zone de 512 octet ou copier l'adresse du do
 </td></tr><tr><td>sorties:</td><td>
 eax = code d'erreur
 </td></tr></table>
+
+<hr>
+<h3><a id="int61_19"></a>recherche les taches que l'on as créer</h3>
+<table><tr><td>entrées:</td><td>
+al = 11<br>ds:edx = pointeur vers la zone ou copier la table des id de tache<br>cl = nombre de tache maximum dans la table
+</td></tr><tr><td>sorties:</td><td>
+eax = <a href="#erreurs">code d'erreur</a>
+</td></tr></table>
+
+
 
 <hr>
 <h3><a id="int61_100"></a>convertir une chaine de caractère représentant un nombre décimal<h3>
