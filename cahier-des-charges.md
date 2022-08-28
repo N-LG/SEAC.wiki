@@ -14,32 +14,32 @@ pour lui même
 
 
 ## applications de base:
-éditeur texte
-éditeur binaire
-compilateur assembleur 
-explorateur fichier
-décompresseur archives pkzip, gzip, et tar
-utilitaire de configuration de disques
-terminal série/tcp
-pilote carte Ethernet
-configurateur de carte Ethernet
-client/serveur FTP
-client/serveur TFTP
-client/serveur HTML
+* éditeur texte
+* éditeur binaire
+* compilateur assembleur 
+* explorateur fichier
+* décompresseur archives pkzip, gzip, et tar
+* utilitaire de configuration de disques
+* terminal série/tcp
+* pilote carte Ethernet
+* configurateur de carte Ethernet
+* client/serveur FTP
+* client/serveur TFTP
+* client/serveur HTML
 
 
 ## applications optionnelles:
-éditeur de table de caractères
-calculatrice
-horloge
-client IRC
-visionneur image
-information sur carte pci
-information sur périphérique USB
+* éditeur de table de caractères
+* calculatrice
+* horloge
+* client IRC
+* <span style="background-color: #1c87c9;">visionneur image</span>
+* information sur carte pci
+* information sur périphérique USB
 _utilitaire réseau:_
-ping
-trace
-scanip
-scanport
-info connexions (netstat)
-info dns/dns inverse
+* ping
+* trace route
+* scanner de plage ip
+* scanner de port ouvert
+* info connexions (netstat)
+* info dns/dns inverse
