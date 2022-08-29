@@ -1,53 +1,79 @@
 # cahier des charge de SEAC
 
 
-Legende:
-~~non disponible~~
-`incomplet ou a debugger`
+Legende:<br>
+☐ non fait<br>
+☑ fait<br>
+✎ incomplet<br>
+⚠ a corriger<br>
+
 
 système d'exploitation minimaliste capable d'offrir tout les outils nécessaire pour développer des applications
 pour lui même
 
-* capable de lire disque dur et cd rom sur ide, sata, ~~nvme~~
-* capable de lire les principaux système de fichier: fat, ~~ext3 et+~~, iso9660, et ~~ntfs~~
+* capable de lire disque dur et cd rom<br>
+☑ ide<br>
+✎ sata<br>
+☐ nvme<br>
+* capable de lire les principaux système de fichier<br>
+☑ fat<br>
+☐ ext3 et+<br>
+☑ iso9660<br>
+☐ ntfs<br>
 * doit tenir sur une image amorçable de moins de 1Mo avec les applications de base
 * doit être paramétrable sur la langue des messages système et de la disposition des touches clavier
 * toutes les applications de base doivent pouvoir rester utilisable avec/sans souris
-* le réseau fonctionne avec ipv4 et ~~ipv6~~
-* peut bouter sur PXE, GRUB, ~~UEFI~~, et sur son propre bootloader 
-* compatible avec les contrôleurs USB `UHCI`, ~~OHCI~~, ~~EHCI~~, et ~~XHCI~~
-* support clavier/ souris de type PS/2 et ~~USB~~
+* réseau<br>
+☑ ipv4<br>
+☐ ipv6<br>
+* démarre sur:<br>
+☑ PXE<br>
+☑ GRUB<br>
+☐ UEFI<br>
+☑ bootloader autonome
+* compatible avec les contrôleurs USB<br>
+✎ UHCI<br>
+☐ OHCI<br>
+☐ EHCI<br>
+☐ XHCI<br>
+* support clavier & souris<br>
+☑ PS/2<br>
+☐ USB<br>
 
 
 ## applications de base:
-* éditeur texte
-* `éditeur binaire`
-* compilateur assembleur 
-* `explorateur fichier`
-* décompresseur archives pkzip, gzip, et tar
-* utilitaire de configuration de disques
-* terminal série/tcp
-* `pilote carte Ethernet`
-* configurateur de carte Ethernet
-* client/~~serveur~~ FTP
-* ~~client~~/serveur TFTP
-* client/serveur HTML
+☑ éditeur texte<br>
+⚠ éditeur binaire<br>
+☑ compilateur assembleur<br> 
+✎ explorateur fichier<br>
+☑ décompresseur archives pkzip, gzip, et tar<br>
+☑ utilitaire de configuration de disques<br>
+☑ terminal série/tcp<br>
+⚠ pilote carte Ethernet<br>
+☑ configurateur de carte Ethernet<br>
+☑ client FTP<br>
+☐ serveur FTP<br>
+☐ client TFTP<br>
+☑ serveur TFTP<br>
+☑ client HTML<br>
+☑ serveur HTML<br>
 
 
 ## applications optionnelles:
-* `éditeur de table de caractères`
-* calculatrice
-* horloge
-* `client IRC`
-* visionneur image
-* ~~éditeur d'image~~
-* information sur carte pci
-* ~~information sur périphérique USB~~
+✎ éditeur de table de caractères<br>
+☑ calculatrice<br>
+☑ horloge<br>
+✎ client IRC<br>
+☑ visionneur image<br>
+☐ éditeur d'image<br>
+☑ information sur carte pci<br>
+☐ information sur périphérique USB<br>
 
-utilitaire réseau:
-* ping
-* trace route
-* scanner de plage ip
-* ~~scanner de port ouvert~~
-* ~~info connexions (netstat)~~
-* info dns/~~dns inverse~~
+## utilitaires réseau:
+☑ ping<br>
+☑ trace route<br>
+☑ scanner de plage ip<br>
+☐ scanner de port ouvert<br>
+☐ info connexions (netstat)<br>
+☑ info dns<br>
+☐ dns inverse<br>
