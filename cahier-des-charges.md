@@ -1,11 +1,10 @@
 # cahier des charge de SEAC
-
-
-Legende:<br>
-☐ non fait<br>
-☑ fait<br>
-✎ incomplet<br>
-⚠ a corriger<br>
+**Légende:<br>**
+**☐ non fait<br>**
+**☑ fait<br>**
+**✎ incomplet<br>**
+**⚠ a corriger<br>**
+***
 
 
 système d'exploitation minimaliste capable d'offrir tout les outils nécessaire pour développer des applications
@@ -44,7 +43,7 @@ pour lui même
 ## applications de base:
 ☑ éditeur texte<br>
 ⚠ éditeur binaire<br>
-☑ compilateur assembleur<br> 
+☑ compilateur assembleur (portage de FASM)<br> 
 ✎ explorateur fichier<br>
 ☑ décompresseur archives pkzip, gzip, et tar<br>
 ☑ utilitaire de configuration de disques<br>
