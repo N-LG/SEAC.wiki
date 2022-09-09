@@ -21,7 +21,7 @@ pour lui même
 ☐ ntfs<br>
 * doit tenir sur une image amorçable de moins de 1Mo avec les applications de base
 * doit être paramétrable sur la langue des messages système et de la disposition des touches clavier
-* toutes les applications de base doivent pouvoir rester utilisable avec/sans souris
+* toutes les applications de base doivent pouvoir rester utilisable avec/sans souris et en mode texte 80x25
 * réseau<br>
 ☑ ipv4<br>
 ☐ ipv6<br>
