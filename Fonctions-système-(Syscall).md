@@ -636,7 +636,7 @@ eax = code d'erreur
 <hr>
 <h3><a id="int63_54"></a>extrait un fragment d'image<h3>
 <table><tr><td>entrées:</td><td>
-al = 54<br>ds:esi = image d'origine<br>ds:edi = image de sortie<br>ebx = position x du fragment<br>ecx = position y du fragment
+al = 54<br>ds:esi = image d'origine<br>es:edi = image de sortie<br>ebx = position x du fragment<br>ecx = position y du fragment
 </td></tr><tr><td>sorties:</td><td>
 eax = code d'erreur
 </td></tr></table>
