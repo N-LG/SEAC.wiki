@@ -620,7 +620,7 @@ eax = code d'erreur<br>ebx = largeur de l'image<br>ecx = hauteur de l'image<br>e
 <hr>
 <h3><a id="int63_52"></a>lit l'image d'un fichier image<h3>
 <table><tr><td>entrées:</td><td>
-al = 52<br>ebx = Id du fichier image<br>ds:edi = adresse ou copier l'image
+al = 52<br>ebx = Id du fichier image<br>es:edi = adresse ou copier l'image
 </td></tr><tr><td>sorties:</td><td>
 eax = code d'erreur
 </td></tr></table>
