@@ -1,38 +1,11 @@
-# Le port
+# PIT (Programmable Interval Timer)
 
 # Introduction
-
-Les ports COM étaient, à l'époque, couramment utilisés comme ports de communication.
-Même si aujourd'hui, l'USB a remplacé le port COM, il reste néanmoins très utile et toujours supporté par nos machines.
-
-Même s'ils sont obsolètes, les ports COM sont encore beaucoup utilisés pour le développement de systèmes d'exploitation.
-Ils sont très simples à implémenter et sont très utiles pour le débogage, car, dans presque toutes les machines virtuelles, on peut obtenir la sortie d'un port COM vers un fichier, un terminal ou autre.
-Ils sont aussi très utiles car on peut les initialiser très tôt et donc avoir des informations de débogage efficacement.
-
-Par exemple, les ports série peuvent envoyer des données et en recevoir, ce qui pourrait, par exemple nous permettre de faire un terminal externe en utilisant uniquement ce port. 
-
-La norme RS-232 (qui a été révisée maintes et maintes fois) est une norme qui standardise les ports série.
-Existant depuis 1981, elle standardise les noms (COM1, COM2, COM3, etc), limite la vitesse à 19200 Baud (cela représente théoriquement un débit de 19200 bits par seconde), ce qui pourrait être largement assez pour un petit terminal.
-
-la limite étant calculée en Baud, celui-ci s'exprimant en bit/s, 1 baud correspond donc à 1 bit par seconde.
-La limite dépend également de la distance du raccord avec le fil, un fil long a une capacité moindre qu'un fil court.
+Le PIT est un composant de la carte mère qui sert a piloter l'IRQ0 et le Buzzer, initialement c'est un composant dédié (8253 et 8254 chez Intel) mais aujourd'hui c'est directement intégré au chipset 
 
 # Initialisation
 
-Chaque port a besoin d'être initialisé avant son utilisation.
 
-Pour commencer, il y a quelques valeurs constantes à connaître pour chaque port COM.
-
-| Le port Com | L'id du port | Son IRQ |
-| ----------- | ------------ | ------- |
-| COM1        | 0x3F8        | 4       |
-| COM2        | 0x2F8        | 3       |
-| COM3        | 0x3E8        | 4       |
-| COM4        | 0x2E8        | 3       |
-
-Puis, il y a l'offset.
-Chaque offset a certaines particularités.
-(= ID DU PORT + OFFSET)
 
 | offset | action                                                                                                                                                                                      |
 | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -45,49 +18,75 @@ Chaque offset a certaines particularités.
 | 6      | Le status de Modem                                                                                                                                                                          |
 | 7      | Le scratch register                                                                                                                                                                         |
 
-Pour mettre DLAB il faut mettre le port comme indiqué :
 `PORT + 3  = 0x80 = 128 = 0b10000000`
 
-```c
-outb(COM_PORT + 3, 0x80);
-```
 
-Pour le désactiver, il faut juste remettre le bit 8 à 0.
 
-## Les Baud
+## les Ports
 
-Le port COM se met à jour 115200 fois par seconde.
-Pour controller la vitesse, il faut mettre en place un diviseur, que l'on peut utiliser en activant le DLAB.
+	Port 40h, 8253 Counter 0 Time of Day Clock (normally mode 3)
+	Port 41h, 8253 Counter 1 RAM Refresh Counter (normally mode 2)
+	Port 42h, 8253 Counter 2 Cassette and Speaker Functions
+	Port 43h, 8253 Mode Control Register, data format:
 
-Ensuite, il faut passer la valeur par l'offset 0 (les bits inférieurs) et 1 (les bits supérieurs).
+	│7│6│5│4│3│2│1│0│  Mode Control Register
+	 │ │ │ │ │ │ │ └──── 0=16 binary counter, 1=4 decade BCD counter
+	 │ │ │ │ └─┴─┴───── counter mode bits
+	 │ │ └─┴────────── read/write/latch format bits
+	 └─┴───────────── counter select bits (also 8254 read back command)
 
-Exemple permettant de mettre un diviseur de 5 (alors le port auras un 'rate' de 115200 / 5) :
 
-```c
-outb(COM_PORT + 3, 0x80); // activer le DLAB
-outb(COM_PORT + 0, 5); // les bits les plus petits
-outb(COM_PORT + 1, 0); // les bits les plus hauts
-```
+```asm
+cli                         ;programme le temporisateur
+mov dx,43h                  
+mov al,36h                  ;paramêtres de comptage
+out dx,al
+jmp $+2
+mov dx,40h                 ;diviseur de fréquence de l'irq 0 (LSB en premier)
+mov ax,2983                ;1193200/f  ;11932: t=10ms  100Hz
+out dx,al                               ;5966: t=5ms    200Hz
+jmp $+2                                 ;2983: t=2.5ms  400Hz
+mov al,ah                  ;puis le MSB
+out dx,al                 
 
-## La taille des données
+mov dx,42h                 ;diviseur de fréquence du buzzer (LSB en premier)
+mov ax,2983                ;ax=1193200/fréquence désiré
+out dx,al
+jmp $+2
+mov al,ah                  ;puis le MSB
+out dx,al                 
 
-On peut mettre la taille des données envoyées au port COM par update.
-Celle-ci peut aller de 5 bits à 8 bits
 
-5bits = 0 0 (0x0)
+mov dx,20h                  ;reprogramme les pics
+mov al,11h
+out dx,al
+inc dx
+mov al,30h                  ;nø de l'interruption de l'IRQ0
+out dx,al
+mov al,4
+out dx,al
+mov al,1
+out dx,al
 
-6bits = 0 1 (0x1)
+mov dx,0A0h
+mov al,11h
+out dx,al
+inc dx
+mov al,38h                 ;nø de l'interruption de l'IRQ8
+out dx,al
+mov al,2
+out dx,al
+mov al,1
+out dx,al
 
-7bits = 1 0 (0x2)
-
-8bits = 1 1 (0x3)
-
-Pour définir la taille des données, vous devez l'écrire dans le port de contrôle de ligne (les bits les plus petits) avoir configuré le rate du port (et donc d'avoir activé le DLAB).
-
-```c
-outb(COM_PORT + 3, 0x3); // désactiver le DLAB + mettre la taille de donnée à 8 donc un char/unsigned char en c++
+mov dx,21h             ;regle le masquage des irq
+mov al,0A0h            ;masque les irq 5,7
+out dx,al
+mov dx,0A1h
+mov al,0FFh            ;masque les irq 8 à 15
+out dx,al
 ```
 
 ## Références
 
-- [The Serial Port rel. 14, part 1/3](https://www.sci.muni.cz/docs/pc/serport.txt)
+- [HelpPC 2.10](https://helppc.netcore2k.net/hardware/pit)
