@@ -192,3 +192,51 @@ out dx,al
 ## Références
 
 - [HelpPC 2.10](https://helppc.netcore2k.net/hardware/pit)
+
+
+
+#PIC programmable interrupt controleur
+(ne pas confondre avec la gamme de microcontroleurs fabriqué par Microchip)
+
+le pic est un composant de la carte mère chargé de gerer les signaux d'IRQ pour le processeur, initialement c'est un composant dédié (le 8259 chez intel) mais aujourd'hui c'est directement intégré au chipset de la carte mère.
+Il y as en réalité 2 PIC installé sur les pc récents, un pour gerer les irq de 0 a 7 et un autre pour les irq de 8 à 15. le deuxième PIC est monté en cascade du premier, c'est a dire que la broche du signal de sortie du PIC2 est branché sur la l'IRQ1 du PIC1
+(inserer schéma)
+ce composant de la carte mère est dépassé mais reste présent pour des raison de compatibilité, il as été remplacé par L'APIC mais comme les 2 systemes cohabites, il faut penser a desactiver les PIC si on veux se servir de l'APIC proprement
+
+
+le pic est configuré par 7 registres et 2 pour les status
+|port PIC1|portPIC2|fonction en ecriture|fonction en lecture|
+|---------|--------|--------|---------|
+|20h|A0h|ICW1 OCW2/ICR OCW3 | IRR ou ISR (dépend du dernier OCW3 écrit)|
+|21h|A1h| ICW2 ICW3 ICW4 OCW1/IMR| OCW1/IMR|
+
+
+OCW1/IMR
+OCW2/ICR
+OCW3
+ICW1
+ICW2
+ICW3
+ICW4
+IRR
+ISR
+
+
+les pic sont configuré via les ICW(Initialisation control word) et les OCW(Operation Control Word),les ICW doivent être écrite dans le bon ordre, les OCW peuvent être écrite dans le désordre
+
+
+3 chose a faire avec les pic
+-configurer les interruptions associé
+via les ICWx
+
+-activer/desactiver les irq
+via l'OCW1
+
+/!\ attention a ne pas desactiver l'IRQ1 sur le PIC1 sinon les IRQ géré par le PIC2 ne seront plus prise en compte
+
+-aquitter les irq
+cela se fait simplement en envoyant la commande EOI aux pic correspondant, lorsqu'il faut aquitter un irq du deuxième PIC, il faut aussi aquiter le premier PIC car le 
+
+si on ne signale pas la fin d'une IRQ au PIC, celuis ci ne déclenchera pas les autres IRQ
+
+via l'OCW2/ICR
