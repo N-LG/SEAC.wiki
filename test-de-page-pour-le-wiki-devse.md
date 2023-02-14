@@ -31,12 +31,12 @@ la valeur du compteur n'est pas la fréquence ou la période du signal que l'on 
 
 
 Mode Control Register
-|N°bit |description|
+|bit |description|
 |------|---------------------------------|
 | 0 |codage compteur: 0=binaire, 1=BCD|
-| 1-2-3 | mode de fonctionnement du compteur|
-| 4-5  | read/write/latch format bits |
-| 6-7 | numéros du compteur|
+| 1<br>2<br>3 | mode de fonctionnement du compteur|
+| 4<br>5  | read/write/latch format bits |
+| 6<br>7 | numéros du compteur|
 
 
 	Bit54
