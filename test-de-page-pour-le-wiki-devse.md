@@ -1,9 +1,7 @@
 # PIT (Programmable Interval Timer)
 
-# Introduction
+## Introduction
 Le PIT est un composant de la carte mère qui sert a piloter l'IRQ0 et le Buzzer, initialement c'est un composant dédié (8253 et 8254 chez Intel) mais aujourd'hui c'est directement intégré au chipset. ce composant de la carte mère est aujourd'hui dépassé mais reste présent pour des raisons de compatibilité, il as été remplacé par HPET
-
-# Initialisation
 
 
 ## les Ports
@@ -15,8 +13,46 @@ Le PIT est un composant de la carte mère qui sert a piloter l'IRQ0 et le Buzzer
 | 42h  | compteur 2: Buzzer de la carte mère |
 | 43h  | Mode Control Register               |
 
-chaque compteur est programmé avec un valeur 16bits qui est envoyé en deux étapes, d'abord les 8bit de poids faible puis les 8bits de poid fort
+### Compteurs 0-1-2
+la valeur du compteur n'est pas la fréquence ou la période du signal que l'on veut générer mais un diviseur de la fréquence du quartz qui est branché sur le PIT (généralement 1193200Hz mais il peut y avoir des variations) pour obtenir ce diviseur il faut faire le calcul:
+`diviseur = fréquence quartz / fréquence souhaité`
+la façon de coder cette valeur dépend de la configuration qui y as été faite via le Mode Control Register
+
+
+### Mode Control Register
+|bit |description|
+|---|---|
+| 0 |codage compteur: 0=binaire, 1=BCD|
+| 1<br>2<br>3 | mode de fonctionnement du compteur|
+| 4<br>5  | mode de lecture/écriture du compteur |
+| 6<br>7 | numéros du compteur|
+
+>mode de lecture/écriture du compteur 
+>|Bit 54|description|
+>|--- |---|
+>|00|aucune modification du compteur|
+>|01|lecture/ecriture du LSB seul|
+>|10|lecture/ecriture du MSB seul|
+>|11|lecture/ecriture du LSB suivie du MSB|
+>
+>mode de comptage
+>|Bit 321|description|
+>|------|-------------------------------------|
+>|000  |mode 0,interruption sur comptage terminal ; compte à rebours, interrompre, puis attendre un nouveau mode ou compter ; le chargement d'un nouveau compte au milieu d'un compte arrête le compte à rebours|
+>|001 |mode 1, monocoup programmable; compte à rebours avec redémarrage optionnel ; le rechargement du compteur n'affectera le compte à rebours qu'après le déclenchement suivant|
+>|010|mode 2, générateur de taux ; générer une impulsion après avoir "compté" les cycles CLK ; le débit reste élevé jusqu'au début du nouveau compte à rebours ; le rechargement du décompte en milieu de période ne prend effet qu'après la période|
+>|011|mode 3, générateur de taux d'onde carrée ; générer une impulsion après avoir "compté" les cycles CLK ; la sortie reste élevée jusqu'à la 1/2 du compte à rebours suivant ; il le fait en décrémentant de 2 jusqu'à zéro, moment auquel il abaisse le signal de sortie, recharge le compteur et décompte à nouveau jusqu'à l'interruption à 0 ; le rechargement du décompte en milieu de période ne prend effet qu'après la période|
+>|100|mode 4,stroboscope déclenché par logiciel ; compte à rebours avec sortie haute jusqu'à zéro du compteur ; à zéro, la sortie passe à l'état bas pendant une période CLK ; le compte à rebours est déclenché par le compteur de chargement ; le compteur de rechargement prend effet à la prochaine impulsion CLK|
+>|101|mode 5, stroboscope déclenché par le matériel ; compte à rebours après déclenchement avec sortie haute jusqu'à zéro du compteur ; à zéro, la sortie passe à l'état bas pendant une période CLK|
+
+
+## Exemple de code pour la configuration du compteur 0
 ```asm
+mov dx,43h                  
+mov al,36h      ;paramètres de comptage 36h=00110110b= compteur 0,écriture LSB puis MSB,mode 3,codage binaire  
+out dx,al
+jmp $+2         ;petite pause pour laisser au PIT le temps de traiter l'information
+
 mov dx,40h                  
 mov ax,2983     ;valeur du compteur
 out dx,al       ;(LSB en premier)
@@ -24,115 +60,21 @@ jmp $+2         ;petite pause pour laisser au PIT le temps de traiter l'informat
 mov al,ah       ;puis le MSB
 out dx,al  
 ```
-la valeur du compteur n'est pas la fréquence ou la période du signal que l'on veut générer mais un diviseur de la fréquence du quartz qui est branché sur le PIT (généralement 1193200Hz mais il peut y avoir des variations) pour obtenir ce diviseur il faut faire le calcul:
-`diviseur = fréquence quartz / fréquence souhaité`
-
-
-
-
-Mode Control Register
-|bit |description|
-|------|---------------------------------|
-| 0 |codage compteur: 0=binaire, 1=BCD|
-| 1<br>2<br>3 | mode de fonctionnement du compteur|
-| 4<br>5  | read/write/latch format bits |
-| 6<br>7 | numéros du compteur|
-
-
-	Bit54
-	 54  Read/Write/Latch Format Bits
-	 00  latch present counter value
-	 01  read/write of MSB only
-	 10  read/write of LSB only
-	 11  read/write LSB, followed by write of MSB
-
-
-mode de comptage
-|Bit 321|description|
-|------|-------------------------------------|
-|000  |mode 0, interrupt on terminal count;  countdown, interrupt, then wait for a new mode or count; loading a new count in the middle of a count stops the countdown|
-|001 |mode 1, programmable one-shot; countdown with optional restart; reloading the counter will not affect the countdown until after the following trigger|
-|010|mode 2, rate generator; generate one pulse after 'count' CLK cycles; output remains high until after the new countdown has begun; reloading the count mid-period does not take affect until after the period|
-|011|mode 3, square wave rate generator; generate one pulse after 'count' CLK cycles; output remains high until 1/2 of the next countdown; it does this by decrementing by 2 until zero, at which time it lowers the output signal, reloads the counter and counts down again until interrupting at 0; reloading the count mid-period does not take affect until after the period|
-|100|mode 4, software triggered strobe; countdown with output high until counter zero;  at zero output goes low for one CLK period;  countdown is triggered by loading counter;  reloading counter takes effect on next CLK pulse|
-|101|mode 5, hardware triggered strobe; countdown after triggering with output high until counter zero; at zero output goes low for one CLK period|
-
-
-
-
-
-
-	Programming considerations:
-
-	  1.  load Mode Control Register
-	  2.  let bus settle (jmp $+2)
-	  3.  write counter value
-	  4.  if counter 0 is modified, an INT 8 handler must be written to
-	      call the original INT 8 handler every 18.2 seconds.  When it
-	      does call the original INT 8 handler it must NOT send and EOI
-	      to the [8259](https://helppc.netcore2k.net/hardware/8259) for the timer interrupt, since the original INT 8
-	      handler will send the EOI also.
-
-
-
-
-
-
-
-```asm
-cli                         ;programme le temporisateur
-mov dx,43h                  
-mov al,36h                  ;paramêtres de comptage
-out dx,al
-jmp $+2
-mov dx,40h                 ;diviseur de fréquence de l'irq 0 (LSB en premier)
-mov ax,2983                ;1193200/f  ;11932: t=10ms  100Hz
-out dx,al                               ;5966: t=5ms    200Hz
-jmp $+2                                 ;2983: t=2.5ms  400Hz
-mov al,ah                  ;puis le MSB
-out dx,al                 
-
-mov dx,42h                 ;diviseur de fréquence du buzzer (LSB en premier)
-mov ax,2983                ;ax=1193200/fréquence désiré
-out dx,al
-jmp $+2
-mov al,ah                  ;puis le MSB
-out dx,al                 
-
-
-mov dx,20h                  ;reprogramme les pics
-mov al,11h
-out dx,al
-inc dx
-mov al,30h                  ;nø de l'interruption de l'IRQ0
-out dx,al
-mov al,4
-out dx,al
-mov al,1
-out dx,al
-
-mov dx,0A0h
-mov al,11h
-out dx,al
-inc dx
-mov al,38h                 ;nø de l'interruption de l'IRQ8
-out dx,al
-mov al,2
-out dx,al
-mov al,1
-out dx,al
-
-mov dx,21h             ;regle le masquage des irq
-mov al,0A0h            ;masque les irq 5,7
-out dx,al
-mov dx,0A1h
-mov al,0FFh            ;masque les irq 8 à 15
-out dx,al
-```
 
 ## Références
 
 - [HelpPC 2.10](https://helppc.netcore2k.net/hardware/pit)
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -341,3 +283,38 @@ Initialization Procedure
 	  specific and non-specific EOIs are mixed
 	- for a more in-depth discussion of the 8259, see Intel's "Micro-
 	  processor and Peripherals Handbook, Volume I"
+
+
+##exemple de programmation de PIC
+```asm
+
+mov dx,20h                  ;reprogramme les pics
+mov al,11h
+out dx,al
+inc dx
+mov al,30h                  ;nø de l'interruption de l'IRQ0
+out dx,al
+mov al,4
+out dx,al
+mov al,1
+out dx,al
+
+mov dx,0A0h
+mov al,11h
+out dx,al
+inc dx
+mov al,38h                 ;nø de l'interruption de l'IRQ8
+out dx,al
+mov al,2
+out dx,al
+mov al,1
+out dx,al
+
+mov dx,21h             ;regle le masquage des irq
+mov al,0A0h            ;masque les irq 5,7
+out dx,al
+mov dx,0A1h
+mov al,0FFh            ;masque les irq 8 à 15
+out dx,al
+```
+
