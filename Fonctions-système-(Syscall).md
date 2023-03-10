@@ -223,11 +223,18 @@ eax = code d'erreur
 <hr>
 <h3><a id="int61_19"></a>recherche les taches que l'on as créer</h3>
 <table><tr><td>entrées:</td><td>
-al = 11<br>ds:edx = pointeur vers la zone ou copier la table des id de tache<br>cl = nombre de tache maximum dans la table
+al = 19<br>ds:edx = pointeur vers la zone ou copier la table des id de tache<br>cl = nombre de tache maximum dans la table
 </td></tr><tr><td>sorties:</td><td>
 eax = <a href="#erreurs">code d'erreur</a>
 </td></tr></table>
 
+<hr>
+<h3><a id="int61_20"></a>recherche les taches que l'on as créer</h3>
+<table><tr><td>entrées:</td><td>
+al = 20
+</td></tr><tr><td>sorties:</td><td>
+eax = code de langue iso 639-3 actuellement actif</a>
+</td></tr></table>
 
 
 <hr>
