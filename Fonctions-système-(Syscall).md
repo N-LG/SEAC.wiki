@@ -1168,9 +1168,8 @@ eax = code d'erreur
 <tr><td>6</td><td>réseau Ethernet</td></tr>
 <tr><td>7</td><td>reseau wifi</td></tr>
 <tr><td>8</td><td>service dns</td></tr>
-<tr><td>9</td><td></td></tr>
-<tr><td>10</td><td>aucun service</td></tr>
-<tr><td>11 à 63</td><td>réservé pour les standard</td></tr>
+<tr><td>9</td><td>TLS</td></tr>
+<tr><td>10 à 63</td><td>réservé pour les standard</td></tr>
 <tr><td>64 à 255</td><td>utilisable</td></tr>
 </table>
 
