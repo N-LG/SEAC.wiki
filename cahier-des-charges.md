@@ -66,7 +66,7 @@ pour lui même
 ☑ visionneur image<br>
 ☐ éditeur d'image<br>
 ☑ information sur carte pci<br>
-☐ information sur périphérique USB<br>
+☑ information sur périphérique USB<br>
 
 ## utilitaires réseau:
 ☑ ping<br>
@@ -75,4 +75,5 @@ pour lui même
 ☐ scanner de port ouvert<br>
 ☐ info connexions (netstat)<br>
 ☑ info dns<br>
-☐ dns inverse<br>
+☑ dns inverse<br>
+⚠ recherche info domaine (whois)<br>
