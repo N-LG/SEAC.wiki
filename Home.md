@@ -43,12 +43,15 @@ si vous n'avez pas envie de compiler quoi que ce soit, j'upload régulièrement 
 le fichier<a href="https://github.com/N-LG/SEAC/raw/master/BIN/SEAC.IMB">SEAC.IMB</a> est le fichier au format Multiboot1, après avoir copié ce fichier sur un disque ou se trouve Grub d'installé, il faudra modifier la config de grub pour ajouter une possibilité de démarrer via cette image <a href="#instgrub">(voir plus bas)</a></br>
 
 <h4>amorçage sur machine virtuel</h4>
-Si on souhaite utiliser le système sur une machine virtuelle, il suffit d’utiliser l'image de disquette (1.44Mo mais non formaté) <a href="https://github.com/N-LG/SEAC/raw/master/BIN/SEAC.IMG">SEAC.IMG</a>. ou l'image de CD <a href="https://github.com/N-LG/SEAC/raw/master/BIN/SEAC.ISO">SEAC.ISO</a></br>
+Si on souhaite utiliser le système sur une machine virtuelle, il suffit d’utiliser l'image de disquette (1.44Mo mais non formaté) <a href="https://github.com/N-LG/SEAC/raw/master/BIN/SEAC.IMG">SEAC.IMG</a>. ou l'image hybride ISO/HDD <a href="https://github.com/N-LG/SEAC/raw/master/BIN/SEAC.ISO">SEAC.ISO</a></br>
 
 <h4>amorçage sur disque dur partitionné en MBR</h4>
 il faut copier le noyau <a href="https://github.com/N-LG/SEAC/raw/master/BIN/SEAC.BAZ">SEAC.BAZ</a> comme une simple image dans une partition de type 30h et en installant le programme de mbr <a href="https://github.com/N-LG/SEAC/raw/master/BIN/MBR_BIOS.MBR">MBR_BIOS.MBR</a> pour ça vous devez utiliser le logiciel partd (disponible uniquement pour SeaC)
 Si vous effectuez une installation sur un disque amovible, mettez la partition 30h a la fin du disque car certains windows ne prennent en compte que la première partition
 il faut bien sûr que le partitionnement soit de type MBR et qu'il n'y ait qu'une partition de type 30h sur le disque
+
+<h4>amorçage sur clef usb</h4>
+Si on souhaite démarrer un ordinateur a partir d'une clef usb, il suffit d'y graver l'image hybride ISO/HDD<a href="https://github.com/N-LG/SEAC/raw/master/BIN/SEAC.ISO">SEAC.ISO</a></br> avec le logiciel <a href="https://rufus.ie/">Rufus</a> ou a l'aide d la commande <kbd>dd</kbd> 
 
 <h4>amorçage par réseau</h4>
 on peut utiliser le fichier <a href="https://github.com/N-LG/SEAC/raw/master/BIN/SEAC.PXE">SEAC.PXE</a> pour démarrer sur le réseau par bootp/pxe et tftp, j'ai créer le programme "bootnet.asm" pour effectuer les amorçage par réseau mais actuellement je le déconseille (trop compliqué a utiliser: le paramétrage se fait dans le fichier source)</br>
