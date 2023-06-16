@@ -12,7 +12,7 @@ pour lui même
 
 * capable de lire disque dur et cd rom<br>
 ☑ ide<br>
-✎ sata<br>
+☑ sata<br>
 ☐ nvme<br>
 * capable de lire les principaux système de fichier<br>
 ☑ fat<br>
@@ -51,11 +51,9 @@ pour lui même
 ⚠ pilote carte Ethernet<br>
 ☑ configurateur de carte Ethernet<br>
 ☑ client FTP<br>
-☐ serveur FTP<br>
-☐ client TFTP<br>
-☑ serveur TFTP<br>
 ☑ client HTML<br>
-☑ serveur HTML<br>
+☐ client RFB<br>
+☐ client TFTP<br>
 
 
 ## applications optionnelles:
@@ -69,6 +67,12 @@ pour lui même
 ☑ information sur périphérique USB<br>
 
 ## utilitaires réseau:
+☐ serveur FTP<br>
+☑ serveur HTML<br>
+☐ serveur RFB<br>
+☑ serveur telnet<br>
+☑ serveur TFTP<br>
+☐ passerell TLS 1.3<br>
 ☑ ping<br>
 ☑ trace route<br>
 ☑ scanner de plage ip<br>
