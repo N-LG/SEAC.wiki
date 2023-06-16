@@ -54,7 +54,7 @@ pour lui même
 ☑ client HTML<br>
 ☐ client RFB<br>
 ☐ client TFTP<br>
-
+☐ passerelle TLS 1.3<br>
 
 ## applications optionnelles:
 ✎ éditeur de table de caractères<br>
@@ -65,14 +65,14 @@ pour lui même
 ☐ éditeur d'image<br>
 ☑ information sur carte pci<br>
 ☑ information sur périphérique USB<br>
-
-## utilitaires réseau:
 ☐ serveur FTP<br>
 ☑ serveur HTML<br>
 ☐ serveur RFB<br>
 ☑ serveur telnet<br>
 ☑ serveur TFTP<br>
-☐ passerell TLS 1.3<br>
+
+
+## utilitaires réseau:
 ☑ ping<br>
 ☑ trace route<br>
 ☑ scanner de plage ip<br>
