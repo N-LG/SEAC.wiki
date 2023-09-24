@@ -1175,6 +1175,83 @@ eax = code d'erreur
 
 
 
+<hr>
+<h2><a id="fonctionsC"></a>fonction en C</h2>
+fonctions systeme pour le C<br>
+<a href="#C_cmd">cmd()</a><br>
+<a href="#C_stop">stop()</a><br>
+<a href="#C_raf">raf()</a><br>
+<a href="#C_open_file">open_file()</a><br>
+<a href="#C_close_file">close_file()</a><br>
+<a href="#C_create_file">close_file()</a><br>
+<a href="#C_delete_file">close_file()</a><br>
+<a href="#C_read_file">read_file()</a><br>
+<a href="#C_write_file">write_file()</a><br>
+<a href="#C_taille_file">taille_file()</a><br>
+<a href="#C_error_file">error_file()</a><br>
+
+<hr>
+<h3><a id="C_cmd"></a><em>void</em> cmd(<em>commande</em>)</h3>
+Envoie une commande au systeme<br>
+char[] <em>commande</em> = commande a envoyer au systeme<br>
+
+<hr>
+<h3><a id="C_stop"></a><em>void</em> stop()</h3>
+termine la tache en cours<br>
+
+<hr>
+<h3><a id="C_raf"></a><em>void</em> raf()</h3>
+passe a la tache suivante<br>
+
+<hr>
+<h3><a id="C_open_file"></a><em>long</em> open_file(<em>nom</em>)</h3>
+ouvre un fichier, renvoie l'id du fichier ouvert ou -1 si cela as échoué<br>
+char[] <em>nom</em> = nom du fichier<br>
+
+<hr>
+<h3><a id="C_close_file"></a><em>long</em> close_file(<em>id</em>)</h3>
+ferme un fichier, renvoie le code d'erreur de l'opération<br>
+long <em>id</em> = id du fichier a fermer<br>
+
+<hr>
+<h3><a id="C_create_file"></a><em>long</em> create_file(<em>nom</em>)</h3>
+crée un fichier, renvoie l'id du fichier ouvert ou -1 si cela as échoué<br>
+char[] <em>nom</em> = nom du fichier<br>
+
+<hr>
+<h3><a id="C_delete_file"></a><em>long</em> delete_file(<em>id</em>)</h3>
+supprime un fichier, renvoie le code d'erreur de l'opération<br>
+long <em>id</em> = id du fichier a supprimer<br>
+
+<hr>
+<h3><a id="C_read_file"></a><em>long</em> read_file(<em>id</em>,<em>offset</em>,<em>count</em>,<em>data</em>)</h3>
+lit dans un fichier, renvoie le code d'erreur de l'opération<br>
+long <em>id</em> = id du fichier a supprimer<br>
+long <em>offset</em> = adresse dans le fichier<br>
+long <em>count</em> = nombre d'octet<br>
+char[] <em>data</em> = ou seront écrit les donnée lut<br>
+
+<hr>
+<h3><a id="C_write_file"></a><em>long</em> write_file(<em>id</em>,<em>offset</em>,<em>count</em>,<em>data</em>)</h3>
+ecrit dans un fichier, renvoie le code d'erreur de l'opération<br>
+long <em>id</em> = id du fichier a supprimer<br>
+long <em>offset</em> = adresse dans le fichier<br>
+long <em>count</em> = nombre d'octet<br>
+char[] <em>data</em> = donnée a ecrire<br>
+
+
+<hr>
+<h3><a id="C_taille_file"></a><em>long</em> taille_file(<em>id</em>)</h3>
+lit la taille d'un fichier, renvoie la taille du fichier ouvert ou -1 si cela as échoué<br>
+long <em>id</em> = id du fichier a supprimer<br>
+
+<hr>
+<h3><a id="C_error_file"></a><em>long</em> error_file()</h3>
+donne le code de la dernière erreur lorsque les fonctions renvoie -1<br>
+
+
+
+
 
 
 
