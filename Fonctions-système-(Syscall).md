@@ -1,5 +1,5 @@
 <h1>Fonctions système</h1>
-les fonctions système sont appelé avec les interruptions 60h à 6Fh <br>
+les fonctions système sont appelé avec les interruptions 60h à 6Fh en assembleur ou avec leurs <a href="#fonctionsC">équivalent en C</a><br>
 si il y as plusieurs fonction disponible, le numéros de la fonction sera dans le registre al<br>
 
 <a href="#int60">int 60h</a> termine la tache en cours<br>
@@ -20,6 +20,9 @@ si il y as plusieurs fonction disponible, le numéros de la fonction sera dans l
 <hr>
 <h2><a id="int60"></a>int 60h</h2>
 termine la tache en cours (pas d'argument)<br>
+
+<table><tr><td>equivalent C:</td><td><a href="#C_stop">stop()</a>
+</td></tr></table>
 
 <hr>
 <h2><a id="int61"></a>int 61h</h2>
@@ -74,6 +77,7 @@ fonctions générales<br>
 al = 0<br>ds:edx = pointeur vers la commande a envoyer sous la forme d'une chaine utf8Z
 </td></tr><tr><td>sorties:</td><td>
 eax = <a href="#erreurs">code d'erreur</a>
+</td></tr><tr><td>equivalent C:</td><td><a href="#C_cmd">cmd()</a>
 </td></tr></table>
 
 <hr>
@@ -181,7 +185,7 @@ eax = code d'erreur
 </td></tr></table>
 
 <hr>
-<h3><a id="int61_14"></a>lire le journal système<h3>
+<h3><a id="int61_14"></a>lire le journal système</h3>
 <table><tr><td>entrées:</td><td>
 al = 14<br>es:edx = pointeur vers la zone ou copier le journal sous la forme d'une chaine utf8Z<br>ecx = taille maximum du message
 </td></tr><tr><td>sorties:</td><td>
@@ -189,7 +193,7 @@ eax = code d'erreur
 </td></tr></table>
 
 <hr>
-<h3><a id="int61_15"></a>copier des données dans le presse papier<h3>
+<h3><a id="int61_15"></a>copier des données dans le presse papier</h3>
 <table><tr><td>entrées:</td><td>
 al = 15<br>es:edx = pointeur vers les données a copier<br>ecx = taille des données a copier
 </td></tr><tr><td>sorties:</td><td>
@@ -197,7 +201,7 @@ eax = code d'erreur
 </td></tr></table>
 
 <hr>
-<h3><a id="int61_16"></a>lire des données dans le presse papier<h3>
+<h3><a id="int61_16"></a>lire des données dans le presse papier</h3>
 <table><tr><td>entrées:</td><td>
 al = 16<br>es:edx = pointeur vers l'endroit ou il faut écrire le presse papier<br>ecx = taille des données a maximum que l'on peut écrire
 </td></tr><tr><td>sorties:</td><td>
@@ -205,7 +209,7 @@ eax = code d'erreur
 </td></tr></table>
 
 <hr>
-<h3><a id="int61_17"></a>effacer le contenue du presse papier<h3>
+<h3><a id="int61_17"></a>effacer le contenue du presse papier</h3>
 <table><tr><td>entrées:</td><td>
 al = 17
 </td></tr><tr><td>sorties:</td><td>
@@ -213,7 +217,7 @@ eax = code d'erreur
 </td></tr></table>
 
 <hr>
-<h3><a id="int61_18"></a>lire l'adresse du dossier de travail<h3>
+<h3><a id="int61_18"></a>lire l'adresse du dossier de travail</h3>
 <table><tr><td>entrées:</td><td>
 al = 18<br>es:edx = pointeur vers la zone de 512 octet ou copier l'adresse du dossier de travail sous la forme d'une chaine utf8Z
 </td></tr><tr><td>sorties:</td><td>
@@ -223,22 +227,15 @@ eax = code d'erreur
 <hr>
 <h3><a id="int61_19"></a>recherche les taches que l'on as créer</h3>
 <table><tr><td>entrées:</td><td>
-al = 19<br>ds:edx = pointeur vers la zone ou copier la table des id de tache<br>cl = nombre de tache maximum dans la table
+al = 11<br>ds:edx = pointeur vers la zone ou copier la table des id de tache<br>cl = nombre de tache maximum dans la table
 </td></tr><tr><td>sorties:</td><td>
 eax = <a href="#erreurs">code d'erreur</a>
 </td></tr></table>
 
-<hr>
-<h3><a id="int61_20"></a>recherche les taches que l'on as créer</h3>
-<table><tr><td>entrées:</td><td>
-al = 20
-</td></tr><tr><td>sorties:</td><td>
-eax = code de langue iso 639-3 actuellement actif</a>
-</td></tr></table>
 
 
 <hr>
-<h3><a id="int61_100"></a>convertir une chaine de caractère représentant un nombre décimal<h3>
+<h3><a id="int61_100"></a>convertir une chaine de caractère représentant un nombre décimal</h3>
 <table><tr><td>entrées:</td><td>
 al = 100<br>ds:edx = pointeur vers la chaine a convertir
 </td></tr><tr><td>sorties:</td><td>
@@ -246,7 +243,7 @@ eax = code d'erreur<br>ecx = valeur de ce nombre
 </td></tr></table>
 
 <hr>
-<h3><a id="int61_101"></a>convertir une chaine de caractère représentant un nombre hexadécimal<h3>
+<h3><a id="int61_101"></a>convertir une chaine de caractère représentant un nombre hexadécimal</h3>
 <table><tr><td>entrées:</td><td>
 al = 101<br>ds:edx = pointeur vers la chaine a convertir
 </td></tr><tr><td>sorties:</td><td>
@@ -254,7 +251,7 @@ eax = code d'erreur<br>ecx = valeur de ce nombre
 </td></tr></table>
 
 <hr>
-<h3><a id="int61_102"></a>convertir un nombre 32bits en une chaine de caractère de sa représentation décimal<h3>
+<h3><a id="int61_102"></a>convertir un nombre 32bits en une chaine de caractère de sa représentation décimal</h3>
 <table><tr><td>entrées:</td><td>
 al = 102<br>ecx = nombre<br>ds:edx = pointeur vers une zone mémoire de 16 octet ou sera copié le résultat
 </td></tr><tr><td>sorties:</td><td>
@@ -262,7 +259,7 @@ eax = code d'erreur
 </td></tr></table>
 
 <hr>
-<h3><a id="int61_103"></a>convertir un nombre 32bits en une chaine de caractère de sa représentation hexadécimal<h3>
+<h3><a id="int61_103"></a>convertir un nombre 32bits en une chaine de caractère de sa représentation hexadécimal</h3>
 <table><tr><td>entrées:</td><td>
 al = 103<br>ecx = nombre<br>ds:edx = pointeur vers une zone mémoire de 16 octet ou sera copié le résultat
 </td></tr><tr><td>sorties:</td><td>
@@ -270,7 +267,7 @@ eax = code d'erreur
 </td></tr></table>
 
 <hr>
-<h3><a id="int61_104"></a>convertir un nombre 16bits en une chaine de caractère de sa représentation hexadécimal<h3>
+<h3><a id="int61_104"></a>convertir un nombre 16bits en une chaine de caractère de sa représentation hexadécimal</h3>
 <table><tr><td>entrées:</td><td>
 al = 104<br>ecx = nombre<br>ds:edx = pointeur vers une zone mémoire de 16 octet ou sera copié le résultat
 </td></tr><tr><td>sorties:</td><td>
@@ -278,7 +275,7 @@ eax = code d'erreur
 </td></tr></table>
 
 <hr>
-<h3><a id="int61_105"></a>convertir un nombre 8bits en une chaine de caractère de sa représentation hexadécimal<h3>
+<h3><a id="int61_105"></a>convertir un nombre 8bits en une chaine de caractère de sa représentation hexadécimal</h3>
 <table><tr><td>entrées:</td><td>
 al = 105<br>ecx = nombre<br>ds:edx = pointeur vers une zone mémoire de 16 octet ou sera copié le résultat
 </td></tr><tr><td>sorties:</td><td>
@@ -286,7 +283,7 @@ eax = code d'erreur
 </td></tr></table>
 
 <hr>
-<h3><a id="int61_108"></a>convertir une chaine de caractère représentant une adresse ethernet en adresse ethernet codé comme dans une trame<h3>
+<h3><a id="int61_108"></a>convertir une chaine de caractère représentant une adresse ethernet en adresse ethernet codé comme dans une trame</h3>
 <table><tr><td>entrées:</td><td>
 al = 108<br>ds:ecx = pointeur vers l'adresse a convertir<br>ds:edx = pointeur vers une zone mémoire ou sera copié le résultat
 </td></tr><tr><td>sorties:</td><td>
@@ -294,7 +291,7 @@ eax = code d'erreur
 </td></tr></table>
 
 <hr>
-<h3><a id="int61_109"></a>convertir une chaine de caractère représentant une adresse ipv4 en adresse ipv4 codé comme dans une trame<h3>
+<h3><a id="int61_109"></a>convertir une chaine de caractère représentant une adresse ipv4 en adresse ipv4 codé comme dans une trame</h3>
 <table><tr><td>entrées:</td><td>
 al = 109<br>ds:ecx = pointeur vers l'adresse a convertir<br>ds:edx = pointeur vers une zone mémoire ou sera copié le résultat
 </td></tr><tr><td>sorties:</td><td>
@@ -302,7 +299,7 @@ eax = code d'erreur
 </td></tr></table>
 
 <hr>
-<h3><a id="int61_110"></a>convertir une chaine de caractère représentant une adresse ipv6 en adresse ipv6 codé comme dans une trame<h3>
+<h3><a id="int61_110"></a>convertir une chaine de caractère représentant une adresse ipv6 en adresse ipv6 codé comme dans une trame</h3>
 <table><tr><td>entrées:</td><td>
 al = 110<br>ds:ecx = pointeur vers l'adresse a convertir<br>ds:edx = pointeur vers une zone mémoire ou sera copié le résultat
 </td></tr><tr><td>sorties:</td><td>
@@ -310,7 +307,7 @@ eax = code d'erreur
 </td></tr></table>
 
 <hr>
-<h3><a id="int61_111"></a>convertir adresse ethernet codé comme dans une trame en une chaine de caractère représentant une adresse ethernet<h3>
+<h3><a id="int61_111"></a>convertir adresse ethernet codé comme dans une trame en une chaine de caractère représentant une adresse ethernet</h3>
 <table><tr><td>entrées:</td><td>
 al = 111<br>ds:ecx = pointeur vers la a zone ou ser copié le résultat<br>ds:edx = pointeur vers la chaine de caractère a convertir
 </td></tr><tr><td>sorties:</td><td>
@@ -318,7 +315,7 @@ eax = code d'erreur
 </td></tr></table>
 
 <hr>
-<h3><a id="int61_112"></a>convertir adresse ipv4 codé comme dans une trame en une chaine de caractère représentant une adresse ipv4<h3>
+<h3><a id="int61_112"></a>convertir adresse ipv4 codé comme dans une trame en une chaine de caractère représentant une adresse ipv4</h3>
 <table><tr><td>entrées:</td><td>
 al = 112<br>ds:ecx = pointeur vers la a zone ou ser copié le résultat<br>ds:edx = pointeur vers la chaine de caractère a convertir
 </td></tr><tr><td>sorties:</td><td>
@@ -326,7 +323,7 @@ eax = code d'erreur
 </td></tr></table>
 
 <hr>
-<h3><a id="int61_113"></a>convertir adresse ipv6 codé comme dans une trame en une chaine de caractère représentant une adresse ipv6<h3>
+<h3><a id="int61_113"></a>convertir adresse ipv6 codé comme dans une trame en une chaine de caractère représentant une adresse ipv6</h3>
 <table><tr><td>entrées:</td><td>
 al = 113<br>ds:ecx = pointeur vers la a zone ou ser copié le résultat<br>ds:edx = pointeur vers la chaine de caractère a convertir
 </td></tr><tr><td>sorties:</td><td>
@@ -334,7 +331,7 @@ eax = code d'erreur
 </td></tr></table>
 
 <hr>
-<h3><a id="int61_116"></a>convertir une chaine Base64(tout type) en binaire<h3>
+<h3><a id="int61_116"></a>convertir une chaine Base64(tout type) en binaire</h3>
 <table><tr><td>entrées:</td><td>
 al = 116<br>ds:esi = chaine en base64 a convertir<br>ecx = taille de la chaine<br>ds:edi = pointeur vers une zone mémoire ou sera copié le résultat
 </td></tr><tr><td>sorties:</td><td>
@@ -342,7 +339,7 @@ eax = code d'erreur
 </td></tr></table>
 
 <hr>
-<h3><a id="int61_117"></a>convertir donnée binaire en une chaine Base64 générale<h3>
+<h3><a id="int61_117"></a>convertir donnée binaire en une chaine Base64 générale</h3>
 <table><tr><td>entrées:</td><td>
 al = 117<br>ds:esi = données binaire a convertir<br>ecx = taille des donnée<br>ds:edi = pointeur vers une zone mémoire ou sera copié le résultat
 </td></tr><tr><td>sorties:</td><td>
@@ -350,7 +347,7 @@ eax = code d'erreur
 </td></tr></table>
 
 <hr>
-<h3><a id="int61_118"></a>convertir donnée binaire en une chaine Base64 pour Url <h3>
+<h3><a id="int61_118"></a>convertir donnée binaire en une chaine Base64 pour Url </h3>
 <table><tr><td>entrées:</td><td>
 al = 118<br>ds:esi = données binaire a convertir<br>ecx = taille des donnée<br>ds:edi = pointeur vers une zone mémoire ou sera copié le résultat
 </td></tr><tr><td>sorties:</td><td>
@@ -374,7 +371,7 @@ eax = code d'erreur<br>ecx = lsb du comteur temp<br>edx = msb du compteur temp
 </td></tr></table>
 
 <hr>
-<h3><a id="int61_150"></a>calcul un CRC16<h3>
+<h3><a id="int61_150"></a>calcul un CRC16</h3>
 <table><tr><td>entrées:</td><td>
 al = 150<br>ds:esi = début de la chaine<br>ecx = Nb d'octet de la chaine<br>bx = valeur initiale du CRC<br>dx = "polynome"
 </td></tr><tr><td>sorties:</td><td>
@@ -382,7 +379,7 @@ ax = valeur du CRC
 </td></tr></table>
 
 <hr>
-<h3><a id="int61_151"></a>calcul un CRC32<h3>
+<h3><a id="int61_151"></a>calcul un CRC32</h3>
 <table><tr><td>entrées:</td><td>
 al = 151<br>ds:esi = début de la chaine<br>ecx = Nb d'octet de la chaine<br>ebx = valeur initiale du CRC<br>edx = "polynome"
 </td></tr><tr><td>sorties:</td><td>
@@ -390,7 +387,7 @@ eax = valeur du CRC
 </td></tr></table>
 
 <hr>
-<h3><a id="int61_152"></a>décompression deflate<h3>
+<h3><a id="int61_152"></a>décompression deflate</h3>
 <table><tr><td>entrées:</td><td>
 al = 152<br>ds:esi = pointeur vers les données a décompresser<br>es:edi =  pointeur ver la zone ou seront décompressé les données
 </td></tr><tr><td>sorties:</td><td>
@@ -398,7 +395,7 @@ eax = code d'erreur<br>esi = nombre d'octet de la partie compressé<br>edi = nom
 </td></tr></table>
 
 <hr>
-<h3><a id="int61_153"></a>décompression de fichier deflate<h3>
+<h3><a id="int61_153"></a>décompression de fichier deflate</h3>
 <table><tr><td>entrées:</td><td>
 al = 153<br>edx = adresse dans le fichier ou se trouve les données compressé<br>esi = n° du descripteur du fichier compressé<br>edi =  n° du descripteur du fichier ou seront décopressé les données
 </td></tr><tr><td>sorties:</td><td>
@@ -447,7 +444,7 @@ fonctions d'interface<br>
 
 
 <hr>
-<h3><a id="int63_0"></a>création console<h3>
+<h3><a id="int63_0"></a>création console</h3>
 <table><tr><td>entrées:</td><td>
 al = 0<br>ah = options<br>dx = selecteur du segment a uttiliser pour la console
 </td></tr><tr><td>sorties:</td><td>
@@ -455,7 +452,7 @@ eax = code d'erreur
 </td></tr></table>
 
 <hr>
-<h3><a id="int63_1"></a>fermeture console<h3>
+<h3><a id="int63_1"></a>fermeture console</h3>
 <table><tr><td>entrées:</td><td>
 al = 1
 </td></tr><tr><td>sorties:</td><td>
@@ -463,7 +460,7 @@ aucunes sorties
 </td></tr></table>
 
 <hr>
-<h3><a id="int63_2"></a>lit les caractéristiques de l'écran<h3>
+<h3><a id="int63_2"></a>lit les caractéristiques de l'écran</h3>
 <table><tr><td>entrées:</td><td>
 al = 2<br>ds:edx = pointeur ou copier la table des informations (voir ci dessous)
 </td></tr><tr><td>sorties:</td><td>
@@ -471,7 +468,7 @@ eax = code d'erreur
 </td></tr></table>
 
 <hr>
-<h3><a id="int63_3"></a>changement console affiché<h3>
+<h3><a id="int63_3"></a>changement console affiché</h3>
 <table><tr><td>entrées:</td><td>
 al = 3<br>dx = id de la tâche que l'on souhaite afficher
 </td></tr><tr><td>sorties:</td><td>
@@ -479,7 +476,7 @@ eax = code d'erreur
 </td></tr></table>
 
 <hr>
-<h3><a id="int63_5"></a>lecture saisie clavier<h3>
+<h3><a id="int63_5"></a>lecture saisie clavier</h3>
 <table><tr><td>entrées:</td><td>
 al = 5
 </td></tr><tr><td>sorties:</td><td>
@@ -487,7 +484,7 @@ al = code de touche ou du bouton souris (valeurs F0h à FFh)<br>ah = état des t
 </td></tr></table>
 
 <hr>
-<h3><a id="int63_6"></a>acquisition d'une chaine<h3>
+<h3><a id="int63_6"></a>acquisition d'une chaine</h3>
 <table><tr><td>entrées:</td><td>
 al = 6<br>ah = couleur<br>ds:edx=adresse ou sera ecrit la chaine (avec chaine de pré remplissage obligatoire)<br>ecx = nombre d'octet max
 </td></tr><tr><td>sorties:</td><td>
@@ -495,7 +492,7 @@ al = code touche qui a validé la saisie
 </td></tr></table>
 
 <hr>
-<h3><a id="int63_7"></a>demande la mise a jour complète de l'écran<h3>
+<h3><a id="int63_7"></a>demande la mise a jour complète de l'écran</h3>
 <table><tr><td>entrées:</td><td>
 al = 7
 </td></tr><tr><td>sorties:</td><td>
@@ -503,7 +500,7 @@ eax = code d'erreur
 </td></tr></table>
 
 <hr>
-<h3><a id="int63_8"></a>demande la mise a jour partielle de l'écran<h3>
+<h3><a id="int63_8"></a>demande la mise a jour partielle de l'écran</h3>
 <table><tr><td>entrées:</td><td>
 al = 8<br>ebx = coordonnée X coin supérieur gauche<br>ecx = coordonnée Y coin supérieur gauche<br>esi = coordonné X coin inférieur droit<br>edi = coordonné X coin inférieur droit
 </td></tr><tr><td>sorties:</td><td>
@@ -511,7 +508,7 @@ eax = code d'erreur
 </td></tr></table>
 
 <hr>
-<h3><a id="int63_10"></a>écrire une chaine utf8Z a une position défini<h3>
+<h3><a id="int63_10"></a>écrire une chaine utf8Z a une position défini</h3>
 <table><tr><td>entrées:</td><td>
 al = 10<br>ah = couleur<br>ds:edx = pointeur vers chaine de caractère utf8z<br>ebx = position en X<br>ecx = position en Y
 </td></tr><tr><td>sorties:</td><td>
@@ -519,7 +516,7 @@ eax = code d'erreur
 </td></tr></table>
 
 <hr>
-<h3><a id="int63_11"></a>écrire une chaine a la position du curseur<h3>
+<h3><a id="int63_11"></a>écrire une chaine a la position du curseur</h3>
 <table><tr><td>entrées:</td><td>
 al = 11<br>ah = couleur<br>ds:edx = pointeur vers chaine de caractère utf8z
 </td></tr><tr><td>sorties:</td><td>
@@ -528,7 +525,7 @@ eax = code d'erreur
 
 
 <hr>
-<h3><a id="int63_12"></a>définir la position du curseur<h3>
+<h3><a id="int63_12"></a>définir la position du curseur</h3>
 <table><tr><td>entrées:</td><td>
 al = 12<br>ebx = position en X<br>ecx = position en Y
 </td></tr><tr><td>sorties:</td><td>
@@ -537,7 +534,7 @@ eax = code d'erreur
 
 
 <hr>
-<h3><a id="int63_13"></a>système de choix par menu<h3>
+<h3><a id="int63_13"></a>système de choix par menu</h3>
 <table><tr><td>entrées:</td><td>
 al = 13<br>bl = ligne preselectionné<br>bh = couleur de base (3bits)<br>cl = première ligne du menu<br>ch = nombre de ligne  
 </td></tr><tr><td>sorties:</td><td>
@@ -545,7 +542,7 @@ eax = code d'erreur<br>bl = ligne selectionné<br>bh = touche qui as validé
 </td></tr></table>
 
 <hr>
-<h3><a id="int63_14"></a>barre de progression mode texte<h3>
+<h3><a id="int63_14"></a>barre de progression mode texte</h3>
 <table><tr><td>entrées:</td><td>
 al = 14<br>esi = progression<br>edi = total<br>ebx = position X de la barre<br>ecx = position Y de la barre<br>edx = taille de la barre en nombre de caractère
 </td></tr><tr><td>sorties:</td><td>
@@ -553,7 +550,7 @@ eax = code d'erreur
 </td></tr></table>
 ;?????????????????????????????
 <hr>
-<h3><a id="int63_21"></a>dessine un pixel a la position x y avec une couleur prédéterminé<h3>
+<h3><a id="int63_21"></a>dessine un pixel a la position x y avec une couleur prédéterminé</h3>
 <table><tr><td>entrées:</td><td>
 al = 21<br>ah = bit par pixel de la couleur<br>bx = position X<br>cx = position Y<br>edx = couleur 
 </td></tr><tr><td>sorties:</td><td>
@@ -561,7 +558,7 @@ eax = code d'erreur
 </td></tr></table>
 
 <hr>
-<h3><a id="int63_22"></a>dessiner un carré de couleur avec une couleur prédéterminé<h3>
+<h3><a id="int63_22"></a>dessiner un carré de couleur avec une couleur prédéterminé</h3>
 <table><tr><td>entrées:</td><td>
 al = 22<br>ah = bit par pixel de la couleur<br>bx = coordonnée X coin supérieur gauche<br>cx = coordonnée Y coin supérieur gauche<br>si = coordonné X coin inférieur droit<br>di = coordonné X coin inférieur droit<br>edx = couleur 
 </td></tr><tr><td>sorties:</td><td>
@@ -569,7 +566,7 @@ eax = code d'erreur
 </td></tr></table>
 
 <hr>
-<h3><a id="int63_23"></a>dessiner un segment avec une couleur prédéterminé<h3>
+<h3><a id="int63_23"></a>dessiner un segment avec une couleur prédéterminé</h3>
 <table><tr><td>entrées:</td><td>
 al = 23<br>ah = bit par pixel de la couleur<br>bx = coordonnée X début<br>cx = coordonnée Y début<br>si = coordonné X fin<br>di = coordonné X fin<br>edx = couleur
 </td></tr><tr><td>sorties:</td><td>
@@ -577,7 +574,7 @@ eax = code d'erreur
 </td></tr></table>
 
 <hr>
-<h3><a id="int63_24"></a>dessiner un disque avec une couleur prédéterminé<h3>
+<h3><a id="int63_24"></a>dessiner un disque avec une couleur prédéterminé</h3>
 <table><tr><td>entrées:</td><td>
 al = 24<br>ah = bit par pixel de la couleur<br>bx = position X<br>cx = position Y<br>edx = couleur<br>esi=rayon du cercle
 </td></tr><tr><td>sorties:</td><td>
@@ -585,7 +582,7 @@ eax = code d'erreur
 </td></tr></table>
 
 <hr>
-<h3><a id="int63_25"></a>écrire une chaine a la position x y<h3>
+<h3><a id="int63_25"></a>écrire une chaine a la position x y</h3>
 <table><tr><td>entrées:</td><td>
 al = 25<br>ah = couleur<br>bx = position X<br>cx = position Y<br>ds:edx = pointeur vers la chaine utf8Z
 </td></tr><tr><td>sorties:</td><td>
@@ -593,7 +590,7 @@ eax = code d'erreur
 </td></tr></table>
 
 <hr>
-<h3><a id="int63_26"></a>écrire une chaine a la position x y suivant une largeur maximale<h3>
+<h3><a id="int63_26"></a>écrire une chaine a la position x y suivant une largeur maximale</h3>
 <table><tr><td>entrées:</td><td>
 al = 26<br>ah = couleur<br>bx = position X<br>cx = position Y<br>ds:edx = pointeur vers la chaine utf8Z<br>esi = nombre de caractère max en largeur
 </td></tr><tr><td>sorties:</td><td>
@@ -601,7 +598,7 @@ eax = code d'erreur
 </td></tr></table>
 
 <hr>
-<h3><a id="int63_27"></a>écrire une image a la position x y<h3>
+<h3><a id="int63_27"></a>écrire une image a la position x y</h3>
 <table><tr><td>entrées:</td><td>
 al = 27<br>bx = position X<br>cx = position Y<br>ds:edx = pointeur vers une image au format BMS
 </td></tr><tr><td>sorties:</td><td>
@@ -609,7 +606,7 @@ eax = code d'erreur
 </td></tr></table>
 
 <hr>
-<h3><a id="int63_50"></a>crée une image vide<h3>
+<h3><a id="int63_50"></a>crée une image vide</h3>
 <table><tr><td>entrées:</td><td>
 al = 50<br>ah = nombre de bit par couleur<br>ebx = largeur de l'image<br>ecx = hauteur de l'image<br>edx = couleur de l'image<br>ds:edi=position de l'image
 </td></tr><tr><td>sorties:</td><td>
@@ -617,7 +614,7 @@ eax = code d'erreur
 </td></tr></table>
 
 <hr>
-<h3><a id="int63_51"></a>lit les caractéristiques d'un fichier image<h3>
+<h3><a id="int63_51"></a>lit les caractéristiques d'un fichier image</h3>
 <table><tr><td>entrées:</td><td>
 al = 51<br>ebx = Id du fichier image
 </td></tr><tr><td>sorties:</td><td>
@@ -625,7 +622,7 @@ eax = code d'erreur<br>ebx = largeur de l'image<br>ecx = hauteur de l'image<br>e
 </td></tr></table>
 
 <hr>
-<h3><a id="int63_52"></a>lit l'image d'un fichier image<h3>
+<h3><a id="int63_52"></a>lit l'image d'un fichier image</h3>
 <table><tr><td>entrées:</td><td>
 al = 52<br>ebx = Id du fichier image<br>es:edi = adresse ou copier l'image
 </td></tr><tr><td>sorties:</td><td>
@@ -633,7 +630,7 @@ eax = code d'erreur
 </td></tr></table>
 
 <hr>
-<h3><a id="int63_53"></a>déplace une image avec réadaptation de la taille<h3>
+<h3><a id="int63_53"></a>déplace une image avec réadaptation de la taille</h3>
 <table><tr><td>entrées:</td><td>
 al = 53<br>ds:esi = image d'origine<br>ds:edi = image de sortie
 </td></tr><tr><td>sorties:</td><td>
@@ -641,7 +638,7 @@ eax = code d'erreur
 </td></tr></table>
 
 <hr>
-<h3><a id="int63_54"></a>extrait un fragment d'image<h3>
+<h3><a id="int63_54"></a>extrait un fragment d'image</h3>
 <table><tr><td>entrées:</td><td>
 al = 54<br>ds:esi = image d'origine<br>es:edi = image de sortie<br>ebx = position x du fragment<br>ecx = position y du fragment
 </td></tr><tr><td>sorties:</td><td>
@@ -649,7 +646,7 @@ eax = code d'erreur
 </td></tr></table>
 
 <hr>
-<h3><a id="int63_55"></a>insère une image dans une autre<h3>
+<h3><a id="int63_55"></a>insère une image dans une autre</h3>
 <table><tr><td>entrées:</td><td>
 al = 55<br>ds:esi = image d'origine<br>ds:edi = image de sortie<br>ebx = position x du fragment<br>ecx = position y du fragment
 </td></tr><tr><td>sorties:</td><td>
@@ -683,7 +680,7 @@ fonctions fichier<br>
 <a href="#int64_18">lit nombre de secteur et taille secteur</a><br>
 
 <hr>
-<h3><a id="int64_0"></a>ouvrir fichier<h3>
+<h3><a id="int64_0"></a>ouvrir fichier</h3>
 <table><tr><td>entrées:</td><td>
 al = 0<br>ds:edx = chaine de caractère du nom du fichier a ouvrir<br>ebx = numéros de dossier qui contient
 </td></tr><tr><td>sorties:</td><td>
@@ -691,7 +688,7 @@ eax = code d'erreur<br>bx=numéros du fichier
 </td></tr></table>
 
 <hr>
-<h3><a id="int64_1"></a>fermer fichier<h3>
+<h3><a id="int64_1"></a>fermer fichier</h3>
 <table><tr><td>entrées:</td><td>
 al = 1<br>ebx = numéros du fichier a fermer  
 </td></tr><tr><td>sorties:</td><td>
@@ -699,7 +696,7 @@ eax = code d'erreur
 </td></tr></table>
 
 <hr>
-<h3><a id="int64_2"></a>créer fichier<h3>
+<h3><a id="int64_2"></a>créer fichier</h3>
 <table><tr><td>entrées:</td><td>
 al = 2<br>ds:edx = chaine de caractère du nom du fichier a créer<br>ebx = numéros de dossier qui contiendra le fichier
 </td></tr><tr><td>sorties:</td><td>
@@ -707,7 +704,7 @@ eax = code d'erreur<br>bx=numéros du fichier
 </td></tr></table>
 
 <hr>
-<h3><a id="int64_3"></a>supprimer fichier<h3>
+<h3><a id="int64_3"></a>supprimer fichier</h3>
 <table><tr><td>entrées:</td><td>
 al = 3<br>ebx = numéros du fichier a fermer
 </td></tr><tr><td>sorties:</td><td>
@@ -715,7 +712,7 @@ eax = code d'erreur
 </td></tr></table>
 
 <hr>
-<h3><a id="int64_4"></a>lit le fichier<h3>
+<h3><a id="int64_4"></a>lit le fichier</h3>
 <table><tr><td>entrées:</td><td>
 al = 4<br>es:edi = zone ou copier les données<br>ebx = numéros du fichier ouvert<br>edx = offset dans le fichier<br>ecx = quantité a lire
 </td></tr><tr><td>sorties:</td><td>
@@ -723,7 +720,7 @@ eax = code d'erreur
 </td></tr></table>
 
 <hr>
-<h3><a id="int64_5"></a>ecrire dans le fichier<h3>
+<h3><a id="int64_5"></a>ecrire dans le fichier</h3>
 <table><tr><td>entrées:</td><td>
 al = 5<br>es:esi = adresse des données a copier<br>ebx = numéros du fichier ouvert<br>edx = offset dans le fichier<br>ecx = quantité a ecrire
 </td></tr><tr><td>sorties:</td><td>
@@ -731,7 +728,7 @@ eax = code d'erreur
 </td></tr></table>
 
 <hr>
-<h3><a id="int64_6"></a>lit les attributs d'un fichier<h3>
+<h3><a id="int64_6"></a>lit les attributs d'un fichier</h3>
 <table><tr><td>entrées:</td><td>
 al = 6<br>ah = type d'attribut a lire(0=nom 1=taille fichier 2=attributs)<br>ebx = numéros du fichier<br>ds:edx=destination des données demandé
 </td></tr><tr><td>sorties:</td><td>
@@ -739,7 +736,7 @@ eax = code d'erreur
 </td></tr></table>
 
 <hr>
-<h3><a id="int64_7"></a>ecrire les attributs d'un fichier<h3>
+<h3><a id="int64_7"></a>ecrire les attributs d'un fichier</h3>
 <table><tr><td>entrées:</td><td>
 al = 7<br>ah = type d'attribut a modifier(0=nom 1=taille fichier 2=attributs)<br>ebx = numéros du fichier<br>ds:edx = données demandé
 </td></tr><tr><td>sorties:</td><td>
@@ -747,7 +744,7 @@ eax = code d'erreur
 </td></tr></table>
 
 <hr>
-<h3><a id="int64_8"></a>lire dans un secteur<h3>
+<h3><a id="int64_8"></a>lire dans un secteur</h3>
 <table><tr><td>entrées:</td><td>
 al = 8<br>ch = n° de disque<br>cl = nombre de secteur a lire<br>ebx = numéros de secteur<br>es:edi = zone de destination
 </td></tr><tr><td>sorties:</td><td>
@@ -755,7 +752,7 @@ eax = code d'erreur
 </td></tr></table>
 
 <hr>
-<h3><a id="int64_9"></a>ecrire dans un secteur<h3>
+<h3><a id="int64_9"></a>ecrire dans un secteur</h3>
 <table><tr><td>entrées:</td><td>
 al = 9<br>ch = n° de disque<br>cl = nombre de secteur a lire<br>ebx = numéros de secteur<br>ds:esi = donnée a écrire
 </td></tr><tr><td>sorties:</td><td>
@@ -763,7 +760,7 @@ eax = code d'erreur
 </td></tr></table>
 
 <hr>
-<h3><a id="int64_10"></a>lire les information d'un disque<h3>
+<h3><a id="int64_10"></a>lire les information d'un disque</h3>
 <table><tr><td>entrées:</td><td>
 al = 10<br>ch = n° de disque<br>es:edi = zone de destination
 </td></tr><tr><td>sorties:</td><td>
@@ -771,7 +768,7 @@ eax = code d'erreur
 </td></tr></table>
 
 <hr>
-<h3><a id="int64_12"></a>met a jour la table des partition d'un disque<h3>
+<h3><a id="int64_12"></a>met a jour la table des partition d'un disque</h3>
 <table><tr><td>entrées:</td><td>
 al = 12<br>ch = n° de disque
 </td></tr><tr><td>sorties:</td><td>
@@ -782,7 +779,7 @@ eax = code d'erreur
 
 
 <hr>
-<h3><a id="int64_15"></a>réserve espace pour fichier<h3>
+<h3><a id="int64_15"></a>réserve espace pour fichier</h3>
 <table><tr><td>entrées:</td><td>
 al = 15<br>ebx = numéros de descripteur fichier<br>ecx = taille du fichier a reserver
 </td></tr><tr><td>sorties:</td><td>
@@ -790,7 +787,7 @@ eax = code d'erreur
 </td></tr></table>
 
 <hr>
-<h3><a id="int64_16"></a>lit contenue répertoire<h3>
+<h3><a id="int64_16"></a>lit contenue répertoire</h3>
 <table><tr><td>entrées:</td><td>
 al = 16<br>ds:edi = zt ou copier les données<br>ecx = taille max<br>edx = premier fichier a lire
 </td></tr><tr><td>sorties:</td><td>
@@ -798,7 +795,7 @@ eax = code d'erreur<br>ebx = nombre de fichier chargé dans la zt
 </td></tr></table>
 
 <hr>
-<h3><a id="int64_17"></a>lit disques disponible<h3>
+<h3><a id="int64_17"></a>lit disques disponible</h3>
 <table><tr><td>entrées:</td><td>
 al = 17<br>ds:edx = pointeur ou copier le bitmap de 32 octet
 </td></tr><tr><td>sorties:</td><td>
@@ -815,7 +812,7 @@ octet 31 = ata/atapi
 
 
 <hr>
-<h3><a id="int64_18"></a>lit nombre de secteur et taille secteur<h3>
+<h3><a id="int64_18"></a>lit nombre de secteur et taille secteur</h3>
 <table><tr><td>entrées:</td><td>
 al = 18<br>ch = numéros de disque
 </td></tr><tr><td>sorties:</td><td>
@@ -844,7 +841,7 @@ fonction de communication inter-tâche<br>
 <a href="#int65_10">lire info sur canal</a><br>
 
 <hr>
-<h3><a id="int65_0"></a>ouverture canal<h3>
+<h3><a id="int65_0"></a>ouverture canal</h3>
 <table><tr><td>entrées:</td><td>
 al = 0<br>bx = ID de la tache avec qui communiquer<br>ecx = taille du descripteur<br>edx = attribut canal<br>esi = taille de la zone tampon d'envoie ou masque d'alignement mode 2<br>edi = taille de la zone tampon de reception
 </td></tr><tr><td>sorties:</td><td>
@@ -852,7 +849,7 @@ eax = code d'erreur<br>ebx = adresse de la zone dans la mémoire haute<br>edx = 
 </td></tr></table>
 
 <hr>
-<h3><a id="int65_1"></a>fermeture canal<h3>
+<h3><a id="int65_1"></a>fermeture canal</h3>
 <table><tr><td>entrées:</td><td>
 al = 1<br>ebx = adresse du canal dans la mémoire haute
 </td></tr><tr><td>sorties:</td><td>
@@ -860,7 +857,7 @@ eax = code d'erreur
 </td></tr></table>
 
 <hr>
-<h3><a id="int65_2"></a>tester changement descripteur<h3>
+<h3><a id="int65_2"></a>tester changement descripteur</h3>
 <table><tr><td>entrées:</td><td>
 al = 2
 </td></tr><tr><td>sorties:</td><td>
@@ -868,7 +865,7 @@ eax = code d'erreur<br>ebx = adresse du canal dans la mémoire haute
 </td></tr></table>
 
 <hr>
-<h3><a id="int65_3"></a>tester donnée disponible sur canaux<h3>
+<h3><a id="int65_3"></a>tester donnée disponible sur canaux</h3>
 <table><tr><td>entrées:</td><td>
 al = 3
 </td></tr><tr><td>sorties:</td><td>
@@ -876,7 +873,7 @@ eax = code d'erreur<br>ebx = adresse du canal dans la mémoire haute
 </td></tr></table>
 
 <hr>
-<h3><a id="int65_4"></a>lire descripteur<h3>
+<h3><a id="int65_4"></a>lire descripteur</h3>
 <table><tr><td>entrées:</td><td>
 al = 4<br>ebx = adresse du canal dans la mémoire haute<br>ecx = quantité a lire<br>esi = adresse dans la zone<br>es:edi = desitination
 </td></tr><tr><td>sorties:</td><td>
@@ -884,7 +881,7 @@ eax = code d'erreur
 </td></tr></table>
 
 <hr>
-<h3><a id="int65_5"></a>ecrire descripteur<h3>
+<h3><a id="int65_5"></a>ecrire descripteur</h3>
 <table><tr><td>entrées:</td><td>
 al = 5<br>ebx = adresse du canal dans la mémoire haute<br>ecx = quantité a lire<br>edi = adresse dans la zone<br>ds:esi = origine des données
 </td></tr><tr><td>sorties:</td><td>
@@ -892,7 +889,7 @@ eax = code d'erreur
 </td></tr></table>
 
 <hr>
-<h3><a id="int65_6"></a>lire donnée sur canal<h3>
+<h3><a id="int65_6"></a>lire donnée sur canal</h3>
 <table><tr><td>entrées:</td><td>
 al = 6<br>ebx = adresse du canal dans la mémoire haute<br>ecx = taille des donnée maximum a lire<br>es:edi = zone ou seront écrite les données
 </td></tr><tr><td>sorties:</td><td>
@@ -900,7 +897,7 @@ eax = code d'erreur<br>ecx = taille des données lue
 </td></tr></table>
 
 <hr>
-<h3><a id="int65_7"></a>envoyer donnée sur canal<h3>
+<h3><a id="int65_7"></a>envoyer donnée sur canal</h3>
 <table><tr><td>entrées:</td><td>
 al = 7<br>ebx = adresse du canal dans la mémoire haute<br>ecx = taille des donnée a envoyer<br>ds:esi = données a envoyer
 </td></tr><tr><td>sorties:</td><td>
@@ -908,7 +905,7 @@ eax = code d'erreur<br>ecx = taille des données écrite
 </td></tr></table>
 
 <hr>
-<h3><a id="int65_8"></a>attendre changement descripteur sur canal<h3>
+<h3><a id="int65_8"></a>attendre changement descripteur sur canal</h3>
 <table><tr><td>entrées:</td><td>
 al = 8<br>ebx = adresse du canal dans la mémoire haute<br>ecx = temps a attendre
 </td></tr><tr><td>sorties:</td><td>
@@ -916,7 +913,7 @@ eax = code d'erreur
 </td></tr></table>
 
 <hr>
-<h3><a id="int65_9"></a>attendre donnée disponible sur canal<h3>
+<h3><a id="int65_9"></a>attendre donnée disponible sur canal</h3>
 <table><tr><td>entrées:</td><td>
 al = 9<br>ebx = adresse du canal dans la mémoire haute<br>ecx = temps a attendre
 </td></tr><tr><td>sorties:</td><td>
@@ -924,7 +921,7 @@ eax = code d'erreur
 </td></tr></table>
 
 <hr>
-<h3><a id="int65_10"></a>lire info sur canal<h3>
+<h3><a id="int65_10"></a>lire info sur canal</h3>
 <table><tr><td>entrées:</td><td>
 al = 10<br>ebx = adresse du canal dans la mémoire haute
 </td></tr><tr><td>sorties:</td><td>
@@ -951,7 +948,7 @@ fonctions port série et parallèles<br>
 
 
 <hr>
-<h3><a id="int66_0"></a>envoyer octet<h3>
+<h3><a id="int66_0"></a>envoyer octet</h3>
 <table><tr><td>entrées:</td><td>
 al = 0<br>ah = numéros de port<br>cl = octet a envoyer
 </td></tr><tr><td>sorties:</td><td>
@@ -965,7 +962,7 @@ numéros de port<br>
 </table>
 
 <hr>
-<h3><a id="int66_1"></a>envoyer chaine<h3>
+<h3><a id="int66_1"></a>envoyer chaine</h3>
 <table><tr><td>entrées:</td><td>
 al = 1<br>ah = numéros de port<br>es:esi = donnée a envoyer<br>ecx = nombre d'octet a envoyer
 </td></tr><tr><td>sorties:</td><td>
@@ -973,7 +970,7 @@ eax = code d'erreur
 </td></tr></table>
 
 <hr>
-<h3><a id="int66_2"></a>reçevoir octet<h3>
+<h3><a id="int66_2"></a>reçevoir octet</h3>
 <table><tr><td>entrées:</td><td>
 al = 2<br>ah = numéros de port
 </td></tr><tr><td>sorties:</td><td>
@@ -981,7 +978,7 @@ eax = code d'erreur<br>cl = octet reçu
 </td></tr></table>
 
 <hr>
-<h3><a id="int66_3"></a>reçevoir chaine<h3>
+<h3><a id="int66_3"></a>reçevoir chaine</h3>
 <table><tr><td>entrées:</td><td>
 al = 3<br>ah = numéros de port<br>es:edi = zone ou ecrire les données<br>ecx = nombre d'octet a reçevoir maximum
 </td></tr><tr><td>sorties:</td><td>
@@ -989,7 +986,7 @@ eax = code d'erreur
 </td></tr></table>
 
 <hr>
-<h3><a id="int66_4"></a>lecture des bit de controle des ports<h3>
+<h3><a id="int66_4"></a>lecture des bit de controle des ports</h3>
 <table><tr><td>entrées:</td><td>
 al = 4<br>ah = numéros de port
 </td></tr><tr><td>sorties:</td><td>
@@ -1018,7 +1015,7 @@ bit de controle pour port LPT<br>
 
 
 <hr>
-<h3><a id="int66_5"></a>ecriture des bit de controle des ports<h3>
+<h3><a id="int66_5"></a>ecriture des bit de controle des ports</h3>
 <table><tr><td>entrées:</td><td>
 al = 5<br>ah = numéros de port<br>ecx = bit d'état
 </td></tr><tr><td>sorties:</td><td>
@@ -1026,7 +1023,7 @@ eax = code d'erreur
 </td></tr></table>
 
 <hr>
-<h3><a id="int66_6"></a>configurer port com<h3>
+<h3><a id="int66_6"></a>configurer port com</h3>
 <table><tr><td>entrées:</td><td>
 al = 6<br>ah = numéros de port<br>ecx = vitesse du port (max 115200bit/s)<br>dl = attribut
 </td></tr><tr><td>sorties:</td><td>
@@ -1043,7 +1040,7 @@ détail des attributs<br>
 </table>
 
 <hr>
-<h3><a id="int66_7"></a>reserver accès port<h3>
+<h3><a id="int66_7"></a>reserver accès port</h3>
 <table><tr><td>entrées:</td><td>
 al = 7<br>ah = numéros de port
 </td></tr><tr><td>sorties:</td><td>
@@ -1051,7 +1048,7 @@ eax = code d'erreur
 </td></tr></table>
 
 <hr>
-<h3><a id="int66_8"></a>liberer accès port<h3>
+<h3><a id="int66_8"></a>liberer accès port</h3>
 <table><tr><td>entrées:</td><td>
 al = 8<br>ah = numéros de port
 </td></tr><tr><td>sorties:</td><td>
@@ -1059,7 +1056,7 @@ eax = code d'erreur
 </td></tr></table>
 
 <hr>
-<h3><a id="int66_9"></a>changer la taille de la zt de reception d'un port com<h3>
+<h3><a id="int66_9"></a>changer la taille de la zt de reception d'un port com</h3>
 <table><tr><td>entrées:</td><td>
 al = 9<br>ah = numéros de port<br>ecx = taille de la zone tampon de réception
 </td></tr><tr><td>sorties:</td><td>
@@ -1091,7 +1088,7 @@ fonctions périphériques usb<br>
 
 
 <hr>
-<h3><a id="int68_0"></a>réservation périphérique<h3>
+<h3><a id="int68_0"></a>réservation périphérique</h3>
 <table><tr><td>entrées:</td><td>
 al = 0<br>bl = adresse du périphérique à reserver
 </td></tr><tr><td>sorties:</td><td>
@@ -1099,7 +1096,7 @@ eax = code d'erreur
 </td></tr></table>
 
 <hr>
-<h3><a id="int68_1"></a>liberation acces périphérique<h3>
+<h3><a id="int68_1"></a>liberation acces périphérique</h3>
 <table><tr><td>entrées:</td><td>
 al = 1<br>bl = adresse du périphérique à liberer
 </td></tr><tr><td>sorties:</td><td>
@@ -1107,7 +1104,7 @@ eax = code d'erreur
 </td></tr></table>
 
 <hr>
-<h3><a id="int68_2"></a>lecture descripteur<h3>
+<h3><a id="int68_2"></a>lecture descripteur</h3>
 <table><tr><td>entrées:</td><td>
 al = 2<br>bl = adresse du périphérique à liberer<br>bh = terminaison<br>dl = index du descripteur<br>dh = type de descripteur
 </td></tr><tr><td>sorties:</td><td>
@@ -1115,7 +1112,7 @@ eax = code d'erreur
 </td></tr></table>
 
 <hr>
-<h3><a id="int68_3"></a>selection configuration actuelle<h3>
+<h3><a id="int68_3"></a>selection configuration actuelle</h3>
 <table><tr><td>entrées:</td><td>
 al = 3
 </td></tr><tr><td>sorties:</td><td>
@@ -1168,10 +1165,20 @@ eax = code d'erreur
 <tr><td>6</td><td>réseau Ethernet</td></tr>
 <tr><td>7</td><td>reseau wifi</td></tr>
 <tr><td>8</td><td>service dns</td></tr>
-<tr><td>9</td><td>TLS</td></tr>
-<tr><td>10 à 63</td><td>réservé pour les standard</td></tr>
+<tr><td>9</td><td></td></tr>
+<tr><td>10</td><td>aucun service</td></tr>
+<tr><td>11 à 63</td><td>réservé pour les standard</td></tr>
 <tr><td>64 à 255</td><td>utilisable</td></tr>
 </table>
+
+
+
+
+
+
+
+
+
 
 
 
@@ -1241,6 +1248,7 @@ ecrit dans un fichier, renvoie le code d'erreur de l'opération<br>
 <em>count</em> = nombre d'octet<br>
 <em>data</em> = donnée a ecrire<br>
 
+
 <hr>
 <h3><a id="C_taille_file"></a>long taille_file(long <em>id</em>)</h3>
 lit la taille d'un fichier, renvoie la taille du fichier ouvert ou -1 si cela as échoué<br>
@@ -1249,5 +1257,16 @@ lit la taille d'un fichier, renvoie la taille du fichier ouvert ou -1 si cela as
 <hr>
 <h3><a id="C_error_file"></a>long error_file()</h3>
 donne le code de la dernière erreur lorsque les fonctions renvoie -1<br>
+
+
+
+
+
+
+
+
+
+
+
 
 
