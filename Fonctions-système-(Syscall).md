@@ -1,4 +1,3 @@
-<h1>Fonctions système</h1>
 les fonctions système sont appelé avec les interruptions 60h à 6Fh en assembleur ou avec leurs <a href="#fonctionsC">équivalent en C</a><br>
 si il y as plusieurs fonction disponible, le numéros de la fonction sera dans le registre al<br>
 
