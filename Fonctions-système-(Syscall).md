@@ -20,7 +20,7 @@ si il y as plusieurs fonction disponible, le numéros de la fonction sera dans l
 <h2><a id="int60"></a>int 60h</h2>
 termine la tache en cours (pas d'argument)<br>
 
-<table><tr><td>equivalent C:</td><td><a href="#C_stop">stop()</a>
+<table><tr><td>equivalent C</td><td><a href="#C_stop">stop()</a>
 </td></tr></table>
 
 <hr>
@@ -76,7 +76,7 @@ fonctions générales<br>
 al = 0<br>ds:edx = pointeur vers la commande a envoyer sous la forme d'une chaine utf8Z
 </td></tr><tr><td>sorties:</td><td>
 eax = <a href="#erreurs">code d'erreur</a>
-</td></tr><tr><td>equivalent C:</td><td><a href="#C_cmd">cmd()</a>
+</td></tr><tr><td>equivalent C</td><td><a href="#C_cmd">cmd()</a>
 </td></tr></table>
 
 <hr>
@@ -85,6 +85,7 @@ eax = <a href="#erreurs">code d'erreur</a>
 al = 1<br>ecx = durée de la pause divisé par 2.5ms
 </td></tr><tr><td>sorties:</td><td>
 eax = <a href="#erreurs">code d'erreur</a>
+</td></tr><tr><td>equivalent C</td><td><a href="#C_delay">delay()</a>
 </td></tr></table>
 
 <hr>
@@ -93,6 +94,7 @@ eax = <a href="#erreurs">code d'erreur</a>
 al = 2
 </td></tr><tr><td>sorties:</td><td>
 eax = <a href="#erreurs">code d'erreur</a><br>bx = ID de la tache
+</td></tr><tr><td>equivalent C</td><td><a href="#C_id_tache">id_tache()</a>
 </td></tr></table>
 
 <hr>
@@ -101,6 +103,7 @@ eax = <a href="#erreurs">code d'erreur</a><br>bx = ID de la tache
 al = 3<br>ds:edx = zone de 512 octet ou sera écrit la commande
 </td></tr><tr><td>sorties:</td><td>
 eax = <a href="#erreurs">code d'erreur</a>
+</td></tr><tr><td>equivalent C</td><td><a href="#C_arg_tot">arg_tot()</a>
 </td></tr></table>
 
 <hr>
@@ -109,6 +112,7 @@ eax = <a href="#erreurs">code d'erreur</a>
 al = 4<br>ah = numéros de l'argument<br>ds:edx = pointeur vers la zone mémoire ou copier l'argument<br>cl = taille maximum (0=255)
 </td></tr><tr><td>sorties:</td><td>
 eax = <a href="#erreurs">code d'erreur</a>
+</td></tr><tr><td>equivalent C</td><td><a href="#C_arg_num">arg_num()</a>
 </td></tr></table>
 
 <hr>
@@ -117,6 +121,7 @@ eax = <a href="#erreurs">code d'erreur</a>
 al = 5<br>ah = lettre de l'argument<br>ds:edx = pointeur vers la zone mémoire ou copier l'argument<br>cl = taille maximum (0=255)
 </td></tr><tr><td>sorties:</td><td>
 eax = <a href="#erreurs">code d'erreur</a>
+</td></tr><tr><td>equivalent C</td><td><a href="#C_arg_lettre">arg_lettre()</a>
 </td></tr></table>
 
 <hr>
@@ -125,6 +130,7 @@ eax = <a href="#erreurs">code d'erreur</a>
 al = 6<br>ds:edx = pointeur vers le texte a écrire dans le journal sous la forme d'une chaine utf8Z
 </td></tr><tr><td>sorties:</td><td>
 eax = <a href="#erreurs">code d'erreur</a>
+</td></tr><tr><td>equivalent C</td><td><a href="#C_printJ">printJ()</a>
 </td></tr></table>
 
 <hr>
@@ -133,6 +139,7 @@ eax = <a href="#erreurs">code d'erreur</a>
 al = 7<br>ds:edx = pointeur vers le texte a écrire dans le descripteur de tache sous la forme d'une chaine utf8Z
 </td></tr><tr><td>sorties:</td><td>
 eax = <a href="#erreurs">code d'erreur</a>
+</td></tr><tr><td>equivalent C</td><td><a href="#C_printD">printD()</a>
 </td></tr></table>
 
 <hr>
@@ -141,6 +148,7 @@ eax = <a href="#erreurs">code d'erreur</a>
 al = 8<br>dx = sélecteur du segment a modifier<br>ecx = taille du segment souhaité
 </td></tr><tr><td>sorties:</td><td>
 eax = <a href="#erreurs">code d'erreur</a>
+</td></tr><tr><td>equivalent C</td><td><a href="#C_changeT">changeT()</a>
 </td></tr></table>
 
 <hr>
@@ -149,14 +157,16 @@ eax = <a href="#erreurs">code d'erreur</a>
 al = 9
 </td></tr><tr><td>sorties:</td><td>
 bh = heure<br>bl = minute<br>si = seconde (en millième)<br>dl = jour<br>dh = mois<br>cx = année
+</td></tr><tr><td>equivalent C</td><td><a href="#C_lireDH">lireDH()</a>
 </td></tr></table>
 
 <hr>
 <h3><a id="int61_10"></a>change le code de service de la tâche</h3>
 <table><tr><td>entrées:</td><td>
-al = 10<br>ah = code service
+al = 10<br>ah = <a href="#services">code service</a>
 </td></tr><tr><td>sorties:</td><td>
 eax = <a href="#erreurs">code d'erreur</a>
+</td></tr><tr><td>equivalent C</td><td><a href="#C_changeS">changeS()</a>
 </td></tr></table>
 
 <hr>
@@ -165,6 +175,7 @@ eax = <a href="#erreurs">code d'erreur</a>
 al = 11<br>ah = <a href="#services">code service</a> recherché<br>ds:edx = pointeur vers la zone ou copier la table des services<br>cl = nombre de service maximum dans la table
 </td></tr><tr><td>sorties:</td><td>
 eax = <a href="#erreurs">code d'erreur</a>
+</td></tr><tr><td>equivalent C</td><td><a href="#C_rechercheS">rechercheS()</a>
 </td></tr></table>
 
 <hr>
@@ -180,7 +191,7 @@ eax = 32bit de poids faible du compteur temps<br>edx = 32bit de poids fort du co
 <table><tr><td>entrées:</td><td>
 al = 13<br>ah = type de message (0 = système, 1 = erreur)<br>ds:edx = pointeur vers la zone ou copier le message sous la forme d'une chaine utf8Z<br>cl = numéros du message<br>ch = taille maximum du message
 </td></tr><tr><td>sorties:</td><td>
-eax = code d'erreur
+eax = <a href="#erreurs">codes d'erreurs</a>
 </td></tr></table>
 
 <hr>
@@ -188,7 +199,7 @@ eax = code d'erreur
 <table><tr><td>entrées:</td><td>
 al = 14<br>es:edx = pointeur vers la zone ou copier le journal sous la forme d'une chaine utf8Z<br>ecx = taille maximum du message
 </td></tr><tr><td>sorties:</td><td>
-eax = code d'erreur
+eax = <a href="#erreurs">codes d'erreurs</a>
 </td></tr></table>
 
 <hr>
@@ -196,7 +207,7 @@ eax = code d'erreur
 <table><tr><td>entrées:</td><td>
 al = 15<br>es:edx = pointeur vers les données a copier<br>ecx = taille des données a copier
 </td></tr><tr><td>sorties:</td><td>
-eax = code d'erreur
+eax = <a href="#erreurs">codes d'erreurs</a>
 </td></tr></table>
 
 <hr>
@@ -204,7 +215,7 @@ eax = code d'erreur
 <table><tr><td>entrées:</td><td>
 al = 16<br>es:edx = pointeur vers l'endroit ou il faut écrire le presse papier<br>ecx = taille des données a maximum que l'on peut écrire
 </td></tr><tr><td>sorties:</td><td>
-eax = code d'erreur
+eax = <a href="#erreurs">codes d'erreurs</a>
 </td></tr></table>
 
 <hr>
@@ -212,7 +223,7 @@ eax = code d'erreur
 <table><tr><td>entrées:</td><td>
 al = 17
 </td></tr><tr><td>sorties:</td><td>
-eax = code d'erreur
+eax = <a href="#erreurs">codes d'erreurs</a>
 </td></tr></table>
 
 <hr>
@@ -220,7 +231,7 @@ eax = code d'erreur
 <table><tr><td>entrées:</td><td>
 al = 18<br>es:edx = pointeur vers la zone de 512 octet ou copier l'adresse du dossier de travail sous la forme d'une chaine utf8Z
 </td></tr><tr><td>sorties:</td><td>
-eax = code d'erreur
+eax = <a href="#erreurs">codes d'erreurs</a>
 </td></tr></table>
 
 <hr>
@@ -238,7 +249,7 @@ eax = <a href="#erreurs">code d'erreur</a>
 <table><tr><td>entrées:</td><td>
 al = 100<br>ds:edx = pointeur vers la chaine a convertir
 </td></tr><tr><td>sorties:</td><td>
-eax = code d'erreur<br>ecx = valeur de ce nombre
+eax = <a href="#erreurs">codes d'erreurs</a><br>ecx = valeur de ce nombre
 </td></tr></table>
 
 <hr>
@@ -246,7 +257,7 @@ eax = code d'erreur<br>ecx = valeur de ce nombre
 <table><tr><td>entrées:</td><td>
 al = 101<br>ds:edx = pointeur vers la chaine a convertir
 </td></tr><tr><td>sorties:</td><td>
-eax = code d'erreur<br>ecx = valeur de ce nombre
+eax = <a href="#erreurs">codes d'erreurs</a><br>ecx = valeur de ce nombre
 </td></tr></table>
 
 <hr>
@@ -254,7 +265,7 @@ eax = code d'erreur<br>ecx = valeur de ce nombre
 <table><tr><td>entrées:</td><td>
 al = 102<br>ecx = nombre<br>ds:edx = pointeur vers une zone mémoire de 16 octet ou sera copié le résultat
 </td></tr><tr><td>sorties:</td><td>
-eax = code d'erreur
+eax = <a href="#erreurs">codes d'erreurs</a>
 </td></tr></table>
 
 <hr>
@@ -262,7 +273,7 @@ eax = code d'erreur
 <table><tr><td>entrées:</td><td>
 al = 103<br>ecx = nombre<br>ds:edx = pointeur vers une zone mémoire de 16 octet ou sera copié le résultat
 </td></tr><tr><td>sorties:</td><td>
-eax = code d'erreur
+eax = <a href="#erreurs">codes d'erreurs</a>
 </td></tr></table>
 
 <hr>
@@ -270,7 +281,7 @@ eax = code d'erreur
 <table><tr><td>entrées:</td><td>
 al = 104<br>ecx = nombre<br>ds:edx = pointeur vers une zone mémoire de 16 octet ou sera copié le résultat
 </td></tr><tr><td>sorties:</td><td>
-eax = code d'erreur
+eax = <a href="#erreurs">codes d'erreurs</a>
 </td></tr></table>
 
 <hr>
@@ -278,7 +289,7 @@ eax = code d'erreur
 <table><tr><td>entrées:</td><td>
 al = 105<br>ecx = nombre<br>ds:edx = pointeur vers une zone mémoire de 16 octet ou sera copié le résultat
 </td></tr><tr><td>sorties:</td><td>
-eax = code d'erreur
+eax = <a href="#erreurs">codes d'erreurs</a>
 </td></tr></table>
 
 <hr>
@@ -286,7 +297,7 @@ eax = code d'erreur
 <table><tr><td>entrées:</td><td>
 al = 108<br>ds:ecx = pointeur vers l'adresse a convertir<br>ds:edx = pointeur vers une zone mémoire ou sera copié le résultat
 </td></tr><tr><td>sorties:</td><td>
-eax = code d'erreur
+eax = <a href="#erreurs">codes d'erreurs</a>
 </td></tr></table>
 
 <hr>
@@ -294,7 +305,7 @@ eax = code d'erreur
 <table><tr><td>entrées:</td><td>
 al = 109<br>ds:ecx = pointeur vers l'adresse a convertir<br>ds:edx = pointeur vers une zone mémoire ou sera copié le résultat
 </td></tr><tr><td>sorties:</td><td>
-eax = code d'erreur
+eax = <a href="#erreurs">codes d'erreurs</a>
 </td></tr></table>
 
 <hr>
@@ -302,7 +313,7 @@ eax = code d'erreur
 <table><tr><td>entrées:</td><td>
 al = 110<br>ds:ecx = pointeur vers l'adresse a convertir<br>ds:edx = pointeur vers une zone mémoire ou sera copié le résultat
 </td></tr><tr><td>sorties:</td><td>
-eax = code d'erreur
+eax = <a href="#erreurs">codes d'erreurs</a>
 </td></tr></table>
 
 <hr>
@@ -310,7 +321,7 @@ eax = code d'erreur
 <table><tr><td>entrées:</td><td>
 al = 111<br>ds:ecx = pointeur vers la a zone ou ser copié le résultat<br>ds:edx = pointeur vers la chaine de caractère a convertir
 </td></tr><tr><td>sorties:</td><td>
-eax = code d'erreur
+eax = <a href="#erreurs">codes d'erreurs</a>
 </td></tr></table>
 
 <hr>
@@ -318,7 +329,7 @@ eax = code d'erreur
 <table><tr><td>entrées:</td><td>
 al = 112<br>ds:ecx = pointeur vers la a zone ou ser copié le résultat<br>ds:edx = pointeur vers la chaine de caractère a convertir
 </td></tr><tr><td>sorties:</td><td>
-eax = code d'erreur
+eax = <a href="#erreurs">codes d'erreurs</a>
 </td></tr></table>
 
 <hr>
@@ -326,7 +337,7 @@ eax = code d'erreur
 <table><tr><td>entrées:</td><td>
 al = 113<br>ds:ecx = pointeur vers la a zone ou ser copié le résultat<br>ds:edx = pointeur vers la chaine de caractère a convertir
 </td></tr><tr><td>sorties:</td><td>
-eax = code d'erreur
+eax = <a href="#erreurs">codes d'erreurs</a>
 </td></tr></table>
 
 <hr>
@@ -334,7 +345,7 @@ eax = code d'erreur
 <table><tr><td>entrées:</td><td>
 al = 116<br>ds:esi = chaine en base64 a convertir<br>ecx = taille de la chaine<br>ds:edi = pointeur vers une zone mémoire ou sera copié le résultat
 </td></tr><tr><td>sorties:</td><td>
-eax = code d'erreur
+eax = <a href="#erreurs">codes d'erreurs</a>
 </td></tr></table>
 
 <hr>
@@ -342,7 +353,7 @@ eax = code d'erreur
 <table><tr><td>entrées:</td><td>
 al = 117<br>ds:esi = données binaire a convertir<br>ecx = taille des donnée<br>ds:edi = pointeur vers une zone mémoire ou sera copié le résultat
 </td></tr><tr><td>sorties:</td><td>
-eax = code d'erreur
+eax = <a href="#erreurs">codes d'erreurs</a>
 </td></tr></table>
 
 <hr>
@@ -350,7 +361,7 @@ eax = code d'erreur
 <table><tr><td>entrées:</td><td>
 al = 118<br>ds:esi = données binaire a convertir<br>ecx = taille des donnée<br>ds:edi = pointeur vers une zone mémoire ou sera copié le résultat
 </td></tr><tr><td>sorties:</td><td>
-eax = code d'erreur
+eax = <a href="#erreurs">codes d'erreurs</a>
 </td></tr></table>
 
 <hr>
@@ -358,7 +369,7 @@ eax = code d'erreur
 <table><tr><td>entrées:</td><td>
 al = 119<br>ecx = lsb du comteur temp<br>edx = msb du compteur temp
 </td></tr><tr><td>sorties:</td><td>
-eax = code d'erreur<br>bh = heure<br>bl = minute<br>si = seconde (en millième)<br>dl = jour<br>dh = mois<br>cx = année
+eax = <a href="#erreurs">codes d'erreurs</a><br>bh = heure<br>bl = minute<br>si = seconde (en millième)<br>dl = jour<br>dh = mois<br>cx = année
 </td></tr></table>
 
 <hr>
@@ -366,7 +377,7 @@ eax = code d'erreur<br>bh = heure<br>bl = minute<br>si = seconde (en millième)<
 <table><tr><td>entrées:</td><td>
 al = 119<br>bh = heure<br>bl = minute<br>si = seconde (en millième)<br>dl = jour<br>dh = mois<br>cx = année
 </td></tr><tr><td>sorties:</td><td>
-eax = code d'erreur<br>ecx = lsb du comteur temp<br>edx = msb du compteur temp
+eax = <a href="#erreurs">codes d'erreurs</a><br>ecx = lsb du comteur temp<br>edx = msb du compteur temp
 </td></tr></table>
 
 <hr>
@@ -390,7 +401,7 @@ eax = valeur du CRC
 <table><tr><td>entrées:</td><td>
 al = 152<br>ds:esi = pointeur vers les données a décompresser<br>es:edi =  pointeur ver la zone ou seront décompressé les données
 </td></tr><tr><td>sorties:</td><td>
-eax = code d'erreur<br>esi = nombre d'octet de la partie compressé<br>edi = nombre d'octet de la partie decompressé
+eax = <a href="#erreurs">codes d'erreurs</a><br>esi = nombre d'octet de la partie compressé<br>edi = nombre d'octet de la partie decompressé
 </td></tr></table>
 
 <hr>
@@ -398,7 +409,7 @@ eax = code d'erreur<br>esi = nombre d'octet de la partie compressé<br>edi = nom
 <table><tr><td>entrées:</td><td>
 al = 153<br>edx = adresse dans le fichier ou se trouve les données compressé<br>esi = n° du descripteur du fichier compressé<br>edi =  n° du descripteur du fichier ou seront décopressé les données
 </td></tr><tr><td>sorties:</td><td>
-eax = code d'erreur<br>esi = nombre d'octet de la partie compressé<br>edi = nombre d'octet de la partie decompressé
+eax = <a href="#erreurs">codes d'erreurs</a><br>esi = nombre d'octet de la partie compressé<br>edi = nombre d'octet de la partie decompressé
 </td></tr></table>
 
 
@@ -408,7 +419,7 @@ eax = code d'erreur<br>esi = nombre d'octet de la partie compressé<br>edi = nom
 <hr>
 <h2><a id="int62"></a>int 62h</h2>
 force la commutation de tâche (pas d'argument)<br>
-
+<table><tr><td>equivalent C</td><td><a href="#C_raf">raf()</a></td></tr></table>
 <hr>
 <h2><a id="int63"></a>int 63h</h2>
 fonctions d'interface<br>
@@ -447,7 +458,7 @@ fonctions d'interface<br>
 <table><tr><td>entrées:</td><td>
 al = 0<br>ah = options<br>dx = selecteur du segment a uttiliser pour la console
 </td></tr><tr><td>sorties:</td><td>
-eax = code d'erreur
+eax = <a href="#erreurs">codes d'erreurs</a>
 </td></tr></table>
 
 <hr>
@@ -463,7 +474,7 @@ aucunes sorties
 <table><tr><td>entrées:</td><td>
 al = 2<br>ds:edx = pointeur ou copier la table des informations (voir ci dessous)
 </td></tr><tr><td>sorties:</td><td>
-eax = code d'erreur
+eax = <a href="#erreurs">codes d'erreurs</a>
 </td></tr></table>
 
 <hr>
@@ -471,7 +482,7 @@ eax = code d'erreur
 <table><tr><td>entrées:</td><td>
 al = 3<br>dx = id de la tâche que l'on souhaite afficher
 </td></tr><tr><td>sorties:</td><td>
-eax = code d'erreur
+eax = <a href="#erreurs">codes d'erreurs</a>
 </td></tr></table>
 
 <hr>
@@ -495,7 +506,7 @@ al = code touche qui a validé la saisie
 <table><tr><td>entrées:</td><td>
 al = 7
 </td></tr><tr><td>sorties:</td><td>
-eax = code d'erreur
+eax = <a href="#erreurs">codes d'erreurs</a>
 </td></tr></table>
 
 <hr>
@@ -503,7 +514,7 @@ eax = code d'erreur
 <table><tr><td>entrées:</td><td>
 al = 8<br>ebx = coordonnée X coin supérieur gauche<br>ecx = coordonnée Y coin supérieur gauche<br>esi = coordonné X coin inférieur droit<br>edi = coordonné X coin inférieur droit
 </td></tr><tr><td>sorties:</td><td>
-eax = code d'erreur
+eax = <a href="#erreurs">codes d'erreurs</a>
 </td></tr></table>
 
 <hr>
@@ -511,7 +522,7 @@ eax = code d'erreur
 <table><tr><td>entrées:</td><td>
 al = 10<br>ah = couleur<br>ds:edx = pointeur vers chaine de caractère utf8z<br>ebx = position en X<br>ecx = position en Y
 </td></tr><tr><td>sorties:</td><td>
-eax = code d'erreur
+eax = <a href="#erreurs">codes d'erreurs</a>
 </td></tr></table>
 
 <hr>
@@ -519,7 +530,7 @@ eax = code d'erreur
 <table><tr><td>entrées:</td><td>
 al = 11<br>ah = couleur<br>ds:edx = pointeur vers chaine de caractère utf8z
 </td></tr><tr><td>sorties:</td><td>
-eax = code d'erreur
+eax = <a href="#erreurs">codes d'erreurs</a>
 </td></tr></table>
 
 
@@ -528,7 +539,7 @@ eax = code d'erreur
 <table><tr><td>entrées:</td><td>
 al = 12<br>ebx = position en X<br>ecx = position en Y
 </td></tr><tr><td>sorties:</td><td>
-eax = code d'erreur
+eax = <a href="#erreurs">codes d'erreurs</a>
 </td></tr></table>
 
 
@@ -537,7 +548,7 @@ eax = code d'erreur
 <table><tr><td>entrées:</td><td>
 al = 13<br>bl = ligne preselectionné<br>bh = couleur de base (3bits)<br>cl = première ligne du menu<br>ch = nombre de ligne  
 </td></tr><tr><td>sorties:</td><td>
-eax = code d'erreur<br>bl = ligne selectionné<br>bh = touche qui as validé
+eax = <a href="#erreurs">codes d'erreurs</a><br>bl = ligne selectionné<br>bh = touche qui as validé
 </td></tr></table>
 
 <hr>
@@ -545,7 +556,7 @@ eax = code d'erreur<br>bl = ligne selectionné<br>bh = touche qui as validé
 <table><tr><td>entrées:</td><td>
 al = 14<br>esi = progression<br>edi = total<br>ebx = position X de la barre<br>ecx = position Y de la barre<br>edx = taille de la barre en nombre de caractère
 </td></tr><tr><td>sorties:</td><td>
-eax = code d'erreur
+eax = <a href="#erreurs">codes d'erreurs</a>
 </td></tr></table>
 ;?????????????????????????????
 <hr>
@@ -553,7 +564,7 @@ eax = code d'erreur
 <table><tr><td>entrées:</td><td>
 al = 21<br>ah = bit par pixel de la couleur<br>bx = position X<br>cx = position Y<br>edx = couleur 
 </td></tr><tr><td>sorties:</td><td>
-eax = code d'erreur
+eax = <a href="#erreurs">codes d'erreurs</a>
 </td></tr></table>
 
 <hr>
@@ -561,7 +572,7 @@ eax = code d'erreur
 <table><tr><td>entrées:</td><td>
 al = 22<br>ah = bit par pixel de la couleur<br>bx = coordonnée X coin supérieur gauche<br>cx = coordonnée Y coin supérieur gauche<br>si = coordonné X coin inférieur droit<br>di = coordonné X coin inférieur droit<br>edx = couleur 
 </td></tr><tr><td>sorties:</td><td>
-eax = code d'erreur
+eax = <a href="#erreurs">codes d'erreurs</a>
 </td></tr></table>
 
 <hr>
@@ -569,7 +580,7 @@ eax = code d'erreur
 <table><tr><td>entrées:</td><td>
 al = 23<br>ah = bit par pixel de la couleur<br>bx = coordonnée X début<br>cx = coordonnée Y début<br>si = coordonné X fin<br>di = coordonné X fin<br>edx = couleur
 </td></tr><tr><td>sorties:</td><td>
-eax = code d'erreur
+eax = <a href="#erreurs">codes d'erreurs</a>
 </td></tr></table>
 
 <hr>
@@ -577,7 +588,7 @@ eax = code d'erreur
 <table><tr><td>entrées:</td><td>
 al = 24<br>ah = bit par pixel de la couleur<br>bx = position X<br>cx = position Y<br>edx = couleur<br>esi=rayon du cercle
 </td></tr><tr><td>sorties:</td><td>
-eax = code d'erreur
+eax = <a href="#erreurs">codes d'erreurs</a>
 </td></tr></table>
 
 <hr>
@@ -585,7 +596,7 @@ eax = code d'erreur
 <table><tr><td>entrées:</td><td>
 al = 25<br>ah = couleur<br>bx = position X<br>cx = position Y<br>ds:edx = pointeur vers la chaine utf8Z
 </td></tr><tr><td>sorties:</td><td>
-eax = code d'erreur
+eax = <a href="#erreurs">codes d'erreurs</a>
 </td></tr></table>
 
 <hr>
@@ -593,7 +604,7 @@ eax = code d'erreur
 <table><tr><td>entrées:</td><td>
 al = 26<br>ah = couleur<br>bx = position X<br>cx = position Y<br>ds:edx = pointeur vers la chaine utf8Z<br>esi = nombre de caractère max en largeur
 </td></tr><tr><td>sorties:</td><td>
-eax = code d'erreur
+eax = <a href="#erreurs">codes d'erreurs</a>
 </td></tr></table>
 
 <hr>
@@ -601,7 +612,7 @@ eax = code d'erreur
 <table><tr><td>entrées:</td><td>
 al = 27<br>bx = position X<br>cx = position Y<br>ds:edx = pointeur vers une image au format BMS
 </td></tr><tr><td>sorties:</td><td>
-eax = code d'erreur
+eax = <a href="#erreurs">codes d'erreurs</a>
 </td></tr></table>
 
 <hr>
@@ -609,7 +620,7 @@ eax = code d'erreur
 <table><tr><td>entrées:</td><td>
 al = 50<br>ah = nombre de bit par couleur<br>ebx = largeur de l'image<br>ecx = hauteur de l'image<br>edx = couleur de l'image<br>ds:edi=position de l'image
 </td></tr><tr><td>sorties:</td><td>
-eax = code d'erreur
+eax = <a href="#erreurs">codes d'erreurs</a>
 </td></tr></table>
 
 <hr>
@@ -617,7 +628,7 @@ eax = code d'erreur
 <table><tr><td>entrées:</td><td>
 al = 51<br>ebx = Id du fichier image
 </td></tr><tr><td>sorties:</td><td>
-eax = code d'erreur<br>ebx = largeur de l'image<br>ecx = hauteur de l'image<br>edx = [24MSB = taille image au format BMS 8LSB = bit par pixel]
+eax = <a href="#erreurs">codes d'erreurs</a><br>ebx = largeur de l'image<br>ecx = hauteur de l'image<br>edx = [24MSB = taille image au format BMS 8LSB = bit par pixel]
 </td></tr></table>
 
 <hr>
@@ -625,7 +636,7 @@ eax = code d'erreur<br>ebx = largeur de l'image<br>ecx = hauteur de l'image<br>e
 <table><tr><td>entrées:</td><td>
 al = 52<br>ebx = Id du fichier image<br>es:edi = adresse ou copier l'image
 </td></tr><tr><td>sorties:</td><td>
-eax = code d'erreur
+eax = <a href="#erreurs">codes d'erreurs</a>
 </td></tr></table>
 
 <hr>
@@ -633,7 +644,7 @@ eax = code d'erreur
 <table><tr><td>entrées:</td><td>
 al = 53<br>ds:esi = image d'origine<br>ds:edi = image de sortie
 </td></tr><tr><td>sorties:</td><td>
-eax = code d'erreur
+eax = <a href="#erreurs">codes d'erreurs</a>
 </td></tr></table>
 
 <hr>
@@ -641,7 +652,7 @@ eax = code d'erreur
 <table><tr><td>entrées:</td><td>
 al = 54<br>ds:esi = image d'origine<br>es:edi = image de sortie<br>ebx = position x du fragment<br>ecx = position y du fragment
 </td></tr><tr><td>sorties:</td><td>
-eax = code d'erreur
+eax = <a href="#erreurs">codes d'erreurs</a>
 </td></tr></table>
 
 <hr>
@@ -649,7 +660,7 @@ eax = code d'erreur
 <table><tr><td>entrées:</td><td>
 al = 55<br>ds:esi = image d'origine<br>ds:edi = image de sortie<br>ebx = position x du fragment<br>ecx = position y du fragment
 </td></tr><tr><td>sorties:</td><td>
-eax = code d'erreur
+eax = <a href="#erreurs">codes d'erreurs</a>
 </td></tr></table>
 
 
@@ -683,7 +694,8 @@ fonctions fichier<br>
 <table><tr><td>entrées:</td><td>
 al = 0<br>ds:edx = chaine de caractère du nom du fichier a ouvrir<br>ebx = numéros de dossier qui contient
 </td></tr><tr><td>sorties:</td><td>
-eax = code d'erreur<br>bx=numéros du fichier
+eax = <a href="#erreurs">codes d'erreurs</a><br>bx=numéros du fichier
+</td></tr><tr><td>equivalent C</td><td><a href="#C_open_file">open_file()</a>
 </td></tr></table>
 
 <hr>
@@ -691,7 +703,8 @@ eax = code d'erreur<br>bx=numéros du fichier
 <table><tr><td>entrées:</td><td>
 al = 1<br>ebx = numéros du fichier a fermer  
 </td></tr><tr><td>sorties:</td><td>
-eax = code d'erreur
+eax = <a href="#erreurs">codes d'erreurs</a>
+</td></tr><tr><td>equivalent C</td><td><a href="#C_close_file">close_file()</a>
 </td></tr></table>
 
 <hr>
@@ -699,7 +712,8 @@ eax = code d'erreur
 <table><tr><td>entrées:</td><td>
 al = 2<br>ds:edx = chaine de caractère du nom du fichier a créer<br>ebx = numéros de dossier qui contiendra le fichier
 </td></tr><tr><td>sorties:</td><td>
-eax = code d'erreur<br>bx=numéros du fichier
+eax = <a href="#erreurs">codes d'erreurs</a><br>bx=numéros du fichier
+</td></tr><tr><td>equivalent C</td><td><a href="#C_create_file">create_file()</a>
 </td></tr></table>
 
 <hr>
@@ -707,7 +721,8 @@ eax = code d'erreur<br>bx=numéros du fichier
 <table><tr><td>entrées:</td><td>
 al = 3<br>ebx = numéros du fichier a fermer
 </td></tr><tr><td>sorties:</td><td>
-eax = code d'erreur
+eax = <a href="#erreurs">codes d'erreurs</a>
+</td></tr><tr><td>equivalent C</td><td><a href="#C_delete_file">delete_file()</a>
 </td></tr></table>
 
 <hr>
@@ -715,7 +730,8 @@ eax = code d'erreur
 <table><tr><td>entrées:</td><td>
 al = 4<br>es:edi = zone ou copier les données<br>ebx = numéros du fichier ouvert<br>edx = offset dans le fichier<br>ecx = quantité a lire
 </td></tr><tr><td>sorties:</td><td>
-eax = code d'erreur
+eax = <a href="#erreurs">codes d'erreurs</a>
+</td></tr><tr><td>equivalent C</td><td><a href="#C_read_file">read_file()</a>
 </td></tr></table>
 
 <hr>
@@ -723,7 +739,8 @@ eax = code d'erreur
 <table><tr><td>entrées:</td><td>
 al = 5<br>es:esi = adresse des données a copier<br>ebx = numéros du fichier ouvert<br>edx = offset dans le fichier<br>ecx = quantité a ecrire
 </td></tr><tr><td>sorties:</td><td>
-eax = code d'erreur
+eax = <a href="#erreurs">codes d'erreurs</a>
+</td></tr><tr><td>equivalent C</td><td><a href="#C_write_file">write_file()</a>
 </td></tr></table>
 
 <hr>
@@ -731,7 +748,7 @@ eax = code d'erreur
 <table><tr><td>entrées:</td><td>
 al = 6<br>ah = type d'attribut a lire(0=nom 1=taille fichier 2=attributs)<br>ebx = numéros du fichier<br>ds:edx=destination des données demandé
 </td></tr><tr><td>sorties:</td><td>
-eax = code d'erreur
+eax = <a href="#erreurs">codes d'erreurs</a>
 </td></tr></table>
 
 <hr>
@@ -739,7 +756,7 @@ eax = code d'erreur
 <table><tr><td>entrées:</td><td>
 al = 7<br>ah = type d'attribut a modifier(0=nom 1=taille fichier 2=attributs)<br>ebx = numéros du fichier<br>ds:edx = données demandé
 </td></tr><tr><td>sorties:</td><td>
-eax = code d'erreur
+eax = <a href="#erreurs">codes d'erreurs</a>
 </td></tr></table>
 
 <hr>
@@ -747,7 +764,7 @@ eax = code d'erreur
 <table><tr><td>entrées:</td><td>
 al = 8<br>ch = n° de disque<br>cl = nombre de secteur a lire<br>ebx = numéros de secteur<br>es:edi = zone de destination
 </td></tr><tr><td>sorties:</td><td>
-eax = code d'erreur
+eax = <a href="#erreurs">codes d'erreurs</a>
 </td></tr></table>
 
 <hr>
@@ -755,7 +772,7 @@ eax = code d'erreur
 <table><tr><td>entrées:</td><td>
 al = 9<br>ch = n° de disque<br>cl = nombre de secteur a lire<br>ebx = numéros de secteur<br>ds:esi = donnée a écrire
 </td></tr><tr><td>sorties:</td><td>
-eax = code d'erreur
+eax = <a href="#erreurs">codes d'erreurs</a>
 </td></tr></table>
 
 <hr>
@@ -763,7 +780,7 @@ eax = code d'erreur
 <table><tr><td>entrées:</td><td>
 al = 10<br>ch = n° de disque<br>es:edi = zone de destination
 </td></tr><tr><td>sorties:</td><td>
-eax = code d'erreur
+eax = <a href="#erreurs">codes d'erreurs</a>
 </td></tr></table>
 
 <hr>
@@ -771,7 +788,7 @@ eax = code d'erreur
 <table><tr><td>entrées:</td><td>
 al = 12<br>ch = n° de disque
 </td></tr><tr><td>sorties:</td><td>
-eax = code d'erreur
+eax = <a href="#erreurs">codes d'erreurs</a>
 </td></tr></table>
 
 
@@ -782,7 +799,7 @@ eax = code d'erreur
 <table><tr><td>entrées:</td><td>
 al = 15<br>ebx = numéros de descripteur fichier<br>ecx = taille du fichier a reserver
 </td></tr><tr><td>sorties:</td><td>
-eax = code d'erreur
+eax = <a href="#erreurs">codes d'erreurs</a>
 </td></tr></table>
 
 <hr>
@@ -790,7 +807,7 @@ eax = code d'erreur
 <table><tr><td>entrées:</td><td>
 al = 16<br>ds:edi = zt ou copier les données<br>ecx = taille max<br>edx = premier fichier a lire
 </td></tr><tr><td>sorties:</td><td>
-eax = code d'erreur<br>ebx = nombre de fichier chargé dans la zt
+eax = <a href="#erreurs">codes d'erreurs</a><br>ebx = nombre de fichier chargé dans la zt
 </td></tr></table>
 
 <hr>
@@ -798,7 +815,7 @@ eax = code d'erreur<br>ebx = nombre de fichier chargé dans la zt
 <table><tr><td>entrées:</td><td>
 al = 17<br>ds:edx = pointeur ou copier le bitmap de 32 octet
 </td></tr><tr><td>sorties:</td><td>
-eax = code d'erreur
+eax = <a href="#erreurs">codes d'erreurs</a>
 </td></tr></table>
 
 octet 0 à 15 partitions
@@ -815,7 +832,7 @@ octet 31 = ata/atapi
 <table><tr><td>entrées:</td><td>
 al = 18<br>ch = numéros de disque
 </td></tr><tr><td>sorties:</td><td>
-eax = code d'erreur<br>ecx = taille des secteurs<br>edx = msb nb de secteur<br>ebx = lsb nb de secteur
+eax = <a href="#erreurs">codes d'erreurs</a><br>ecx = taille des secteurs<br>edx = msb nb de secteur<br>ebx = lsb nb de secteur
 </td></tr></table>
 
 
@@ -844,7 +861,7 @@ fonction de communication inter-tâche<br>
 <table><tr><td>entrées:</td><td>
 al = 0<br>bx = ID de la tache avec qui communiquer<br>ecx = taille du descripteur<br>edx = attribut canal<br>esi = taille de la zone tampon d'envoie ou masque d'alignement mode 2<br>edi = taille de la zone tampon de reception
 </td></tr><tr><td>sorties:</td><td>
-eax = code d'erreur<br>ebx = adresse de la zone dans la mémoire haute<br>edx = adresse physique du descripteur
+eax = <a href="#erreurs">codes d'erreurs</a><br>ebx = adresse de la zone dans la mémoire haute<br>edx = adresse physique du descripteur
 </td></tr></table>
 
 <hr>
@@ -852,7 +869,7 @@ eax = code d'erreur<br>ebx = adresse de la zone dans la mémoire haute<br>edx = 
 <table><tr><td>entrées:</td><td>
 al = 1<br>ebx = adresse du canal dans la mémoire haute
 </td></tr><tr><td>sorties:</td><td>
-eax = code d'erreur
+eax = <a href="#erreurs">codes d'erreurs</a>
 </td></tr></table>
 
 <hr>
@@ -860,7 +877,7 @@ eax = code d'erreur
 <table><tr><td>entrées:</td><td>
 al = 2
 </td></tr><tr><td>sorties:</td><td>
-eax = code d'erreur<br>ebx = adresse du canal dans la mémoire haute
+eax = <a href="#erreurs">codes d'erreurs</a><br>ebx = adresse du canal dans la mémoire haute
 </td></tr></table>
 
 <hr>
@@ -868,7 +885,7 @@ eax = code d'erreur<br>ebx = adresse du canal dans la mémoire haute
 <table><tr><td>entrées:</td><td>
 al = 3
 </td></tr><tr><td>sorties:</td><td>
-eax = code d'erreur<br>ebx = adresse du canal dans la mémoire haute
+eax = <a href="#erreurs">codes d'erreurs</a><br>ebx = adresse du canal dans la mémoire haute
 </td></tr></table>
 
 <hr>
@@ -876,7 +893,7 @@ eax = code d'erreur<br>ebx = adresse du canal dans la mémoire haute
 <table><tr><td>entrées:</td><td>
 al = 4<br>ebx = adresse du canal dans la mémoire haute<br>ecx = quantité a lire<br>esi = adresse dans la zone<br>es:edi = desitination
 </td></tr><tr><td>sorties:</td><td>
-eax = code d'erreur
+eax = <a href="#erreurs">codes d'erreurs</a>
 </td></tr></table>
 
 <hr>
@@ -884,7 +901,7 @@ eax = code d'erreur
 <table><tr><td>entrées:</td><td>
 al = 5<br>ebx = adresse du canal dans la mémoire haute<br>ecx = quantité a lire<br>edi = adresse dans la zone<br>ds:esi = origine des données
 </td></tr><tr><td>sorties:</td><td>
-eax = code d'erreur
+eax = <a href="#erreurs">codes d'erreurs</a>
 </td></tr></table>
 
 <hr>
@@ -1186,8 +1203,43 @@ eax = code d'erreur
 <hr>
 <h2><a id="fonctionsC"></a>fonction en C</h2>
 fonctions systeme pour le C<br>
-<a href="#C_cmd">cmd()</a><br>
 <a href="#C_stop">stop()</a><br>
+<a href="#C_cmd">cmd()</a><br>
+<a href="#C_delay">delay()</a><br>
+<a href="#C_id_tache">id_tache()</a><br>
+<a href="#C_arg_tot">arg_tot()</a><br>
+<a href="#C_arg_num">arg_num()</a><br>
+<a href="#C_arg_lettre">arg_lettre()</a><br>
+<a href="#C_printJ">printJ()</a><br>
+<a href="#C_printD">printD()</a><br>
+<a href="#C_changeT">changeT()</a><br>
+<a href="#C_lireDH">lireDH()</a><br>
+<a href="#C_changeS">changeS()</a><br>
+<a href="#C_rechercheS">rechercheS()</a><br>
+
+<a href="#C_compteur">compteur()</a><br>
+<a href="#C_message_systeme">message_systeme()</a><br>
+<a href="#C_message_erreur">message_erreur()</a><br>
+<a href="#C_lire_journal">lire_journal()</a><br>
+<a href="#C_ecrire_pp">ecrire_pp()</a><br>
+<a href="#C_lire_pp">lire_pp()</a><br>
+<a href="#C_effacer_pp">effacer_pp()</a><br>
+<a href="#C_lire_dossier_travail">lire_dossier_travail()</a><br>
+<a href="#C_sous_taches">sous_taches()</a><br>
+
+<a href="#C_deci">deci()</a><br>
+<a href="#C_hexa">hexa()</a><br>
+<a href="#C_long2deci">long2deci()</a><br>
+<a href="#C_long2hexa">long2hexa()</a><br>
+<a href="#C_etherS2B">etherS2B()</a><br>
+<a href="#C_ipv4S2B">ipv4S2B()</a><br>
+<a href="#C_ipv6S2B">ipv6S2B()</a><br>
+<a href="#C_etherB2S">etherB2S()</a><br>
+<a href="#C_ipv4B2S">ipv4B2S()</a><br>
+<a href="#C_ipv6B2S">ipv6B2S()</a><br>
+<a href="#C_base64binaire">base64binaire()</a><br>
+
+
 <a href="#C_raf">raf()</a><br>
 <a href="#C_open_file">open_file()</a><br>
 <a href="#C_close_file">close_file()</a><br>
@@ -1198,14 +1250,190 @@ fonctions systeme pour le C<br>
 <a href="#C_taille_file">taille_file()</a><br>
 <a href="#C_error_file">error_file()</a><br>
 
+
+
+<hr>
+<h3><a id="C_stop"></a>void stop()</h3>
+termine la tache en cours<br>
+
 <hr>
 <h3><a id="C_cmd"></a>void cmd(char* <em>commande</em>)</h3>
 Envoie une commande au systeme<br>
 <em>commande</em> = commande a envoyer au systeme<br>
 
 <hr>
-<h3><a id="C_stop"></a>void stop()</h3>
-termine la tache en cours<br>
+<h3><a id="C_delay"></a>void delay(unsigned long <em>temps</em>)</h3>
+attend<br>
+<em>temps</em> = temps à attendre en milliseconde<br>
+
+<hr>
+<h3><a id="C_id_tache"></a>unsigned int id_tache()</h3>
+Renvoie l'id de la tache<br>
+
+
+<hr>
+<h3><a id="C_arg_tot"></a>long arg_tot(char *<em>string</em>)</h3>
+lit la commande de la tache<br>
+<em>string</em> = zone de 512 octet ou sera recopiéla commande<br>
+
+<hr>
+<h3><a id="C_arg_num"></a>long arg_num(char <em>numero</em>,char *string)</h3>
+lit un argument par son numéros<br>
+<em>numero</em> = numéro de l'argument a lire<br>
+<em>string</em> = zone de 256 octet ou sera recopié l'argument<br>
+
+<hr>
+<h3><a id="C_arg_lettre"></a>long arg_lettre(char <em>lettre</em>,char *<em>string</em>)</h3>
+lit un argument par sa lettre<br>
+<em>lettre</em> = numéro de l'argument a lire<br>
+<em>string</em> = zone de 256 octet ou sera recopié l'argument<br>
+
+
+<hr>
+<h3><a id="C_printJ"></a>void printJ(char *<em>string</em>)</h3>
+ecrit dans le journal systeme<br>
+<em>string</em> = chaine a ecrire dans le journal<br>
+
+<hr>
+<h3><a id="C_printD"></a>void printD(char *<em>string</em>)</h3>
+change le descriptif de tache<br>
+<em>string</em> = chaine a ecrire dans le descripteur de tache<br>
+
+<hr>
+<h3><a id="C_changeT"></a>long changeT(long <em>taille</em>)</h3>
+change la taille mémoire occupé par la tache<br>
+<em>taille</em> = taille souhaité<br>
+
+<hr>
+<h3><a id="C_lireDH"></a>struct dateheure lireDH()</h3>
+lire la date et l'heure<br>
+renvoie une structure d type dateheure
+
+<hr>
+<h3><a id="C_changeS"></a>void changeS(unsigned char <em>service</em>)</h3>
+change le service de la tache<br>
+<em>service</em> = <a href="#services">code service</a> fournis par l'application<br>
+
+<hr>
+<h3><a id="C_rechercheS"></a>unsigned long rechercheS(unsigned char <em>service</em>,unsigned int *table,unsigned char taille)</h3>
+recherche une tache par son service<br>
+<em>service</em> = <a href="#services">code service</a> recherché<br>
+<em>table</em> = table d'int ou seront écrit la liste des id des tache <br>
+<em>taille</em> = nombre d'entrée maximum de la table<br>
+
+<hr>
+<h3><a id="C_compteur"></a>long compteur()</h3>
+lit le compteur temps<br>
+<em></em> =<br>
+
+<hr>
+<h3><a id="C_message_systeme"></a>void message_systeme(int <em>num</em>,char* <em>chaine</em>)</h3>
+charge un message systeme<br>
+<em>num</em> = numéros du message a charger<br>
+<em>chaine</em> = zone de 256 octet ou seront copié le message systeme<br>
+
+<hr>
+<h3><a id="C_message_erreur"></a>void message_erreur(int <em>num</em>,char* <em>chaine</em>)</h3>
+charge un message d'erreur<br>
+<em>num</em> =  <a href="#erreurs">codes d'erreurs</a><br>
+<em>chaine</em> = zone de 256 octet ou seront copié le message d'erreur<br>
+
+<hr>
+<h3><a id="C_lire_journal"></a>void lire_journal(char* <em>chaine</em>,long <em>taille</em>)</h3>
+lit le journal systeme<br>
+<em>chaine</em> = endroit ou copier le journal systeme<br>
+<em>taille</em> = nombre d'octet maximum du journal a lire<br>
+
+<hr>
+<h3><a id="C_ecrire_pp"></a>void ecrire_pp(char* <em>chaine</em>,long <em>taille</em>)</h3>
+ecrire dans le presse papier<br>
+<em></em> =<br>
+
+<hr>
+<h3><a id="C_lire_pp"></a>void lire_pp(char* chaine,long taille)</h3>
+lit dans le presse papier<br>
+<em></em> =<br>
+
+<hr>
+<h3><a id="C_effacer_pp"></a>void effacer_pp()</h3>
+efface le presse papier<br>
+
+<hr>
+<h3><a id="C_lire_dossier_travail"></a>void lire_dossier_travail(char* <em>chaine</em>)</h3>
+lit le dossier de travail<br>
+<em>chaine</em> = espace de 512 octet ou sera copié le dosier de travail<br>
+
+<hr>
+<h3><a id="C_sous_taches"></a>void sous_taches(int* <em>table</em>,char <em>nb</em>)</h3>
+liste les taches que l'on as créer<br>
+<em>table</em> = table ou seront recopié la liste de taches<br>
+<em>nb</em> = nombre maximum d'element de cette liste<br>
+
+<hr>
+<h3><a id="C_deci"></a>long deci(char *<em>chaine</em>)</h3>
+convertit chaine décimal en nombre<br>
+<em>chaine</em> = chaine a convertir<br>
+
+<hr>
+<h3><a id="C_hexa"></a>long hexa(char *<em>chaine</em>)</h3>
+convertit chaine héxadécimal en nombre<br>
+<em>chaine</em> = chaine a convertir<br>
+
+<hr>
+<h3><a id="C_long2deci"></a>void long2deci(long <em>nombre</em>,char *<em>chaine</em>)</h3>
+convertit un nombre en chaine décimal<br>
+<em>nombre</em> = nombre a convertir<br>
+<em>chaine</em> = chaine de 16 octets ou ecrire la conversion<br>
+
+<hr>
+<h3><a id="C_long2hexa"></a>void long2hexa(long <em>nombre</em>,char *<em>chaine</em>)</h3>
+convertit un nombre en chaine héxadécimal<br>
+<em>nombre</em> = nombre a convertir<br>
+<em>chaine</em> = chaine de 16 octets ou ecrire la conversion<br>
+
+<hr>
+<h3><a id="C_etherS2B"></a>void etherS2B(char *<em>entrée</em>,char *<em>sortie</em>)</h3>
+convertit une adresse ethernet sous forme de chaine en forma binaire<br>
+<em>entrée</em> = adresse en format chaine<br>
+<em>sortie</em> = adresse en format binaire<br>
+
+
+<hr>
+<h3><a id="C_ipv4S2B"></a>void ipv4S2B(char *<em>entree</em>,char *<em>sortie</em>)</h3>
+convertit une adresse ip V4 sous forme de chaine en forma binaire<br>
+<em>entrée</em> = adresse en format chaine<br>
+<em>sortie</em> = adresse en format binaire<br>
+
+<hr>
+<h3><a id="C_ipv6S2B"></a>ipv6S2B(char *<em>entree</em>,char *<em>sortie</em>)</h3>
+convertit une adresse ip V6 sous forme de chaine en forma binaire<br>
+<em>entrée</em> = adresse en format chaine<br>
+<em>sortie</em> = adresse en format binaire<br>
+
+<hr>
+<h3><a id="C_etherB2S"></a>void etherB2S(char *<em>entree</em>,char *<em>sortie</em>)</h3>
+convertit une adresse ethernet sous forme binaire en chaine<br>
+<em>entrée</em> = adresse en format binaire<br>
+<em>sortie</em> = adresse en format chaine<br>
+
+
+<hr>
+<h3><a id="C_ipv4B2S"></a>void ipv4B2S(char *<em>entree</em>,char *<em>sortie</em>)</h3>
+convertit une adresse ip v4 sous forme binaire en chaine<br>
+<em>entrée</em> = adresse en format binaire<br>
+<em>sortie</em> = adresse en format chaine<br>
+
+
+<hr>
+<h3><a id="C_ipv6B2S"></a>void ipv6B2S(char *<em>entree</em>,char *<em>sortie</em>)</h3>
+convertit une adresse ip v6 sous forme binaire en chaine<br>
+<em>entrée</em> = adresse en format binaire<br>
+<em>sortie</em> = adresse en format chaine<br>
+
+<hr>
+<h3><a id="C_base64binaire"></a>base64binaire(char *<em>entree</em>,char *<em>sortie</em>, long <em>taille</em>)</h3>
+convertir une chaine codé en base64 en donnée binaire<br>
+<em></em> =<br>
 
 <hr>
 <h3><a id="C_raf"></a>void raf()</h3>
@@ -1218,7 +1446,7 @@ ouvre un fichier, renvoie l'id du fichier ouvert ou -1 si cela as échoué<br>
 
 <hr>
 <h3><a id="C_close_file"></a>long close_file(long <em>id</em>)</h3>
-ferme un fichier, renvoie le code d'erreur de l'opération<br>
+ferme un fichier, renvoie le <a href="#erreurs">codes d'erreur</a> de l'opération<br>
 <em>id</em> = id du fichier a fermer<br>
 
 <hr>
@@ -1228,12 +1456,12 @@ crée un fichier, renvoie l'id du fichier ouvert ou -1 si cela as échoué<br>
 
 <hr>
 <h3><a id="C_delete_file"></a>long delete_file(long <em>id</em>)</h3>
-supprime un fichier, renvoie le code d'erreur de l'opération<br>
+supprime un fichier, renvoie le <a href="#erreurs">codes d'erreur</a> de l'opération<br>
 <em>id</em> = id du fichier a supprimer<br>
 
 <hr>
 <h3><a id="C_read_file"></a>long read_file(long <em>id</em>,long <em>offset</em>,long <em>count</em>,char* <em>data</em>)</h3>
-lit dans un fichier, renvoie le code d'erreur de l'opération<br>
+lit dans un fichier, renvoie le <a href="#erreurs">codes d'erreur</a> de l'opération<br>
 <em>id</em> = id du fichier a supprimer<br>
 <em>offset</em> = adresse dans le fichier<br>
 <em>count</em> = nombre d'octet<br>
@@ -1241,7 +1469,7 @@ lit dans un fichier, renvoie le code d'erreur de l'opération<br>
 
 <hr>
 <h3><a id="C_write_file"></a>long write_file(long <em>id</em>,long <em>offset</em>,long <em>count</em>,char* <em>data</em>)</h3>
-ecrit dans un fichier, renvoie le code d'erreur de l'opération<br>
+ecrit dans un fichier, renvoie le  <a href="#erreurs">codes d'erreur</a> de l'opération<br>
 <em>id</em> = id du fichier a supprimer<br>
 <em>offset</em> = adresse dans le fichier<br>
 <em>count</em> = nombre d'octet<br>
@@ -1255,12 +1483,7 @@ lit la taille d'un fichier, renvoie la taille du fichier ouvert ou -1 si cela as
 
 <hr>
 <h3><a id="C_error_file"></a>long error_file()</h3>
-donne le code de la dernière erreur lorsque les fonctions renvoie -1<br>
-
-
-
-
-
+donne le code de la dernière <a href="#erreurs">erreur</a> lorsque les fonctions renvoie -1<br>
 
 
 
