@@ -139,7 +139,7 @@ on peut obtenir la liste des dossier installé par la commande LD
 <kbd>cop XXX YYY</kbd> copie le fichier XXX dans le dossier YYY<br>
 <kbd>dir</kbd> Liste le contenue du dossier en cours d'utilisation<br>
 <kbd>efj</kbd> efface le contenue du journal système<br>
-<kbd>fix</kbd> fait enregistrer au système que le dossier en cours d’utilisation est le dossier système<br>
+<kbd>fds</kbd> fait enregistrer au système que le dossier en cours d’utilisation est le dossier système<br>
 <kbd>mtt XXX YYY</kbd> fixe le temps d’exécution de la tache XXX a la valeur YYY (unité de temps 2.5ms)<br>
 <kbd>ren XXX YYY</kbd> renomme le fichier XXX en YYY<br>
 <kbd>sup XXX</kbd> supprime le fichier XXX <br>
@@ -156,7 +156,7 @@ lors de l’exécution d'une commande, le système vérifie d'abord si le premie
 
 
 <h3><a id="cmdo"></a>commande optionnelles</h3>
-les commandes optionnelles sont tous les fichier exécutable rangé dans le dossier système, comme leur nom l'indique ces commande ne sont pas obligatoirement présente dans le système surtout si le dossier système n'as pas été définis (par la commande <kbd>fix</kbd>) on peut simplement considérer que les commande optionnelles sont de simple exécutable qui sont présent dans le répertoire du système. utilisez la commande <kbd>man commandes</kbd> pour avoir un listing et une description des commandes
+les commandes optionnelles sont tous les fichier exécutable rangé dans le dossier système, comme leur nom l'indique ces commande ne sont pas obligatoirement présente dans le système surtout si le dossier système n'as pas été définis (par la commande <kbd>fds</kbd>) on peut simplement considérer que les commande optionnelles sont de simple exécutable qui sont présent dans le répertoire du système. utilisez la commande <kbd>man commandes</kbd> pour avoir un listing et une description des commandes
 
 <h3><a id="script"></a>Script</h3>
 la commande EX permet d’exécuter des script, les fichier script ont l'extension <kbd>.sh</kbd>. Pour l'instant on ne peut que exécuter une liste de commande 
