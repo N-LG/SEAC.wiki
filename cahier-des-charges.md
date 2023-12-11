@@ -15,10 +15,10 @@ pour lui même
 ☑ sata<br>
 ☐ nvme<br>
 * capable de lire les principaux système de fichier<br>
-☑ fat<br>
-☐ ext3 et+<br>
+☑ fat12/16/32<br>
+☐ ext2/3/4<br>
 ☑ iso9660<br>
-☐ ntfs<br>
+☐ exFat<br>
 * doit tenir sur une image amorçable de moins de 1Mo avec les applications de base
 * doit être paramétrable sur la langue des messages système et de la disposition des touches clavier
 * toutes les applications de base doivent pouvoir rester utilisable avec/sans souris et en mode texte 80x25
@@ -60,6 +60,7 @@ pour lui même
 ✎ éditeur de table de caractères<br>
 ☑ calculatrice<br>
 ☑ horloge<br>
+☐ installeur<br>
 ✎ client IRC<br>
 ☑ visionneur image<br>
 ☐ éditeur d'image<br>
