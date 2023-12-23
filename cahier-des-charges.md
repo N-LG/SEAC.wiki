@@ -82,3 +82,10 @@ pour lui même
 ☑ info dns<br>
 ☑ dns inverse<br>
 ⚠ recherche info domaine (whois)<br>
+
+
+# calendrier prévisionnel
+
+février 2024 - 0.22 - support des périphérique usb clavier et souris et support complet de l'UHCI
+Aout 2024 - 0.23 - support de l'Ext2 et 3 et application installeur
+janvier 2025 - 0.24 - support de l'EHCI
