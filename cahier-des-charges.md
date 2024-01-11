@@ -28,8 +28,8 @@ pour lui même
 * démarre sur:<br>
 ☑ PXE<br>
 ☑ GRUB<br>
-☐ UEFI<br>
-☑ bootloader autonome
+☐ Bios UEFI<br>
+☑ Bios "legacy"
 * compatible avec les contrôleurs USB<br>
 ✎ UHCI<br>
 ☐ OHCI<br>
@@ -84,8 +84,21 @@ pour lui même
 ⚠ recherche info domaine (whois)<br>
 
 
-# calendrier prévisionnel
+# calendrier prévisionnel des évolution du noyau
 
-février 2024 - 0.22 - support des périphérique usb clavier et souris et support complet de l'UHCI
-Aout 2024 - 0.23 - support de l'Ext2 et 3 et application installeur
-janvier 2025 - 0.24 - support de l'EHCI
+
+<table>
+<tr><td>version</td><td>fonction ajouté</td><td>fin prévu</td></tr>
+<tr><td>0.22</td><td>support des périphérique usb clavier et souris et support complet de l'UHCI</td><td>février 2024</td></tr>
+<tr><td>0.23</td><td>support de l'Ext2 et 3 et application installeur</td><td>Aout 2024</td></tr>
+<tr><td>0.24</td><td>support de l'EHCI et des périphérique de type HUB</td><td>janvier 2025</td></tr>
+<tr><td>0.25</td><td>démarrage en UEFI</td><td>mai 2025</td></tr>
+<tr><td>0.26</td><td>support d'exFAt et d'ext4</td><td>septembre 2025</td></tr>
+<tr><td>0.27</td><td>support de l'APIC et du multiprocesseur</td><td>février 2026</td></tr>
+<tr><td>1.0</td><td>debug des applications</td><td></td></tr>
+<tr><td>1.1</td><td>support de l'OHCI</td><td></td></tr>
+<tr><td>1.2</td><td>support du NVME</td><td></td></tr>
+<tr><td>1.3</td><td>support de l'XHCI</td><td></td></tr>
+<tr><td>1.4</td><td>support de NTFS</td><td></td></tr>
+</table>
+
