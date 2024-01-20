@@ -93,12 +93,13 @@ pour lui même
 <tr><td>0.23</td><td>support de l'Ext2 et 3 et application installeur</td><td>Aout 2024</td></tr>
 <tr><td>0.24</td><td>support de l'EHCI et des périphérique de type HUB</td><td>janvier 2025</td></tr>
 <tr><td>0.25</td><td>démarrage en UEFI</td><td>mai 2025</td></tr>
-<tr><td>0.26</td><td>support d'exFAt et d'ext4</td><td>septembre 2025</td></tr>
-<tr><td>0.27</td><td>support de l'APIC et du multiprocesseur</td><td>février 2026</td></tr>
-<tr><td>1.0</td><td>debug des applications</td><td></td></tr>
+<tr><td>0.26</td><td>support de l'APIC et du multiprocesseur</td><td>octobre 2026</td></tr>
+<tr><td>0.27</td><td>debug des applications</td><td>décembre 2026</td></tr>
+<tr><td>1.0</td><td>rien</td><td></td></tr>
 <tr><td>1.1</td><td>support de l'OHCI</td><td></td></tr>
-<tr><td>1.2</td><td>support du NVME</td><td></td></tr>
-<tr><td>1.3</td><td>support de l'XHCI</td><td></td></tr>
-<tr><td>1.4</td><td>support de NTFS</td><td></td></tr>
+<tr><td>1.2</td><td>support de l'XHCI</td><td></td></tr>
+<tr><td>1.3</td><td>support du NVME</td><td></td></tr>
+<tr><td>1.4</td><td>support d'exFAt et d'ext4</td><td></td></tr>
+<tr><td>1.5</td><td>support de NTFS</td><td></td></tr>
 </table>
 
