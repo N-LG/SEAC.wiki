@@ -20,4 +20,4 @@
 17) on change le programme d'amorçage par "BIOS.MBR"
 
 le système est prêt!
-vous pouvez maintenant personnaliser la phase de démarrage en éditant le fichier "start.sh"
+vous pouvez maintenant personnaliser la phase de démarrage en éditant le fichier "boot.sh"
