@@ -164,13 +164,13 @@ la commande EX permet d’exécuter des script, les fichier script ont l'extensi
 
 <h3><a id="person">Personnalisation</a></h3>
 <h4>langue</h4>
-Les messages systèmes sont par défaut en français.<br>
+Les messages systèmes sont par défaut en anglais dans les release et en français dans les version de développement(dossier BIN).<br>
 Pour passer a une autre langue, il faut entre les commande suivantes:<br>
 anglais: <kbd>def en-txt.def</kbd><br>
 français: <kbd>def en-txt.def</kbd><br>
 
 <h4>clavier</h4>
-La configuration clavier est par défaut le clavier azerty français.<br>
+La configuration clavier est par défaut le clavier US international dans les release et le clavier azerty français dans les version de développements(dossier BIN).<br>
 Pour passer a une autre configuration, il faut entre les commande suivantes:<br>
 qwerty international: <kbd>def en-qwi.def</kbd><br>
 azerty belge: <kbd>def be-azs.def</kbd><br>
