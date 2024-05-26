@@ -11,7 +11,7 @@
 11) on ouvre le script de démarrage cfg.sh
 12) on efface la totalité du fichier et on remplace par les ligne: 
    "cd [adresse du dossier system]"
-   "fix"
+   "fds"
    "ex start.sh -v"
 13) on compile le script de démarrage par la commande "FASM ETAGE4.ASM ETAGE4.BIN"
 14) on compile l'image amorçable par la commande "FASM ETAGE2_MBR.ASM SEAC.BIN"
