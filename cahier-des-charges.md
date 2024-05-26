@@ -101,5 +101,6 @@ pour lui même
 <tr><td>1.3</td><td>support du NVME</td><td></td></tr>
 <tr><td>1.4</td><td>support d'exFAt et d'ext4</td><td></td></tr>
 <tr><td>1.5</td><td>support de NTFS</td><td></td></tr>
+<tr><td>2.0</td><td>long mode et 64bits</td><td></td></tr>
 </table>
 
