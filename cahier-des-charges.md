@@ -53,7 +53,7 @@ pour lui même
 ☑ client FTP<br>
 ☑ client HTML<br>
 ☐ client RFB<br>
-☐ client TFTP<br>
+☑ client TFTP<br>
 ☐ passerelle TLS 1.3<br>
 
 ## applications optionnelles:
