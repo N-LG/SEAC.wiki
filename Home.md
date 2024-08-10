@@ -6,7 +6,7 @@
 SEAC (Système d'Exploitation Approximativement Complet) est un système d'exploitation développé pour ordinateur de type "PC" par N-LG pour son usage personnel. c'est un système d'exploitation monolithique en 32bit. il n'y as pas de GUI, chaque application qui as besoin d'interfacer avec l'utilisateur utilise la totalité de l'écran. 
 Le logiciel est écrit exclusivement en assembleur pour processeur x386 et compilable par le logiciel <a href="http://flatassembler.net">FASM 1.73.08</a> Cette documentation a été rédigé pour définir proprement les caractéristique du système et dans l'éventualité peu probable que quelqu'un d'autre souhaite utiliser ou modifier ce logiciel. l'intégralité du code source est en "<a href="#osef">osef source</a>" </br>
 <br>
-la version actuellement en cours de développement est la 0.22<br>
+la version actuellement en cours de développement est la 0.23<br>
 <a href="https://github.com/N-LG/SEAC/wiki/cahier-des-charges">cahier des charges et avancement</a><br>
 
 <h4>Installation</h4>
