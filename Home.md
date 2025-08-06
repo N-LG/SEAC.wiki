@@ -26,7 +26,7 @@ la version actuellement en cours de développement est la 0.23<br>
 
 <h4>Annexes</h4>
 <a href="#termsp">termes Spéciaux</a><br>
-<a href="Fonctions-système-(Syscall)">Fonctions systèmes</a><br>
+<a href="https://n-lg.github.io/seac/syscall.html">Fonctions systèmes</a><br>
 <a href="assembleur">petit récapitulatif des instructions de base en assembleur x86</a><br>
 <a href="#erreurs">liste des codes d'erreurs</a><br>
 <a href="#services">liste des codes services</a><br>
